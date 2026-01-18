@@ -25,7 +25,7 @@ export const Header = ({ logo, title, user, onLogin, onLogout, onCreateAccount }
             ) : (
               <>
                 <Button {...buttonProps} onClick={onLogin} children="Log in" />
-                <Button variant="primary"  {...buttonProps} onClick={onCreateAccount} children="Sign up" />
+                <Button size="sm" intent="info" variant="solid" onClick={onCreateAccount} children="Sign up" />
               </>
             )}
           </div>

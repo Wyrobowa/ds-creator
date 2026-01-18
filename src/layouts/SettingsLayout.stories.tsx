@@ -1,0 +1,84 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
+
+import { SettingsLayout } from './SettingsLayout.tsx';
+import { Breadcrumb, BreadcrumbItem } from '../components/Breadcrumb/Breadcrumb.tsx';
+import { Button } from '../components/Button/Button.tsx';
+import { Card, CardHeader, CardContent, CardFooter } from '../components/Card/Card.tsx';
+import { Input } from '../components/Input/Input.tsx';
+import { Notification } from '../components/Notification/Notification.tsx';
+import { Textarea } from '../components/Textarea/Textarea.tsx';
+
+const meta = {
+  title: 'Examples/Layouts/Settings',
+  component: SettingsLayout,
+  parameters: {
+    layout: 'fullscreen',
+  },
+  args: {
+    headerTitle: 'DS Creator',
+    onLogin: fn(),
+    onLogout: fn(),
+    onCreateAccount: fn(),
+  },
+} satisfies Meta<typeof SettingsLayout>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const ProfileSettings: Story = {
+  args: {
+    user: { name: 'Design Creator' },
+    breadcrumbs: (
+      <Breadcrumb>
+        <BreadcrumbItem href="#">Home</BreadcrumbItem>
+        <BreadcrumbItem href="#">Settings</BreadcrumbItem>
+        <BreadcrumbItem isCurrent>Profile</BreadcrumbItem>
+      </Breadcrumb>
+    ),
+    sidebar: (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', width: '200px' }}>
+        <Button variant="solid" intent="info" style={{ justifyContent: 'flex-start' }}>Profile</Button>
+        <Button variant="subtle" style={{ justifyContent: 'flex-start' }}>Account</Button>
+        <Button variant="subtle" style={{ justifyContent: 'flex-start' }}>Security</Button>
+        <Button variant="subtle" style={{ justifyContent: 'flex-start' }}>Notifications</Button>
+        <Button variant="subtle" style={{ justifyContent: 'flex-start' }}>Integrations</Button>
+      </div>
+    ),
+    children: (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+        <Notification intent="info" title="Public Profile">
+          Your profile information will be visible to other members of your organization.
+        </Notification>
+        
+        <Card bordered>
+          <CardHeader title="General Information" subtitle="Update your personal details and how others see you." />
+          <CardContent>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                <Input label="First Name" defaultValue="Design" />
+                <Input label="Last Name" defaultValue="Creator" />
+              </div>
+              <Input label="Email Address" defaultValue="creator@designsystem.com" disabled />
+              <Textarea label="Bio" placeholder="Tell us a bit about yourself..." rows={4} />
+            </div>
+          </CardContent>
+          <CardFooter style={{ justifyContent: 'flex-end', gap: '8px' }}>
+            <Button variant="outline">Cancel</Button>
+            <Button variant="solid" intent="info">Save Changes</Button>
+          </CardFooter>
+        </Card>
+
+        <Card bordered style={{ borderColor: 'var(--ds-color-danger-main)' }}>
+          <CardHeader title="Danger Zone" subtitle="Irreversible actions for your account." />
+          <CardContent>
+            <p style={{ color: 'var(--ds-color-fg-subtle)', marginBottom: '16px' }}>
+              Once you delete your account, there is no going back. Please be certain.
+            </p>
+            <Button variant="outline" intent="danger">Delete Account</Button>
+          </CardContent>
+        </Card>
+      </div>
+    ),
+  },
+};

@@ -1,11 +1,11 @@
-import type { ReactElement } from "react";
+import type { ReactNode } from 'react';
 
 type User = {
     name: string;
 };
 
 export interface HeaderProps {
-    logo?: ReactElement;
+    logo?: ReactNode;
     title?: string;
     user?: User;
     onLogin?: () => void;

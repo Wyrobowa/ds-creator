@@ -5,19 +5,19 @@ import type { ButtonProps } from './Button.types.ts';
 
 export const Button = ({
    size = 'md',
-   variant = 'secondary',
+   variant = 'outline',
    intent = 'neutral',
    className,
    children,
    ...props
 }: ButtonProps) => {
     return (
-        <button
-          type="button"
-          className={clsx(styles.root, styles[size], styles[variant], styles[intent], className)}
-          {...props}
+      <button
+        type="button"
+        className={clsx(styles.root, styles[size], styles[variant], styles[intent], className)}
+        {...props}
         >
-            {children}
-        </button>
+        {children}
+      </button>
     );
 };

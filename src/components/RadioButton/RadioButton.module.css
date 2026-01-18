@@ -1,0 +1,141 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+}
+
+.label {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--ds-space-2);
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--ds-font-family-base);
+  color: var(--ds-color-fg-main);
+}
+
+.label.sm { font-size: var(--ds-font-size-xs); }
+.label.md { font-size: var(--ds-font-size-sm); }
+.label.lg { font-size: var(--ds-font-size-base); }
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radioRoot {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  margin: 0;
+  z-index: 1;
+}
+
+.checkmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ds-color-border-neutral-main);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-bg-main);
+  transition: all var(--ds-transition-fast);
+}
+
+/* Sizes */
+.sm .checkmark {
+  width: var(--ds-space-4);
+  height: var(--ds-space-4);
+}
+
+.md .checkmark {
+  width: calc(var(--ds-space-5, 1.25rem));
+  height: calc(var(--ds-space-5, 1.25rem));
+}
+
+.lg .checkmark {
+  width: var(--ds-space-6);
+  height: var(--ds-space-6);
+}
+
+/* Inner circle for checked state */
+.checkmark::after {
+  content: "";
+  display: block;
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-bg-main);
+  transform: scale(0);
+  transition: transform var(--ds-transition-fast);
+}
+
+.sm .checkmark::after { width: var(--ds-space-2); height: var(--ds-space-2); }
+.md .checkmark::after { width: var(--ds-space-2); height: var(--ds-space-2); }
+.lg .checkmark::after { width: var(--ds-space-3); height: var(--ds-space-3); }
+
+/* Checked State */
+.radioRoot:checked ~ .checkmark {
+  background-color: var(--ds-color-info-main);
+  border-color: var(--ds-color-info-main);
+}
+
+.radioRoot:checked ~ .checkmark::after {
+  transform: scale(1);
+}
+
+/* Focus State */
+.radioRoot:focus-visible ~ .checkmark {
+  box-shadow: 0 0 0 2px var(--ds-color-info-muted);
+  border-color: var(--ds-color-info-main);
+}
+
+/* Hover State */
+.label:hover .radioRoot:not(:disabled):not(:checked) ~ .checkmark {
+  border-color: var(--ds-color-info-main);
+}
+
+/* Disabled State */
+.radioRoot:disabled {
+  cursor: not-allowed;
+}
+
+.radioRoot:disabled ~ .checkmark {
+  background-color: var(--ds-color-bg-muted);
+  border-color: var(--ds-color-border-neutral-subtle);
+  opacity: 0.7;
+}
+
+.radioRoot:disabled ~ .labelText {
+  color: var(--ds-color-fg-muted);
+  cursor: not-allowed;
+}
+
+/* Error State */
+.radioRoot.error ~ .checkmark {
+  border-color: var(--ds-color-danger-main);
+}
+
+.radioRoot.error:checked ~ .checkmark {
+  background-color: var(--ds-color-danger-main);
+  border-color: var(--ds-color-danger-main);
+}
+
+.helperText {
+  font-family: var(--ds-font-family-base);
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-color-fg-subtle);
+  padding-left: calc(var(--ds-space-5, 1.25rem) + var(--ds-space-2));
+}
+
+.sm ~ .helperText { padding-left: calc(var(--ds-space-4) + var(--ds-space-2)); }
+.lg ~ .helperText { padding-left: calc(var(--ds-space-6) + var(--ds-space-2)); }
+
+.helperText.errorText {
+  color: var(--ds-color-danger-main);
+}
+
+.labelText {
+  line-height: var(--ds-line-height-base);
+}

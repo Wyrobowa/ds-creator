@@ -1,0 +1,50 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ds-font-family-base);
+  font-weight: var(--ds-font-weight-medium);
+  border-radius: var(--ds-radius-full);
+  white-space: nowrap;
+}
+
+/* Sizes */
+.sm {
+  height: var(--ds-space-5, 1.25rem);
+  padding: 0 var(--ds-space-2);
+  font-size: 10px;
+}
+
+.md {
+  height: var(--ds-space-6);
+  padding: 0 var(--ds-space-3);
+  font-size: var(--ds-font-size-xs);
+}
+
+.lg {
+  height: var(--ds-space-8);
+  padding: 0 var(--ds-space-4);
+  font-size: var(--ds-font-size-sm);
+}
+
+/* Solid Variant */
+.solid.neutral { background-color: var(--ds-color-neutral-main); color: var(--ds-color-fg-on-brand); }
+.solid.success { background-color: var(--ds-color-success-main); color: var(--ds-color-fg-on-brand); }
+.solid.warning { background-color: var(--ds-color-warning-main); color: var(--ds-color-fg-on-brand); }
+.solid.danger { background-color: var(--ds-color-danger-main); color: var(--ds-color-fg-on-brand); }
+.solid.info { background-color: var(--ds-color-info-main); color: var(--ds-color-fg-on-brand); }
+
+/* Subtle Variant */
+.subtle.neutral { background-color: var(--ds-color-neutral-muted); color: var(--ds-color-neutral-active); }
+.subtle.success { background-color: var(--ds-color-success-muted); color: var(--ds-color-success-active); }
+.subtle.warning { background-color: var(--ds-color-warning-muted); color: var(--ds-color-warning-active); }
+.subtle.danger { background-color: var(--ds-color-danger-muted); color: var(--ds-color-danger-active); }
+.subtle.info { background-color: var(--ds-color-info-muted); color: var(--ds-color-info-active); }
+
+/* Outline Variant */
+.outline { background-color: transparent; border: 1px solid currentColor; }
+.outline.neutral { color: var(--ds-color-neutral-main); border-color: var(--ds-color-border-neutral-main); }
+.outline.success { color: var(--ds-color-success-main); border-color: var(--ds-color-border-success-main); }
+.outline.warning { color: var(--ds-color-warning-main); border-color: var(--ds-color-border-warning-main); }
+.outline.danger { color: var(--ds-color-danger-main); border-color: var(--ds-color-border-danger-main); }
+.outline.info { color: var(--ds-color-info-main); border-color: var(--ds-color-border-info-main); }

@@ -1,0 +1,86 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+}
+
+.container {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.container.disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.control {
+  flex-shrink: 0;
+  height: 18px;
+  width: 18px;
+  background-color: var(--ds-color-bg-main);
+  border: 2px solid var(--ds-color-border-neutral-main);
+  border-radius: var(--ds-radius-sm);
+  transition: all var(--ds-transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.input:checked ~ .control {
+  background-color: var(--ds-color-info-main);
+  border-color: var(--ds-color-info-main);
+}
+
+.input:focus-visible ~ .control {
+  box-shadow: 0 0 0 2px var(--ds-color-info-muted);
+}
+
+.container:hover .input:not(:checked):not(:disabled) ~ .control {
+  border-color: var(--ds-color-neutral-hover);
+}
+
+.checkmark {
+  color: var(--ds-color-fg-on-brand);
+  width: 12px;
+  height: 12px;
+  display: none;
+}
+
+.input:checked ~ .control .checkmark {
+  display: block;
+}
+
+.label {
+  font-family: var(--ds-font-family-base);
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-color-fg-main);
+  line-height: var(--ds-line-height-base);
+}
+
+.error .control {
+  border-color: var(--ds-color-danger-main);
+}
+
+.helperText {
+  font-family: var(--ds-font-family-base);
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-color-fg-subtle);
+  margin-left: calc(18px + var(--ds-space-2));
+}
+
+.errorText {
+  color: var(--ds-color-danger-main);
+}
