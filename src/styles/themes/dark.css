@@ -1,0 +1,18 @@
+[data-theme="dark"] {
+  /* Surfaces */
+  --ds-color-bg-main: var(--neutral-950);
+  --ds-color-bg-subtle: var(--neutral-900);
+
+  /* Content */
+  --ds-color-fg-main: var(--neutral-50);
+  --ds-color-fg-subtle: var(--neutral-400);
+  --ds-color-fg-on-brand: var(--neutral-0);
+
+  /* Info */
+  --ds-color-info-main: var(--blue-600); /* Slightly different blue for dark mode contrast */
+  --ds-color-info-hover: var(--blue-500);
+  --ds-color-info-active: var(--blue-400);
+
+  /* Borders */
+  --ds-color-border-main: var(--neutral-800);
+}

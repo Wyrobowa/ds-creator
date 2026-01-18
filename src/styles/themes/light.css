@@ -1,0 +1,20 @@
+:root,
+:root[data-theme="light"],
+[data-theme="light"] {
+  /* Surfaces */
+  --ds-color-bg-main: var(--neutral-0);
+  --ds-color-bg-subtle: var(--neutral-50);
+
+  /* Content */
+  --ds-color-fg-main: var(--neutral-900);
+  --ds-color-fg-subtle: var(--neutral-600);
+  --ds-color-fg-on-brand: var(--neutral-0);
+
+  /* Info */
+  --ds-color-info-main: var(--blue-500);
+  --ds-color-info-hover: var(--blue-600);
+  --ds-color-info-active: var(--blue-700);
+
+  /* Borders */
+  --ds-color-border-main: var(--neutral-200);
+}

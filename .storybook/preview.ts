@@ -1,5 +1,11 @@
 import type { Preview } from '@storybook/react-vite';
 
+// Global styles
+import '../src/styles/tokens.css';
+import '../src/styles/themes/light.css';
+import '../src/styles/themes/dark.css';
+import '../src/index.css';
+
 const preview: Preview = {
   parameters: {
     controls: {

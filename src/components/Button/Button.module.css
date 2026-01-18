@@ -1,0 +1,241 @@
+.root {
+  /* 1. Base Reset & Layout */
+  all: unset; /* Remove default browser styling */
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  gap: var(--ds-space-2);
+
+  /* 2. Typography & Shape */
+  font-family: var(--ds-font-family-base);
+  font-weight: var(--ds-font-weight-medium);
+  border-radius: var(--ds-radius-md);
+  text-align: center;
+  white-space: nowrap;
+
+  /* 3. Global Transitions */
+  transition:
+          background-color var(--ds-transition-fast),
+          color var(--ds-transition-fast),
+          border-color var(--ds-transition-fast),
+          box-shadow var(--ds-transition-fast),
+          transform var(--ds-transition-fast);
+}
+
+/* Size Mapping - 5 Size Scale */
+
+/* Extra Small: For tight UI like compact headers or tables */
+.xs {
+  height: var(--ds-space-6); /* 24px */
+  padding: 0 var(--ds-space-2);
+  font-size: var(--ds-font-size-xs);
+  gap: var(--ds-space-1);
+}
+
+/* Small: Standard secondary action size */
+.sm {
+  height: var(--ds-space-8); /* 32px */
+  padding: 0 var(--ds-space-3);
+  font-size: var(--ds-font-size-xs);
+}
+
+/* Medium: The default size for most UI */
+.md {
+  height: calc(var(--ds-space-4) * 2.5); /* 40px */
+  padding: 0 var(--ds-space-4);
+  font-size: var(--ds-font-size-sm);
+}
+
+/* Large: Primary page actions */
+.lg {
+  height: var(--ds-space-12); /* 48px */
+  padding: 0 var(--ds-space-6);
+  font-size: var(--ds-font-size-base);
+}
+
+/* Extra Large: Large hero sections or mobile-first primary buttons */
+.xl {
+  height: var(--ds-space-14); /* 56px */
+  padding: 0 var(--ds-space-8);
+  font-size: var(--ds-font-size-lg);
+  font-weight: var(--ds-font-weight-bold);
+}
+
+/* Variant Mapping ... */
+
+/* Primary: The main call to action */
+.primary {
+  background-color: var(--ds-color-neutral-main);
+  color: var(--ds-color-fg-on-brand);
+}
+.primary:hover:not(:disabled) {
+  background-color: var(--ds-color-neutral-hover);
+}
+.primary:active:not(:disabled) {
+  background-color: var(--ds-color-neutral-active);
+  transform: translateY(1px);
+}
+
+.primary.success {
+  background-color: var(--ds-color-success-main);
+}
+.primary.success:hover:not(:disabled) {
+  background-color: var(--ds-color-success-hover);
+}
+.primary.success:active:not(:disabled) {
+  background-color: var(--ds-color-success-active);
+}
+
+.primary.warning {
+  background-color: var(--ds-color-warning-main);
+}
+.primary.warning:hover:not(:disabled) {
+  background-color: var(--ds-color-warning-hover);
+}
+.primary.warning:active:not(:disabled) {
+  background-color: var(--ds-color-warning-active);
+}
+
+.primary.danger {
+  background-color: var(--ds-color-danger-main);
+}
+.primary.danger:hover:not(:disabled) {
+  background-color: var(--ds-color-danger-hover);
+}
+.primary.danger:active:not(:disabled) {
+  background-color: var(--ds-color-danger-active);
+}
+
+.primary.info {
+  background-color: var(--ds-color-info-main);
+}
+.primary.info:hover:not(:disabled) {
+  background-color: var(--ds-color-info-hover);
+}
+.primary.info:active:not(:disabled) {
+  background-color: var(--ds-color-info-active);
+}
+
+
+/* Secondary: Outline or subtle background */
+.secondary {
+  background-color: transparent;
+  color: var(--ds-color-neutral-main);
+  border: 1px solid var(--ds-color-neutral-main);
+}
+.secondary:hover:not(:disabled) {
+  background-color: var(--ds-color-neutral-hover);
+  color: var(--ds-color-fg-on-brand);
+  border-color: var(--ds-color-neutral-hover);
+}
+.secondary:active:not(:disabled) {
+  background-color: var(--ds-color-neutral-active);
+  color: var(--ds-color-fg-on-brand);
+  border-color: var(--ds-color-neutral-active);
+}
+
+.secondary.success {
+  color: var(--ds-color-success-main);
+  border-color: var(--ds-color-success-main);
+}
+.secondary.success:hover:not(:disabled) {
+  background-color: var(--ds-color-success-hover);
+  border-color: var(--ds-color-success-hover);
+}
+.secondary.success:active:not(:disabled) {
+  background-color: var(--ds-color-success-active);
+  border-color: var(--ds-color-success-active);
+}
+
+.secondary.warning {
+  color: var(--ds-color-warning-main);
+  border-color: var(--ds-color-warning-main);
+}
+.secondary.warning:hover:not(:disabled) {
+  background-color: var(--ds-color-warning-hover);
+  border-color: var(--ds-color-warning-hover);
+}
+.secondary.warning:active:not(:disabled) {
+  background-color: var(--ds-color-warning-active);
+  border-color: var(--ds-color-warning-active);
+}
+
+.secondary.danger {
+  color: var(--ds-color-danger-main);
+  border-color: var(--ds-color-danger-main);
+}
+.secondary.danger:hover:not(:disabled) {
+  background-color: var(--ds-color-danger-hover);
+  border-color: var(--ds-color-danger-hover);
+}
+.secondary.danger:active:not(:disabled) {
+  background-color: var(--ds-color-danger-active);
+  border-color: var(--ds-color-danger-active);
+}
+
+.secondary.info {
+  color: var(--ds-color-info-main);
+  border-color: var(--ds-color-info-main);
+}
+.secondary.info:hover:not(:disabled) {
+  background-color: var(--ds-color-info-hover);
+  border-color: var(--ds-color-info-hover);
+}
+.secondary.info:active:not(:disabled) {
+  background-color: var(--ds-color-info-active);
+  border-color: var(--ds-color-info-active);
+}
+
+/* tertiary: Minimalist, used in toolbars */
+.tertiary {
+  background-color: transparent;
+  color: var(--ds-color-neutral-main);
+}
+.tertiary:hover:not(:disabled) {
+  background-color: var(--ds-color-neutral-muted);
+}
+.tertiary:active:not(:disabled) {
+  background-color: var(--ds-color-neutral-muted);
+}
+
+.tertiary.success {
+  color: var(--ds-color-success-main);
+}
+.tertiary.success:hover:not(:disabled) {
+  background-color: var(--ds-color-success-muted);
+}
+
+.tertiary.warning {
+  color: var(--ds-color-warning-main);
+}
+.tertiary.warning:hover:not(:disabled) {
+  background-color: var(--ds-color-warning-muted);
+}
+
+.tertiary.danger {
+  color: var(--ds-color-danger-main);
+}
+.tertiary.danger:hover:not(:disabled) {
+  background-color: var(--ds-color-danger-muted);
+}
+
+.tertiary.info {
+  color: var(--ds-color-info-main);
+}
+.tertiary.info:hover:not(:disabled) {
+  background-color: var(--ds-color-info-muted);
+}
+
+/* --- Global States --- */
+.root:focus-visible {
+  outline: 2px solid var(--ds-color-neutral-main);
+}
+
+.root:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.8);
+}

@@ -2,6 +2,7 @@
 import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import importPlugin from 'eslint-plugin-import';
+import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import storybook from "eslint-plugin-storybook";
@@ -20,6 +21,7 @@ export default defineConfig([
     ],
     plugins: {
       import: importPlugin,
+      react,
       storybook,
     },
     languageOptions: {
@@ -35,6 +37,16 @@ export default defineConfig([
           alphabetize: { order: 'asc', caseInsensitive: true },
         },
       ],
+      'no-multiple-empty-lines': ['error', { max: 1, maxBOF: 0, maxEOF: 0 }],
+      'object-curly-spacing': ['error', 'always'],
+      'padding-line-between-statements': [
+        'error',
+        { blankLine: 'always', prev: '*', next: 'return' },
+      ],
+      quotes: ['error', 'single', { avoidEscape: true }],
+      'react/jsx-first-prop-new-line': ['error', 'multiline'],
+      'react/jsx-indent': ['error', 2],
+      'react/jsx-indent-props': ['error', 2],
       semi: ['error', 'always'],
     },
   },
