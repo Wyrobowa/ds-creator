@@ -15,7 +15,7 @@ export type TextVariant =
 
 export type TextAlign = 'left' | 'center' | 'right' | 'justify';
 export type FontWeight = 'regular' | 'medium' | 'bold';
-export type TextColor = 'main' | 'subtle' | 'muted' | 'on-brand' | 'danger' | 'success' | 'warning' | 'info';
+export type TextColor = 'main' | 'subtle' | 'subtle' | 'on-brand' | 'danger' | 'success' | 'warning' | 'info';
 
 export interface TextProps extends HTMLAttributes<HTMLElement> {
   /** The content to display */

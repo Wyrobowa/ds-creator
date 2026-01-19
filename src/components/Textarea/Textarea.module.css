@@ -28,15 +28,15 @@
 .textareaRoot:focus {
   outline: none;
   border-color: var(--ds-color-info-main);
-  box-shadow: 0 0 0 2px var(--ds-color-info-muted);
+  box-shadow: 0 0 0 2px var(--ds-color-info-subtle);
 }
 
 .textareaRoot::placeholder {
-  color: var(--ds-color-fg-muted);
+  color: var(--ds-color-fg-subtle);
 }
 
 .textareaRoot:disabled {
-  background-color: var(--ds-color-bg-muted);
+  background-color: var(--ds-color-bg-subtle);
   cursor: not-allowed;
   opacity: 0.7;
 }
@@ -64,7 +64,7 @@
 
 .error:focus {
   border-color: var(--ds-color-danger-main);
-  box-shadow: 0 0 0 2px var(--ds-color-danger-muted);
+  box-shadow: 0 0 0 2px var(--ds-color-danger-subtle);
 }
 
 .helperText {

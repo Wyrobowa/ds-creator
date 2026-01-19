@@ -42,31 +42,31 @@
 
 /* Intents */
 .neutral {
-  background-color: var(--ds-color-bg-muted);
+  background-color: var(--ds-color-bg-subtle);
   border-color: var(--ds-color-neutral-main);
   color: var(--ds-color-fg-main);
 }
 
 .info {
-  background-color: var(--ds-color-info-muted);
+  background-color: var(--ds-color-info-subtle);
   border-color: var(--ds-color-info-main);
   color: var(--ds-color-info-active);
 }
 
 .success {
-  background-color: var(--ds-color-success-muted);
+  background-color: var(--ds-color-success-subtle);
   border-color: var(--ds-color-success-main);
   color: var(--ds-color-success-active);
 }
 
 .warning {
-  background-color: var(--ds-color-warning-muted);
+  background-color: var(--ds-color-warning-subtle);
   border-color: var(--ds-color-warning-main);
   color: var(--ds-color-warning-active);
 }
 
 .danger {
-  background-color: var(--ds-color-danger-muted);
+  background-color: var(--ds-color-danger-subtle);
   border-color: var(--ds-color-danger-main);
   color: var(--ds-color-danger-active);
 }

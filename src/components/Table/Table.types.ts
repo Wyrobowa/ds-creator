@@ -4,15 +4,16 @@ export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
   striped?: boolean;
   hoverable?: boolean;
   dense?: boolean;
+  isLoading?: boolean;
 }
 
-export interface TableHeaderProps extends HTMLAttributes<HTMLTableSectionElement> {}
+export type TableHeaderProps = HTMLAttributes<HTMLTableSectionElement>
 
-export interface TableBodyProps extends HTMLAttributes<HTMLTableSectionElement> {}
+export type TableBodyProps = HTMLAttributes<HTMLTableSectionElement>
 
-export interface TableFooterProps extends HTMLAttributes<HTMLTableSectionElement> {}
+export type TableFooterProps = HTMLAttributes<HTMLTableSectionElement>
 
-export interface TableRowProps extends HTMLAttributes<HTMLTableRowElement> {}
+export type TableRowProps = HTMLAttributes<HTMLTableRowElement>
 
 export interface TableHeadProps extends ThHTMLAttributes<HTMLTableCellElement> {
   align?: 'left' | 'center' | 'right' | 'justify' | 'char';

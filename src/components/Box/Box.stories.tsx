@@ -54,9 +54,9 @@ export const FlexRow: Story = {
     border: true,
     children: (
       <>
-        <Box padding={3} backgroundColor="muted">Item 1</Box>
-        <Box padding={3} backgroundColor="muted">Item 2</Box>
-        <Box padding={3} backgroundColor="muted">Item 3</Box>
+        <Box padding={3} backgroundColor="subtle">Item 1</Box>
+        <Box padding={3} backgroundColor="subtle">Item 2</Box>
+        <Box padding={3} backgroundColor="subtle">Item 3</Box>
       </>
     ),
   },
@@ -71,9 +71,9 @@ export const FlexColumn: Story = {
     border: true,
     children: (
       <>
-        <Box padding={3} backgroundColor="muted">Item 1</Box>
-        <Box padding={3} backgroundColor="muted">Item 2</Box>
-        <Box padding={3} backgroundColor="muted">Item 3</Box>
+        <Box padding={3} backgroundColor="subtle">Item 1</Box>
+        <Box padding={3} backgroundColor="subtle">Item 2</Box>
+        <Box padding={3} backgroundColor="subtle">Item 3</Box>
       </>
     ),
   },
@@ -83,7 +83,7 @@ export const CustomElement: Story = {
   args: {
     as: 'section',
     padding: 8,
-    backgroundColor: 'muted',
+    backgroundColor: 'subtle',
     borderRadius: 'md',
     children: 'This box is rendered as a <section> element',
   },

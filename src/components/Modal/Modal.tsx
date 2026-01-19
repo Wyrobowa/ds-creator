@@ -13,13 +13,14 @@ export const Modal = ({
   children,
   footer,
   size = 'md',
+  isLoading = false,
   className,
 }: ModalProps) => {
   const modalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && !isLoading) {
         onClose();
       }
     };
@@ -33,14 +34,14 @@ export const Modal = ({
       document.body.style.overflow = 'unset';
       window.removeEventListener('keydown', handleEscape);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, isLoading]);
 
   if (!isOpen) return null;
 
   return createPortal(
-    <div className={styles.overlay} onClick={onClose}>
+    <div className={styles.overlay} onClick={() => !isLoading && onClose()}>
       <div
-        className={clsx(styles.modal, styles[size], className)}
+        className={clsx(styles.modal, styles[size], isLoading && styles.loading, className)}
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -55,6 +56,7 @@ export const Modal = ({
             onClick={onClose}
             className={styles.closeButton}
             aria-label="Close modal"
+            disabled={isLoading}
           >
             ✕
           </Button>

@@ -19,6 +19,17 @@
 .borderColor-main { border-color: var(--ds-color-border-neutral-main); }
 .borderColor-subtle { border-color: var(--ds-color-border-neutral-subtle); }
 .borderColor-danger { border-color: var(--ds-color-danger-main); }
+.borderColor-success { border-color: var(--ds-color-success-main); }
+.borderColor-info { border-color: var(--ds-color-info-main); }
+.borderColor-warning { border-color: var(--ds-color-warning-main); }
+
+/* Background Color */
+.backgroundColor-none { background-color: transparent; }
+.backgroundColor-subtle { background-color: var(--ds-color-neutral-subtle); }
+.backgroundColor-danger-subtle { background-color: var(--ds-color-danger-subtle); }
+.backgroundColor-success-subtle { background-color: var(--ds-color-success-subtle); }
+.backgroundColor-warning-subtle { background-color: var(--ds-color-warning-subtle); }
+.backgroundColor-info-subtle { background-color: var(--ds-color-info-subtle); }
 
 /* Paddings */
 .pNone { padding: 0; }

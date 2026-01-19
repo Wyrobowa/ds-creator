@@ -85,7 +85,7 @@ export const Large: Story = {
           <Box 
             height="1000px" 
             padding={4}
-            backgroundColor="info-muted"
+            backgroundColor="info-subtle"
             borderRadius="md"
           >
             <Text>

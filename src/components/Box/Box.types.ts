@@ -7,8 +7,8 @@ export type BoxFlexDirection = 'row' | 'column' | 'row-reverse' | 'column-revers
 export type BoxAlignItems = 'stretch' | 'flex-start' | 'center' | 'flex-end' | 'baseline';
 export type BoxJustifyContent = 'flex-start' | 'center' | 'flex-end' | 'space-between' | 'space-around' | 'space-evenly';
 
-export type BoxBackgroundColor = 'main' | 'subtle' | 'muted' | 'info-muted' | 'success-muted' | 'warning-muted' | 'danger-muted';
-export type BoxBorderColor = 'main' | 'subtle' | 'danger';
+export type BoxBackgroundColor = 'none' | 'subtle' | 'info-subtle' | 'success-subtle' | 'warning-subtle' | 'danger-subtle';
+export type BoxBorderColor = 'main' | 'subtle' | 'danger' | 'warning' | 'success' | 'info';
 export type BoxBorderRadius = 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'full';
 
 export interface BoxProps extends HTMLAttributes<HTMLElement> {

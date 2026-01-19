@@ -35,11 +35,11 @@
 .solid.info { background-color: var(--ds-color-info-main); color: var(--ds-color-fg-on-brand); }
 
 /* Subtle Variant */
-.subtle.neutral { background-color: var(--ds-color-neutral-muted); color: var(--ds-color-neutral-active); }
-.subtle.success { background-color: var(--ds-color-success-muted); color: var(--ds-color-success-active); }
-.subtle.warning { background-color: var(--ds-color-warning-muted); color: var(--ds-color-warning-active); }
-.subtle.danger { background-color: var(--ds-color-danger-muted); color: var(--ds-color-danger-active); }
-.subtle.info { background-color: var(--ds-color-info-muted); color: var(--ds-color-info-active); }
+.subtle.neutral { background-color: var(--ds-color-neutral-subtle); color: var(--ds-color-neutral-active); }
+.subtle.success { background-color: var(--ds-color-success-subtle); color: var(--ds-color-success-active); }
+.subtle.warning { background-color: var(--ds-color-warning-subtle); color: var(--ds-color-warning-active); }
+.subtle.danger { background-color: var(--ds-color-danger-subtle); color: var(--ds-color-danger-active); }
+.subtle.info { background-color: var(--ds-color-info-subtle); color: var(--ds-color-info-active); }
 
 /* Outline Variant */
 .outline { background-color: transparent; border: 1px solid currentColor; }

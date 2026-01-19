@@ -64,3 +64,23 @@ export const Simple: Story = {
     shadow: 'md',
   },
 };
+
+export const BackgroundColor: Story = {
+  render: (args) => (
+    <Card {...args} className="w-[400px]" backgroundColor="subtle">
+      <CardHeader
+        title="Card Title"
+        subtitle="This is a card subtitle providing more context."
+        />
+      <CardContent>
+        <Text>
+          This is the main content area of the card. You can put any components or text here.
+        </Text>
+      </CardContent>
+      <CardFooter>
+        <Button variant="outline" size="sm">Cancel</Button>
+        <Button variant="solid" size="sm" intent="info">Confirm</Button>
+      </CardFooter>
+    </Card>
+  ),
+};

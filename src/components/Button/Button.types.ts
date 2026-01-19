@@ -9,5 +9,6 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   size?: ButtonSize;
   intent?: ButtonIntent;
   isLoading?: boolean;
+  fullWidth?: boolean;
   className?: string;
 }

@@ -48,7 +48,7 @@
 }
 
 .hoverable .tbody .tr:hover {
-  background-color: var(--ds-color-bg-muted);
+  background-color: var(--ds-color-bg-subtle);
 }
 
 .dense .th {
@@ -63,3 +63,8 @@
 .align-center { text-align: center; }
 .align-right { text-align: right; }
 .align-justify { text-align: justify; }
+
+.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}

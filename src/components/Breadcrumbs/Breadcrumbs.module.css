@@ -36,6 +36,6 @@
 }
 
 .separator {
-  color: var(--ds-color-fg-muted);
+  color: var(--ds-color-fg-subtle);
   user-select: none;
 }

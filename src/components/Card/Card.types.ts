@@ -1,12 +1,13 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 
-import type { BoxBorderColor } from '../Box/Box.types.ts';
+import type { BoxBackgroundColor, BoxBorderColor } from '../Box/Box.types.ts';
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   padding?: 'none' | 'sm' | 'md' | 'lg';
   shadow?: 'none' | 'sm' | 'md';
   bordered?: boolean;
   borderColor?: BoxBorderColor;
+  backgroundColor?: BoxBackgroundColor;
 }
 
 export interface CardHeaderProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {

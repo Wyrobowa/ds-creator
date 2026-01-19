@@ -194,38 +194,38 @@
   color: var(--ds-color-neutral-main);
 }
 .subtle:hover:not(:disabled) {
-  background-color: var(--ds-color-neutral-muted);
+  background-color: var(--ds-color-neutral-subtle);
 }
 .subtle:active:not(:disabled) {
-  background-color: var(--ds-color-neutral-muted);
+  background-color: var(--ds-color-neutral-subtle);
 }
 
 .subtle.success {
   color: var(--ds-color-success-main);
 }
 .subtle.success:hover:not(:disabled) {
-  background-color: var(--ds-color-success-muted);
+  background-color: var(--ds-color-success-subtle);
 }
 
 .subtle.warning {
   color: var(--ds-color-warning-main);
 }
 .subtle.warning:hover:not(:disabled) {
-  background-color: var(--ds-color-warning-muted);
+  background-color: var(--ds-color-warning-subtle);
 }
 
 .subtle.danger {
   color: var(--ds-color-danger-main);
 }
 .subtle.danger:hover:not(:disabled) {
-  background-color: var(--ds-color-danger-muted);
+  background-color: var(--ds-color-danger-subtle);
 }
 
 .subtle.info {
   color: var(--ds-color-info-main);
 }
 .subtle.info:hover:not(:disabled) {
-  background-color: var(--ds-color-info-muted);
+  background-color: var(--ds-color-info-subtle);
 }
 
 /* --- Global States --- */
@@ -237,4 +237,8 @@
   opacity: 0.5;
   cursor: not-allowed;
   filter: grayscale(0.8);
+}
+  
+.fullWidth {
+  width: 100%;
 }

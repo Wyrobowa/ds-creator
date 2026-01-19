@@ -17,10 +17,11 @@ export const Table = ({
   striped,
   hoverable,
   dense,
+  isLoading,
   ...props
 }: TableProps) => {
   return (
-    <div className={clsx(styles.wrapper, className)}>
+    <div className={clsx(styles.wrapper, isLoading && styles.loading, className)}>
       <table
         className={clsx(
           styles.table,

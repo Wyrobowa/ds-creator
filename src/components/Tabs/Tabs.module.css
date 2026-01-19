@@ -42,7 +42,7 @@
 /* Pill variant */
 .pillList {
   gap: var(--ds-space-2);
-  background-color: var(--ds-color-bg-muted);
+  background-color: var(--ds-color-bg-subtle);
   padding: var(--ds-space-1);
   border-radius: var(--ds-radius-md);
   width: fit-content;

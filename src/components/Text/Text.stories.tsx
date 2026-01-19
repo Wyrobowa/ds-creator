@@ -26,7 +26,7 @@ const meta = {
     },
     color: {
       control: 'select',
-      options: ['main', 'subtle', 'muted', 'on-brand', 'danger', 'success', 'warning', 'info'],
+      options: ['main', 'subtle', 'subtle', 'on-brand', 'danger', 'success', 'warning', 'info'],
     },
     as: {
       control: 'text',
@@ -93,7 +93,6 @@ export const Colors: Story = {
     <Box display="flex" flexDirection="column" gap={2}>
       <Text color="main">Main Text Color</Text>
       <Text color="subtle">Subtle Text Color</Text>
-      <Text color="muted">Muted Text Color</Text>
       <Text color="info">Info Text Color</Text>
       <Text color="success">Success Text Color</Text>
       <Text color="warning">Warning Text Color</Text>

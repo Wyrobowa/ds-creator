@@ -45,7 +45,7 @@
 }
 
 .input:focus-visible ~ .control {
-  box-shadow: 0 0 0 2px var(--ds-color-info-muted);
+  box-shadow: 0 0 0 2px var(--ds-color-info-subtle);
 }
 
 .container:hover .input:not(:checked):not(:disabled) ~ .control {

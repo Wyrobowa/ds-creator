@@ -87,7 +87,7 @@
 
 /* Focus State */
 .radioRoot:focus-visible ~ .checkmark {
-  box-shadow: 0 0 0 2px var(--ds-color-info-muted);
+  box-shadow: 0 0 0 2px var(--ds-color-info-subtle);
   border-color: var(--ds-color-info-main);
 }
 
@@ -102,13 +102,13 @@
 }
 
 .radioRoot:disabled ~ .checkmark {
-  background-color: var(--ds-color-bg-muted);
+  background-color: var(--ds-color-bg-subtle);
   border-color: var(--ds-color-border-neutral-subtle);
   opacity: 0.7;
 }
 
 .radioRoot:disabled ~ .labelText {
-  color: var(--ds-color-fg-muted);
+  color: var(--ds-color-fg-subtle);
   cursor: not-allowed;
 }
 

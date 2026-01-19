@@ -64,43 +64,43 @@
     /* Surfaces */
     --ds-color-bg-main: var(--neutral-0);
     --ds-color-bg-subtle: var(--neutral-50);
-    --ds-color-bg-muted: var(--neutral-100);
+    --ds-color-bg-subtle: var(--neutral-100);
 
     /* Content (Text/Icons) */
     --ds-color-fg-main: var(--neutral-900);
     --ds-color-fg-subtle: var(--neutral-600);
-    --ds-color-fg-muted: var(--neutral-400);
+    --ds-color-fg-subtle: var(--neutral-400);
     --ds-color-fg-on-brand: var(--neutral-0);
 
     /* Info */
     --ds-color-info-main: var(--blue-500);
     --ds-color-info-hover: var(--blue-600);
     --ds-color-info-active: var(--blue-700);
-    --ds-color-info-muted: var(--blue-100);
+    --ds-color-info-subtle: var(--blue-100);
 
     /* Neutral */
     --ds-color-neutral-main: var(--neutral-500);
     --ds-color-neutral-hover: var(--neutral-600);
     --ds-color-neutral-active: var(--neutral-700);
-    --ds-color-neutral-muted: var(--neutral-100);
+    --ds-color-neutral-subtle: var(--neutral-100);
 
     /* Success */
     --ds-color-success-main: var(--green-500);
     --ds-color-success-hover: var(--green-600);
     --ds-color-success-active: var(--green-700);
-    --ds-color-success-muted: var(--green-100);
+    --ds-color-success-subtle: var(--green-100);
 
     /* Warning */
     --ds-color-warning-main: var(--orange-500);
     --ds-color-warning-hover: var(--orange-600);
     --ds-color-warning-active: var(--orange-700);
-    --ds-color-warning-muted: var(--orange-100);
+    --ds-color-warning-subtle: var(--orange-100);
 
     /* Danger */
     --ds-color-danger-main: var(--red-500);
     --ds-color-danger-hover: var(--red-600);
     --ds-color-danger-active: var(--red-700);
-    --ds-color-danger-muted: var(--red-100);
+    --ds-color-danger-subtle: var(--red-100);
 
     /* Feedback */
     --ds-color-success: var(--green-500);
