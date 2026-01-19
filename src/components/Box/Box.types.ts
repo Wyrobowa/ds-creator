@@ -7,6 +7,10 @@ export type BoxFlexDirection = 'row' | 'column' | 'row-reverse' | 'column-revers
 export type BoxAlignItems = 'stretch' | 'flex-start' | 'center' | 'flex-end' | 'baseline';
 export type BoxJustifyContent = 'flex-start' | 'center' | 'flex-end' | 'space-between' | 'space-around' | 'space-evenly';
 
+export type BoxBackgroundColor = 'main' | 'subtle' | 'muted' | 'info-muted' | 'success-muted' | 'warning-muted' | 'danger-muted';
+export type BoxBorderColor = 'main' | 'subtle' | 'danger';
+export type BoxBorderRadius = 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'full';
+
 export interface BoxProps extends HTMLAttributes<HTMLElement> {
   children?: ReactNode;
   as?: ElementType;
@@ -24,7 +28,17 @@ export interface BoxProps extends HTMLAttributes<HTMLElement> {
   justifyContent?: BoxJustifyContent;
   className?: string;
   flexWrap?: 'nowrap' | 'wrap' | 'wrap-reverse';
-  flexGrow?: number;
-  flexShrink?: number;
+  flexGrow?: number | string;
+  flexShrink?: number | string;
+  flex?: number | string;
   fullWidth?: boolean;
+  textAlign?: 'left' | 'center' | 'right' | 'justify';
+  width?: string | number;
+  height?: string | number;
+  gridTemplateColumns?: string;
+  backgroundColor?: BoxBackgroundColor;
+  border?: boolean;
+  borderBottom?: boolean;
+  borderColor?: BoxBorderColor;
+  borderRadius?: BoxBorderRadius;
 }

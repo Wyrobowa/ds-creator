@@ -3,9 +3,11 @@ import { fn } from 'storybook/test';
 
 import { DashboardLayout } from './DashboardLayout.tsx';
 import { Badge } from '../../components/Badge/Badge.tsx';
+import { Box } from '../../components/Box/Box.tsx';
 import { Breadcrumbs, BreadcrumbItem } from '../../components/Breadcrumbs/Breadcrumbs.tsx';
 import { Button } from '../../components/Button/Button.tsx';
 import { Card, CardHeader, CardContent } from '../../components/Card/Card.tsx';
+import { Text } from '../../components/Text/Text.tsx';
 
 const meta = {
   title: 'Examples/Layouts/Dashboard',
@@ -47,64 +49,71 @@ export const Overview: Story = {
       </Breadcrumbs>
     ),
     actions: (
-      <div style={{ display: 'flex', gap: '8px' }}>
+      <Box display="flex" gap={2}>
         <Button size="sm" variant="outline">Export</Button>
         <Button size="sm" variant="solid" intent="info">New Component</Button>
-      </div>
+      </Box>
     ),
     stats: (
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '16px' }}>
+      <Box display="grid" gridTemplateColumns="repeat(4, 1fr)" gap={4}>
         <Card padding="md">
           <CardHeader title="Total Components" />
           <CardContent>
-            <div style={{ fontSize: '24px', fontWeight: 'bold' }}>12</div>
+            <Text variant="h3">12</Text>
             <Badge intent="success" size="sm">+2 this week</Badge>
           </CardContent>
         </Card>
         <Card padding="md">
           <CardHeader title="Active Tokens" />
           <CardContent>
-            <div style={{ fontSize: '24px', fontWeight: 'bold' }}>156</div>
+            <Text variant="h3">156</Text>
             <Badge intent="neutral" size="sm">Stable</Badge>
           </CardContent>
         </Card>
         <Card padding="md">
           <CardHeader title="System Health" />
           <CardContent>
-            <div style={{ fontSize: '24px', fontWeight: 'bold' }}>98%</div>
+            <Text variant="h3">98%</Text>
             <Badge intent="info" size="sm">Optimal</Badge>
           </CardContent>
         </Card>
         <Card padding="md">
           <CardHeader title="Open Issues" />
           <CardContent>
-            <div style={{ fontSize: '24px', fontWeight: 'bold' }}>3</div>
+            <Text variant="h3">3</Text>
             <Badge intent="danger" size="sm">Requires action</Badge>
           </CardContent>
         </Card>
-      </div>
+      </Box>
     ),
     children: (
       <Card bordered>
         <CardHeader title="Recent Activity" subtitle="Updates from your team in the last 24 hours" />
         <CardContent>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <Box display="flex" flexDirection="column" gap={3}>
             {[
               { user: 'Alex', action: 'updated Button.tsx', time: '2h ago', status: 'success' },
               { user: 'Sam', action: 'added Modal component', time: '5h ago', status: 'info' },
               { user: 'Jo', action: 'deprecated legacy colors', time: '1d ago', status: 'warning' },
             ].map((item, i) => (
-              <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px', borderBottom: i < 2 ? '1px solid var(--ds-color-border-neutral-subtle)' : 'none' }}>
-                <div>
-                  <span style={{ fontWeight: '600' }}>{item.user}</span> {item.action}
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ color: 'var(--ds-color-fg-subtle)', fontSize: '12px' }}>{item.time}</span>
+              <Box 
+                key={i} 
+                display="flex" 
+                justifyContent="space-between" 
+                alignItems="center" 
+                paddingY={2} 
+                borderBottom={i < 2}
+              >
+                <Text variant="body-md">
+                  <Text as="span" weight="bold">{item.user}</Text> {item.action}
+                </Text>
+                <Box display="flex" alignItems="center" gap={2}>
+                  <Text variant="body-sm" color="subtle">{item.time}</Text>
                   <Badge intent={item.status as any} size="sm">{item.status}</Badge>
-                </div>
-              </div>
+                </Box>
+              </Box>
             ))}
-          </div>
+          </Box>
         </CardContent>
       </Card>
     ),

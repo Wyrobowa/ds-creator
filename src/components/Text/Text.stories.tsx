@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Text } from './Text';
+import { Box } from '../Box/Box';
 
 const meta = {
   title: 'Components/Text',
@@ -48,14 +49,14 @@ export const Headings: Story = {
     children: '',
   },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+    <Box display="flex" flexDirection="column" gap={4}>
       <Text variant="h1">Heading 1</Text>
       <Text variant="h2">Heading 2</Text>
       <Text variant="h3">Heading 3</Text>
       <Text variant="h4">Heading 4</Text>
       <Text variant="h5">Heading 5</Text>
       <Text variant="h6">Heading 6</Text>
-    </div>
+    </Box>
   ),
 };
 
@@ -64,11 +65,11 @@ export const Body: Story = {
     children: '',
   },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+    <Box display="flex" flexDirection="column" gap={4}>
       <Text variant="body-lg">Body Large: The quick brown fox jumps over the lazy dog.</Text>
       <Text variant="body-md">Body Medium (Default): The quick brown fox jumps over the lazy dog.</Text>
       <Text variant="body-sm">Body Small: The quick brown fox jumps over the lazy dog.</Text>
-    </div>
+    </Box>
   ),
 };
 
@@ -77,10 +78,10 @@ export const Other: Story = {
     children: '',
   },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+    <Box display="flex" flexDirection="column" gap={4}>
       <Text variant="label">Label / Overline Text</Text>
       <Text variant="code">const typography = 'awesome';</Text>
-    </div>
+    </Box>
   ),
 };
 
@@ -89,7 +90,7 @@ export const Colors: Story = {
     children: '',
   },
   render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+    <Box display="flex" flexDirection="column" gap={2}>
       <Text color="main">Main Text Color</Text>
       <Text color="subtle">Subtle Text Color</Text>
       <Text color="muted">Muted Text Color</Text>
@@ -97,10 +98,10 @@ export const Colors: Story = {
       <Text color="success">Success Text Color</Text>
       <Text color="warning">Warning Text Color</Text>
       <Text color="danger">Danger Text Color</Text>
-      <div style={{ padding: '8px', backgroundColor: 'var(--ds-color-neutral-main)', borderRadius: '4px' }}>
+      <Box padding={2} backgroundColor="main" borderRadius="sm">
         <Text color="on-brand">On Brand Text Color</Text>
-      </div>
-    </div>
+      </Box>
+    </Box>
   ),
 };
 
@@ -110,8 +111,8 @@ export const NoWrap: Story = {
     noWrap: true,
   },
   render: (args) => (
-    <div style={{ width: '200px', border: '1px solid var(--ds-color-border-neutral-main)', padding: '8px' }}>
+    <Box width="200px" border padding={2}>
       <Text {...args} />
-    </div>
+    </Box>
   ),
 };

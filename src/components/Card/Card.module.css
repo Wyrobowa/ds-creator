@@ -15,6 +15,11 @@
 .shadowSm { box-shadow: var(--ds-shadow-sm); }
 .shadowMd { box-shadow: var(--ds-shadow-md); }
 
+/* Border Colors */
+.borderColor-main { border-color: var(--ds-color-border-neutral-main); }
+.borderColor-subtle { border-color: var(--ds-color-border-neutral-subtle); }
+.borderColor-danger { border-color: var(--ds-color-danger-main); }
+
 /* Paddings */
 .pNone { padding: 0; }
 .pSm { padding: var(--ds-space-4); }

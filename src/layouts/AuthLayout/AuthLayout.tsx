@@ -1,5 +1,7 @@
 import styles from './AuthLayout.module.css';
 import type { AuthLayoutProps } from './AuthLayout.types.tsx';
+import { Box } from '../../components/Box/Box.tsx';
+import { Text } from '../../components/Text/Text.tsx';
 
 export const AuthLayout = ({
   logo,
@@ -8,15 +10,15 @@ export const AuthLayout = ({
   children,
 }: AuthLayoutProps) => {
   return (
-    <div className={styles.root}>
-      <div className={styles.card}>
-        <div className={styles.header}>
-          {logo && <div className={styles.logo}>{logo}</div>}
-          {title && <h1 className={styles.title}>{title}</h1>}
-          {description && <p className={styles.description}>{description}</p>}
-        </div>
-        <div className={styles.content}>{children}</div>
-      </div>
-    </div>
+    <Box className={styles.root}>
+      <Box className={styles.card}>
+        <Box className={styles.header}>
+          {logo && <Box className={styles.logo}>{logo}</Box>}
+          {title && <Text variant="h3" as="h1" className={styles.title}>{title}</Text>}
+          {description && <Text variant="body-sm" color="subtle" className={styles.description}>{description}</Text>}
+        </Box>
+        <Box className={styles.content}>{children}</Box>
+      </Box>
+    </Box>
   );
 };

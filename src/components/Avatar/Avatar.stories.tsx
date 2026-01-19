@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Avatar } from './Avatar.tsx';
+import { Box } from '../Box/Box.tsx';
 
 const meta = {
   title: 'Components/Avatar',
@@ -29,12 +30,12 @@ export const WithImage: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+    <Box display="flex" alignItems="center" gap={4}>
       <Avatar size="xs" name="John Doe" />
       <Avatar size="sm" name="John Doe" />
       <Avatar size="md" name="John Doe" />
       <Avatar size="lg" name="John Doe" />
       <Avatar size="xl" name="John Doe" />
-    </div>
+    </Box>
   ),
 };

@@ -21,7 +21,17 @@ export const Box = ({
   flexWrap,
   flexGrow,
   flexShrink,
+  flex,
   fullWidth,
+  textAlign,
+  width,
+  height,
+  gridTemplateColumns,
+  backgroundColor,
+  border,
+  borderBottom,
+  borderColor,
+  borderRadius,
   className,
   style,
   ...props
@@ -30,6 +40,10 @@ export const Box = ({
     ...style,
     flexGrow,
     flexShrink,
+    flex,
+    width,
+    height,
+    gridTemplateColumns,
   };
 
   return (
@@ -37,6 +51,7 @@ export const Box = ({
       className={clsx(
         styles.box,
         display && styles[`display-${display}`],
+        textAlign && styles[`textAlign-${textAlign}`],
         padding !== undefined && styles[`p-${padding}`],
         paddingX !== undefined && styles[`px-${paddingX}`],
         paddingY !== undefined && styles[`py-${paddingY}`],
@@ -49,6 +64,11 @@ export const Box = ({
         alignItems && styles[`alignItems-${alignItems}`],
         justifyContent && styles[`justifyContent-${justifyContent}`],
         flexWrap && styles[`flexWrap-${flexWrap}`],
+        backgroundColor && styles[`bg-${backgroundColor}`],
+        border && styles.border,
+        borderBottom && styles.borderBottom,
+        borderColor && styles[`borderColor-${borderColor}`],
+        borderRadius && styles[`borderRadius-${borderRadius}`],
         fullWidth && styles.fullWidth,
         className
       )}

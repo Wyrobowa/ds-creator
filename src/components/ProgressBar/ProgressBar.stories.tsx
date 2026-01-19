@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { ProgressBar } from './ProgressBar.tsx';
+import { Box } from '../Box/Box.tsx';
 
 const meta = {
   title: 'Components/ProgressBar',
@@ -40,12 +41,12 @@ export const Intents: Story = {
     value: 50,
   },
   render: (args) => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', width: '300px' }}>
+    <Box display="flex" flexDirection="column" gap={4} width="300px">
       <ProgressBar {...args} intent="info" label="Info" value={25} showLabel />
       <ProgressBar {...args} intent="success" label="Success" value={50} showLabel />
       <ProgressBar {...args} intent="warning" label="Warning" value={75} showLabel />
       <ProgressBar {...args} intent="danger" label="Danger" value={100} showLabel />
-    </div>
+    </Box>
   ),
 };
 
@@ -54,10 +55,10 @@ export const Sizes: Story = {
     value: 50,
   },
   render: (args) => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', width: '300px' }}>
+    <Box display="flex" flexDirection="column" gap={4} width="300px">
       <ProgressBar {...args} size="sm" label="Small" value={40} />
       <ProgressBar {...args} size="md" label="Medium" value={60} />
       <ProgressBar {...args} size="lg" label="Large" value={80} />
-    </div>
+    </Box>
   ),
 };

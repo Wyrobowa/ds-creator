@@ -2,6 +2,7 @@ import clsx from 'clsx';
 
 import styles from './Skeleton.module.css';
 import type { SkeletonProps } from './Skeleton.types.ts';
+import { Box } from '../Box/Box.tsx';
 
 export const Skeleton = ({
   variant = 'rectangular',
@@ -13,18 +14,16 @@ export const Skeleton = ({
   ...props
 }: SkeletonProps) => {
   return (
-    <div
+    <Box
       className={clsx(
         styles.root,
         styles[variant],
         animation !== 'none' && styles[animation],
         className
       )}
-      style={{
-        width,
-        height,
-        ...style,
-      }}
+      width={width}
+      height={height}
+      style={style}
       {...props}
     />
   );

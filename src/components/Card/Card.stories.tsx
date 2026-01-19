@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Card, CardHeader, CardContent, CardFooter } from './Card.tsx';
 import { Button } from '../Button/Button.tsx';
+import { Text } from '../Text/Text.tsx';
 
 const meta = {
   title: 'Components/Card',
@@ -30,15 +31,15 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: (args) => (
-    <Card {...args} style={{ width: '400px' }}>
+    <Card {...args} className="w-[400px]">
       <CardHeader 
         title="Card Title" 
         subtitle="This is a card subtitle providing more context." 
       />
       <CardContent>
-        <p style={{ margin: 0, fontFamily: 'var(--ds-font-family-base)', color: 'var(--ds-color-fg-main)' }}>
+        <Text>
           This is the main content area of the card. You can put any components or text here.
-        </p>
+        </Text>
       </CardContent>
       <CardFooter>
         <Button variant="outline" size="sm">Cancel</Button>
@@ -50,11 +51,11 @@ export const Default: Story = {
 
 export const Simple: Story = {
   render: (args) => (
-    <Card {...args} style={{ width: '300px' }}>
+    <Card {...args} className="w-[300px]">
       <CardContent>
-        <p style={{ margin: 0, fontFamily: 'var(--ds-font-family-base)', color: 'var(--ds-color-fg-main)' }}>
+        <Text>
           A simple card with only content and no border.
-        </p>
+        </Text>
       </CardContent>
     </Card>
   ),

@@ -5,13 +5,12 @@ import type { LoaderProps } from './Loader.types';
 
 export const Loader = ({
   size = 'md',
-  color,
+  intent = 'neutral',
   className,
 }: LoaderProps) => {
   return (
     <div
-      className={clsx(styles.loader, styles[size], className)}
-      style={color ? { borderTopColor: color } : undefined}
+      className={clsx(styles.loader, styles[size], styles[intent], className)}
       role="status"
       aria-label="Loading"
     />

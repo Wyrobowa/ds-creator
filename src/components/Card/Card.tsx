@@ -12,6 +12,7 @@ export const Card = ({
   padding = 'md',
   shadow = 'sm',
   bordered = true,
+  borderColor,
   className,
   children,
   ...props
@@ -36,6 +37,7 @@ export const Card = ({
         paddingClass,
         shadowClass,
         bordered && styles.bordered,
+        borderColor && styles[`borderColor-${borderColor}`],
         className
       )}
       {...props}

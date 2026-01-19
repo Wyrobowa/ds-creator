@@ -41,7 +41,7 @@ export const Default: Story = {
   args: {
     children: 'This is a Box component',
     padding: 4,
-    style: { border: '1px solid #ccc' },
+    border: true,
   },
 };
 
@@ -51,12 +51,12 @@ export const FlexRow: Story = {
     flexDirection: 'row',
     gap: 4,
     padding: 4,
-    style: { border: '1px solid #ccc' },
+    border: true,
     children: (
       <>
-        <div style={{ padding: '10px', background: '#eee' }}>Item 1</div>
-        <div style={{ padding: '10px', background: '#eee' }}>Item 2</div>
-        <div style={{ padding: '10px', background: '#eee' }}>Item 3</div>
+        <Box padding={3} backgroundColor="muted">Item 1</Box>
+        <Box padding={3} backgroundColor="muted">Item 2</Box>
+        <Box padding={3} backgroundColor="muted">Item 3</Box>
       </>
     ),
   },
@@ -68,12 +68,12 @@ export const FlexColumn: Story = {
     flexDirection: 'column',
     gap: 2,
     padding: 4,
-    style: { border: '1px solid #ccc' },
+    border: true,
     children: (
       <>
-        <div style={{ padding: '10px', background: '#eee' }}>Item 1</div>
-        <div style={{ padding: '10px', background: '#eee' }}>Item 2</div>
-        <div style={{ padding: '10px', background: '#eee' }}>Item 3</div>
+        <Box padding={3} backgroundColor="muted">Item 1</Box>
+        <Box padding={3} backgroundColor="muted">Item 2</Box>
+        <Box padding={3} backgroundColor="muted">Item 3</Box>
       </>
     ),
   },
@@ -83,7 +83,8 @@ export const CustomElement: Story = {
   args: {
     as: 'section',
     padding: 8,
-    style: { background: '#f0f0f0', borderRadius: '8px' },
+    backgroundColor: 'muted',
+    borderRadius: 'md',
     children: 'This box is rendered as a <section> element',
   },
 };

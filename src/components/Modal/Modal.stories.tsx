@@ -3,7 +3,9 @@ import { useState } from 'react';
 import { fn } from 'storybook/test';
 
 import { Modal } from './Modal.tsx';
+import { Box } from '../Box/Box.tsx';
 import { Button } from '../Button/Button.tsx';
+import { Text } from '../Text/Text.tsx';
 
 const meta = {
   title: 'Components/Modal',
@@ -30,7 +32,7 @@ export const Default: Story = {
   args: {
     isOpen: false,
   },
-  render: (args) => {
+  render: function Render(args) {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
@@ -45,15 +47,15 @@ export const Default: Story = {
           }}
           title="Modal Title"
           footer={
-            <>
+            <Box display="flex" gap={2} justifyContent="flex-end" fullWidth>
               <Button variant="outline" onClick={() => setIsOpen(false)}>Cancel</Button>
               <Button variant="solid" intent="info" onClick={() => setIsOpen(false)}>Save Changes</Button>
-            </>
+            </Box>
           }
         >
-          <p style={{ margin: 0, fontFamily: 'var(--ds-font-family-base)', color: 'var(--ds-color-fg-main)' }}>
+          <Text>
             This is the modal content. You can put any React components here.
-          </p>
+          </Text>
         </Modal>
       </>
     );
@@ -66,7 +68,7 @@ export const Large: Story = {
     size: 'lg',
     title: 'Large Modal',
   },
-  render: (args) => {
+  render: function Render(args) {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
@@ -80,11 +82,16 @@ export const Large: Story = {
             args.onClose();
           }}
         >
-          <div style={{ height: '1000px', background: 'linear-gradient(to bottom, var(--ds-color-info-muted), var(--ds-color-success-muted))', padding: '20px', borderRadius: '8px' }}>
-            <p style={{ margin: 0, fontFamily: 'var(--ds-font-family-base)', color: 'var(--ds-color-fg-main)' }}>
+          <Box 
+            height="1000px" 
+            padding={4}
+            backgroundColor="info-muted"
+            borderRadius="md"
+          >
+            <Text>
               This is a large modal with scrolling content.
-            </p>
-          </div>
+            </Text>
+          </Box>
         </Modal>
       </>
     );

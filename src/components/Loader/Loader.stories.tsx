@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Loader } from './Loader.tsx';
+import { Box } from '../Box/Box.tsx';
 
 const meta = {
   title: 'Components/Loader',
@@ -14,8 +15,9 @@ const meta = {
       control: 'select',
       options: ['sm', 'md', 'lg'],
     },
-    color: {
-      control: 'color',
+    intent: {
+      control: 'select',
+      options: ['neutral', 'info', 'success', 'warning', 'danger'],
     },
   },
 } satisfies Meta<typeof Loader>;
@@ -26,24 +28,28 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     size: 'md',
+    intent: 'info',
   },
 };
 
-export const Small: Story = {
-  args: {
-    size: 'sm',
-  },
+export const Intents: Story = {
+  render: () => (
+    <Box display="flex" gap={6} alignItems="center">
+      <Loader intent="neutral" />
+      <Loader intent="info" />
+      <Loader intent="success" />
+      <Loader intent="warning" />
+      <Loader intent="danger" />
+    </Box>
+  ),
 };
 
-export const Large: Story = {
-  args: {
-    size: 'lg',
-  },
-};
-
-export const CustomColor: Story = {
-  args: {
-    size: 'md',
-    color: '#ef4444',
-  },
+export const Sizes: Story = {
+  render: () => (
+    <Box display="flex" gap={6} alignItems="center">
+      <Loader size="sm" />
+      <Loader size="md" />
+      <Loader size="lg" />
+    </Box>
+  ),
 };

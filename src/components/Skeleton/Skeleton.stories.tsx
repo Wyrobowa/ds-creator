@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Skeleton } from './Skeleton.tsx';
+import { Box } from '../Box/Box.tsx';
 
 const meta = {
   title: 'Components/Skeleton',
@@ -32,22 +33,22 @@ export const Circular: Story = {
 
 export const Text: Story = {
   render: () => (
-    <div style={{ width: '300px' }}>
+    <Box width="300px">
       <Skeleton variant="text" width="100%" />
       <Skeleton variant="text" width="80%" />
       <Skeleton variant="text" width="60%" />
-    </div>
+    </Box>
   ),
 };
 
 export const Combined: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: '16px', width: '300px' }}>
+    <Box display="flex" gap={4} width="300px">
       <Skeleton variant="circular" width={40} height={40} />
-      <div style={{ flex: 1 }}>
+      <Box flex={1}>
         <Skeleton variant="text" width="100%" />
         <Skeleton variant="text" width="70%" />
-      </div>
-    </div>
+      </Box>
+    </Box>
   ),
 };

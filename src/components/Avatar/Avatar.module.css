@@ -17,6 +17,10 @@
   object-fit: cover;
 }
 
+.defaultIcon {
+  padding: 20%;
+}
+
 .fallback {
   display: flex;
   align-items: center;

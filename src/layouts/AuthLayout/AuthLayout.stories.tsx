@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { AuthLayout } from './AuthLayout.tsx';
+import { Box } from '../../components/Box/Box.tsx';
 import { Button } from '../../components/Button/Button.tsx';
 import { Input } from '../../components/Input/Input.tsx';
+import { Text } from '../../components/Text/Text.tsx';
 
 const meta = {
   title: 'Examples/Layouts/Auth',
@@ -33,19 +35,21 @@ export const Login: Story = {
     title: 'Welcome Back',
     description: 'Please enter your details to sign in to your account.',
     children: (
-      <form style={{ display: 'flex', flexDirection: 'column', gap: '20px' }} onSubmit={(e) => e.preventDefault()}>
+      <Box as="form" display="flex" flexDirection="column" gap={6} onSubmit={(e) => e.preventDefault()}>
         <Input label="Email Address" type="email" placeholder="name@company.com" required />
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+        <Box display="flex" flexDirection="column" gap={2}>
           <Input label="Password" type="password" placeholder="••••••••" required />
-          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-            <Button variant="subtle" size="sm" style={{ padding: 0 }}>Forgot password?</Button>
-          </div>
-        </div>
-        <Button variant="solid" intent="info" type="submit" style={{ width: '100%' }}>Sign In</Button>
-        <div style={{ textAlign: 'center', fontSize: '14px', color: 'var(--ds-color-fg-subtle)' }}>
-          Don't have an account? <Button variant="subtle" size="sm" style={{ padding: 0 }}>Sign up</Button>
-        </div>
-      </form>
+          <Box display="flex" justifyContent="flex-end">
+            <Button variant="subtle" size="sm" className="p-0">Forgot password?</Button>
+          </Box>
+        </Box>
+        <Button variant="solid" intent="info" type="submit" className="w-full">Sign In</Button>
+        <Box textAlign="center">
+          <Text variant="body-sm" color="subtle">
+            Don't have an account? <Button variant="subtle" size="sm" className="p-0">Sign up</Button>
+          </Text>
+        </Box>
+      </Box>
     ),
   },
 };
@@ -56,18 +60,20 @@ export const SignUp: Story = {
     title: 'Create an Account',
     description: 'Join thousands of designers building better products.',
     children: (
-      <form style={{ display: 'flex', flexDirection: 'column', gap: '20px' }} onSubmit={(e) => e.preventDefault()}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+      <Box as="form" display="flex" flexDirection="column" gap={6} onSubmit={(e) => e.preventDefault()}>
+        <Box display="grid" gridTemplateColumns="1fr 1fr" gap={4}>
           <Input label="First Name" placeholder="Jane" required />
           <Input label="Last Name" placeholder="Doe" required />
-        </div>
+        </Box>
         <Input label="Email Address" type="email" placeholder="name@company.com" required />
         <Input label="Password" type="password" placeholder="Create a password" required helperText="Must be at least 8 characters." />
-        <Button variant="solid" intent="info" type="submit" style={{ width: '100%' }}>Get Started</Button>
-        <div style={{ textAlign: 'center', fontSize: '14px', color: 'var(--ds-color-fg-subtle)' }}>
-          Already have an account? <Button variant="subtle" size="sm" style={{ padding: 0 }}>Log in</Button>
-        </div>
-      </form>
+        <Button variant="solid" intent="info" type="submit" className="w-full">Get Started</Button>
+        <Box textAlign="center">
+          <Text variant="body-sm" color="subtle">
+            Already have an account? <Button variant="subtle" size="sm" className="p-0">Log in</Button>
+          </Text>
+        </Box>
+      </Box>
     ),
   },
 };
