@@ -9,6 +9,8 @@ export default defineConfig({
     react(),
     dts({
       insertTypesEntry: true,
+      include: ['src'],
+      tsconfigPath: './tsconfig.app.json',
     }),
   ],
   build: {

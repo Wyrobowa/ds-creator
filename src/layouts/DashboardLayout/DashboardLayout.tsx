@@ -1,20 +1,6 @@
-import type { ReactNode } from 'react';
-
 import styles from './DashboardLayout.module.css';
-import { Header } from '../components/Header/Header';
-
-export interface DashboardLayoutProps {
-  headerLogo?: ReactNode;
-  headerTitle?: string;
-  breadcrumbs?: ReactNode;
-  actions?: ReactNode;
-  stats?: ReactNode;
-  children: ReactNode;
-  user?: { name: string };
-  onLogin?: () => void;
-  onLogout?: () => void;
-  onCreateAccount?: () => void;
-}
+import type { DashboardLayoutProps } from './DashboardLayout.types.tsx';
+import { Header } from '../../components/Header/Header.tsx';
 
 export const DashboardLayout = ({
   headerLogo,

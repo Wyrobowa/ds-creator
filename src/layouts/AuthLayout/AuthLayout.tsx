@@ -1,13 +1,5 @@
-import type { ReactNode } from 'react';
-
 import styles from './AuthLayout.module.css';
-
-export interface AuthLayoutProps {
-  logo?: ReactNode;
-  title?: string;
-  description?: string;
-  children: ReactNode;
-}
+import type { AuthLayoutProps } from './AuthLayout.types.tsx';
 
 export const AuthLayout = ({
   logo,

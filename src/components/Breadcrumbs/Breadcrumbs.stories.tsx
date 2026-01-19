@@ -1,15 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Breadcrumb, BreadcrumbItem } from './Breadcrumb.tsx';
+import { Breadcrumbs, BreadcrumbItem } from './Breadcrumbs.tsx';
 
 const meta = {
-  title: 'Components/Breadcrumb',
-  component: Breadcrumb,
+  title: 'Components/Breadcrumbs',
+  component: Breadcrumbs,
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
   },
-} satisfies Meta<typeof Breadcrumb>;
+} satisfies Meta<typeof Breadcrumbs>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -17,11 +17,11 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {},
   render: (args) => (
-    <Breadcrumb {...args}>
+    <Breadcrumbs {...args}>
       <BreadcrumbItem href="/">Home</BreadcrumbItem>
       <BreadcrumbItem href="/components">Components</BreadcrumbItem>
-      <BreadcrumbItem isCurrent>Breadcrumb</BreadcrumbItem>
-    </Breadcrumb>
+      <BreadcrumbItem isCurrent>Breadcrumbs</BreadcrumbItem>
+    </Breadcrumbs>
   ),
 };
 
@@ -30,11 +30,11 @@ export const CustomSeparator: Story = {
     separator: '>',
   },
   render: (args) => (
-    <Breadcrumb {...args}>
+    <Breadcrumbs {...args}>
       <BreadcrumbItem href="/">Home</BreadcrumbItem>
       <BreadcrumbItem href="/projects">Projects</BreadcrumbItem>
       <BreadcrumbItem href="/projects/123">Project Details</BreadcrumbItem>
       <BreadcrumbItem isCurrent>Settings</BreadcrumbItem>
-    </Breadcrumb>
+    </Breadcrumbs>
   ),
 };

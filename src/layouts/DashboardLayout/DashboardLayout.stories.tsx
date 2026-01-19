@@ -2,10 +2,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
 import { DashboardLayout } from './DashboardLayout.tsx';
-import { Badge } from '../components/Badge/Badge.tsx';
-import { Breadcrumb, BreadcrumbItem } from '../components/Breadcrumb/Breadcrumb.tsx';
-import { Button } from '../components/Button/Button.tsx';
-import { Card, CardHeader, CardContent } from '../components/Card/Card.tsx';
+import { Badge } from '../../components/Badge/Badge.tsx';
+import { Breadcrumbs, BreadcrumbItem } from '../../components/Breadcrumbs/Breadcrumbs.tsx';
+import { Button } from '../../components/Button/Button.tsx';
+import { Card, CardHeader, CardContent } from '../../components/Card/Card.tsx';
 
 const meta = {
   title: 'Examples/Layouts/Dashboard',
@@ -41,10 +41,10 @@ export const Overview: Story = {
     headerLogo: logo,
     user: { name: 'Design Creator' },
     breadcrumbs: (
-      <Breadcrumb>
+      <Breadcrumbs>
         <BreadcrumbItem href="#">Home</BreadcrumbItem>
         <BreadcrumbItem isCurrent>Dashboard</BreadcrumbItem>
-      </Breadcrumb>
+      </Breadcrumbs>
     ),
     actions: (
       <div style={{ display: 'flex', gap: '8px' }}>

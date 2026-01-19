@@ -1,19 +1,6 @@
-import type { ReactNode } from 'react';
-
 import styles from './SettingsLayout.module.css';
-import { Header } from '../components/Header/Header';
-
-export interface SettingsLayoutProps {
-  headerLogo?: ReactNode;
-  headerTitle?: string;
-  breadcrumbs?: ReactNode;
-  sidebar?: ReactNode;
-  children: ReactNode;
-  user?: { name: string };
-  onLogin?: () => void;
-  onLogout?: () => void;
-  onCreateAccount?: () => void;
-}
+import type { SettingsLayoutProps } from './SettingsLayout.types.tsx';
+import { Header } from '../../components/Header/Header.tsx';
 
 export const SettingsLayout = ({
   headerLogo,

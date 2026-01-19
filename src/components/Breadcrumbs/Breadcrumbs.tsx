@@ -1,8 +1,8 @@
 import clsx from 'clsx';
 import { Children, Fragment } from 'react';
 
-import styles from './Breadcrumb.module.css';
-import type { BreadcrumbProps, BreadcrumbItemProps } from './Breadcrumb.types.ts';
+import styles from './Breadcrumbs.module.css';
+import type { BreadcrumbsProps, BreadcrumbItemProps } from './Breadcrumbs.types.ts';
 
 export const BreadcrumbItem = ({
   href,
@@ -31,16 +31,16 @@ export const BreadcrumbItem = ({
   );
 };
 
-export const Breadcrumb = ({
+export const Breadcrumbs = ({
   children,
   separator = '/',
   className,
   ...props
-}: BreadcrumbProps) => {
+}: BreadcrumbsProps) => {
   const items = Children.toArray(children);
 
   return (
-    <nav aria-label="Breadcrumb" className={clsx(styles.root, className)} {...props}>
+    <nav aria-label="Breadcrumbs" className={clsx(styles.root, className)} {...props}>
       <ol className={styles.list}>
         {items.map((item, index) => (
           <Fragment key={index}>

@@ -1,6 +1,6 @@
 import type { ReactNode, AnchorHTMLAttributes, HTMLAttributes } from 'react';
 
-export interface BreadcrumbProps extends HTMLAttributes<HTMLElement> {
+export interface BreadcrumbsProps extends HTMLAttributes<HTMLElement> {
   children?: ReactNode;
   separator?: ReactNode;
   className?: string;

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { AuthLayout } from './AuthLayout.tsx';
-import { Button } from '../components/Button/Button.tsx';
-import { Input } from '../components/Input/Input.tsx';
+import { Button } from '../../components/Button/Button.tsx';
+import { Input } from '../../components/Input/Input.tsx';
 
 const meta = {
   title: 'Examples/Layouts/Auth',

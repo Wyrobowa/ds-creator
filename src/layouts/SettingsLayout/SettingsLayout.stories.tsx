@@ -2,12 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
 import { SettingsLayout } from './SettingsLayout.tsx';
-import { Breadcrumb, BreadcrumbItem } from '../components/Breadcrumb/Breadcrumb.tsx';
-import { Button } from '../components/Button/Button.tsx';
-import { Card, CardHeader, CardContent, CardFooter } from '../components/Card/Card.tsx';
-import { Input } from '../components/Input/Input.tsx';
-import { Notification } from '../components/Notification/Notification.tsx';
-import { Textarea } from '../components/Textarea/Textarea.tsx';
+import { Breadcrumbs, BreadcrumbItem } from '../../components/Breadcrumbs/Breadcrumbs.tsx';
+import { Button } from '../../components/Button/Button.tsx';
+import { Card, CardHeader, CardContent, CardFooter } from '../../components/Card/Card.tsx';
+import { Input } from '../../components/Input/Input.tsx';
+import { Notification } from '../../components/Notification/Notification.tsx';
+import { Textarea } from '../../components/Textarea/Textarea.tsx';
 
 const meta = {
   title: 'Examples/Layouts/Settings',
@@ -30,11 +30,11 @@ export const ProfileSettings: Story = {
   args: {
     user: { name: 'Design Creator' },
     breadcrumbs: (
-      <Breadcrumb>
+      <Breadcrumbs>
         <BreadcrumbItem href="#">Home</BreadcrumbItem>
         <BreadcrumbItem href="#">Settings</BreadcrumbItem>
         <BreadcrumbItem isCurrent>Profile</BreadcrumbItem>
-      </Breadcrumb>
+      </Breadcrumbs>
     ),
     sidebar: (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', width: '200px' }}>
