@@ -1,6 +1,6 @@
-import * as fs from "node:fs";
-import * as path from "node:path";
-import * as fse from "fs-extra";
+import * as fs from 'node:fs';
+import * as path from 'node:path';
+import * as fse from 'fs-extra';
 
 type Params = {
   templateDir: string;
@@ -8,11 +8,7 @@ type Params = {
   projectName: string;
 };
 
-export async function createProjectFromTemplate({
-  templateDir,
-  targetDir,
-  projectName,
-}: Params) {
+export async function createProjectFromTemplate({ templateDir, targetDir, projectName }: Params) {
   if (!fs.existsSync(templateDir)) {
     throw new Error(`Template folder not found: ${templateDir}`);
   }
@@ -26,21 +22,21 @@ export async function createProjectFromTemplate({
     filter: (src) => {
       const base = path.basename(src);
       // Safety: never copy node_modules if someone accidentally had it in template
-      if (base === "node_modules") return false;
-      if (base === "dist") return false;
+      if (base === 'node_modules') return false;
+      if (base === 'dist') return false;
       return true;
     },
   });
 
   // Patch package.json name
-  const pkgPath = path.join(targetDir, "package.json");
+  const pkgPath = path.join(targetDir, 'package.json');
   if (!fs.existsSync(pkgPath)) {
     throw new Error(`Template is missing package.json: ${pkgPath}`);
   }
 
-  const pkgRaw = await fse.readFile(pkgPath, "utf8");
+  const pkgRaw = await fs.promises.readFile(pkgPath, 'utf8');
   const pkg = JSON.parse(pkgRaw) as Record<string, unknown>;
   pkg.name = projectName;
 
-  await fse.writeFile(pkgPath, JSON.stringify(pkg, null, 2) + "\n", "utf8");
+  await fs.promises.writeFile(pkgPath, JSON.stringify(pkg, null, 2) + '\n', 'utf8');
 }
