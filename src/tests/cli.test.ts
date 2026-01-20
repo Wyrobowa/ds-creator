@@ -25,22 +25,6 @@ beforeAll(async () => {
 });
 
 describe('ds-creator CLI', () => {
-  it('fails when target directory already exists', async () => {
-    const tmp = mkTempDir();
-    const projectName = 'existing-ds';
-    const targetDir = path.join(tmp, projectName);
-
-    fs.mkdirSync(targetDir, { recursive: true });
-
-    const result = await execa('node', [distEntry, projectName], {
-      cwd: tmp,
-      reject: false,
-    });
-
-    expect(result.exitCode).not.toBe(0);
-    expect(result.stderr + result.stdout).toMatch(/already exists/i);
-  });
-
   it('prints help', async () => {
     const tmp = mkTempDir();
 
@@ -73,6 +57,12 @@ describe('ds-creator CLI', () => {
     // package.json patched
     const pkg = readJson(path.join(targetDir, 'package.json'));
     expect(pkg.name).toBe(projectName);
+    expect(pkg.version).toBe('0.1.0');
+    expect(pkg.author).toBeUndefined();
+
+    // README patched
+    const readme = fs.readFileSync(path.join(targetDir, 'README.md'), 'utf8');
+    expect(readme).toMatch(/^# my-ds-test$/m);
   });
 
   it('does not copy node_modules/dist from template', async () => {
@@ -108,5 +98,21 @@ describe('ds-creator CLI', () => {
       fs.rmSync(path.join(templateDir, 'node_modules'), { recursive: true, force: true });
       fs.rmSync(path.join(templateDir, 'dist'), { recursive: true, force: true });
     }
+  });
+
+  it('sanitizes package.json name for npm', async () => {
+    const tmp = mkTempDir();
+    const projectName = 'My DS! 😺';
+    const targetDir = path.join(tmp, projectName);
+
+    const result = await execa('node', [distEntry, projectName], {
+      cwd: tmp,
+      reject: false,
+    });
+
+    expect(result.exitCode).toBe(0);
+
+    const pkg = readJson(path.join(targetDir, 'package.json'));
+    expect(pkg.name).toBe('my-ds');
   });
 });

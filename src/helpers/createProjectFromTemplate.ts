@@ -1,6 +1,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as fse from 'fs-extra';
+import { normalizePackageName } from './normalizePackageName.js';
 
 type Params = {
   templateDir: string;
@@ -11,10 +12,6 @@ type Params = {
 export async function createProjectFromTemplate({ templateDir, targetDir, projectName }: Params) {
   if (!fs.existsSync(templateDir)) {
     throw new Error(`Template folder not found: ${templateDir}`);
-  }
-
-  if (fs.existsSync(targetDir)) {
-    throw new Error(`Target folder already exists: ${targetDir}`);
   }
 
   // Copy everything from template/
@@ -36,7 +33,25 @@ export async function createProjectFromTemplate({ templateDir, targetDir, projec
 
   const pkgRaw = await fs.promises.readFile(pkgPath, 'utf8');
   const pkg = JSON.parse(pkgRaw) as Record<string, unknown>;
-  pkg.name = projectName;
+  const normalizedPkgName = normalizePackageName(projectName);
+
+  if (!normalizedPkgName || normalizedPkgName === '') {
+    throw new Error('Project name results in an empty package name.');
+  }
+
+  console.log(`\n📦 Package name: ${normalizedPkgName}`);
+
+  pkg.name = normalizedPkgName;
+  pkg.version = '0.1.0';
+  delete pkg.author;
 
   await fs.promises.writeFile(pkgPath, JSON.stringify(pkg, null, 2) + '\n', 'utf8');
+
+  // Patch README.md if it exists
+  const readmePath = path.join(targetDir, 'README.md');
+  if (fs.existsSync(readmePath)) {
+    let readme = await fs.promises.readFile(readmePath, 'utf8');
+    readme = readme.replace(/^# .*$/m, `# ${projectName}`);
+    await fs.promises.writeFile(readmePath, readme, 'utf8');
+  }
 }

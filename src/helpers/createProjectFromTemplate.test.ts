@@ -1,0 +1,130 @@
+import { describe, it, expect, beforeEach } from 'vitest';
+import * as fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+
+import { createProjectFromTemplate } from './createProjectFromTemplate.js';
+
+const mkTempDir = (prefix = 'ds-creator-test-') => fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+
+const writeJson = (filePath: string, data: unknown) => {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + '\n', 'utf8');
+};
+
+const readJson = (filePath: string) => JSON.parse(fs.readFileSync(filePath, 'utf8'));
+
+describe('createProjectFromTemplate', () => {
+  let tmp: string;
+
+  beforeEach(() => {
+    tmp = mkTempDir();
+  });
+
+  it('copies template to target and patches package.json name (normalized)', async () => {
+    const templateDir = path.join(tmp, 'template');
+    const targetDir = path.join(tmp, 'out');
+
+    // minimal template structure
+    fs.mkdirSync(path.join(templateDir, 'src'), { recursive: true });
+    fs.mkdirSync(path.join(templateDir, '.storybook'), { recursive: true });
+
+    // required file
+    writeJson(path.join(templateDir, 'package.json'), { name: '__PACKAGE__', version: '0.0.0' });
+
+    await createProjectFromTemplate({
+      templateDir,
+      targetDir,
+      projectName: 'My DS!',
+    });
+
+    expect(fs.existsSync(targetDir)).toBe(true);
+    expect(fs.existsSync(path.join(targetDir, 'src'))).toBe(true);
+    expect(fs.existsSync(path.join(targetDir, '.storybook'))).toBe(true);
+
+    const pkg = readJson(path.join(targetDir, 'package.json'));
+    expect(pkg.name).toBe('my-ds');
+    expect(pkg.version).toBe('0.1.0');
+    expect(pkg.author).toBeUndefined();
+  });
+
+  it('patches README.md with project name', async () => {
+    const templateDir = path.join(tmp, 'template');
+    const targetDir = path.join(tmp, 'out');
+
+    fs.mkdirSync(templateDir, { recursive: true });
+    writeJson(path.join(templateDir, 'package.json'), { name: 'tpl' });
+    fs.writeFileSync(path.join(templateDir, 'README.md'), '# Old Name\nSome content', 'utf8');
+
+    await createProjectFromTemplate({
+      templateDir,
+      targetDir,
+      projectName: 'New DS',
+    });
+
+    const readme = fs.readFileSync(path.join(targetDir, 'README.md'), 'utf8');
+    expect(readme).toMatch(/^# New DS$/m);
+    expect(readme).toMatch(/Some content/);
+  });
+
+  it('throws if templateDir does not exist', async () => {
+    const templateDir = path.join(tmp, 'missing-template');
+    const targetDir = path.join(tmp, 'out');
+
+    await expect(
+      createProjectFromTemplate({ templateDir, targetDir, projectName: 'my-ds' })
+    ).rejects.toThrow(/Template folder not found/i);
+  });
+
+  it('throws if template is missing package.json', async () => {
+    const templateDir = path.join(tmp, 'template');
+    const targetDir = path.join(tmp, 'out');
+
+    fs.mkdirSync(templateDir, { recursive: true });
+
+    await expect(
+      createProjectFromTemplate({ templateDir, targetDir, projectName: 'my-ds' })
+    ).rejects.toThrow(/missing package\.json/i);
+  });
+
+  it('does not copy node_modules and dist from template', async () => {
+    const templateDir = path.join(tmp, 'template');
+    const targetDir = path.join(tmp, 'out');
+
+    // template structure
+    fs.mkdirSync(path.join(templateDir, 'src'), { recursive: true });
+    writeJson(path.join(templateDir, 'package.json'), { name: '__PACKAGE__', version: '0.0.0' });
+
+    // junk folders that should never be copied
+    fs.mkdirSync(path.join(templateDir, 'node_modules'), { recursive: true });
+    fs.writeFileSync(path.join(templateDir, 'node_modules', 'junk.txt'), 'junk', 'utf8');
+
+    fs.mkdirSync(path.join(templateDir, 'dist'), { recursive: true });
+    fs.writeFileSync(path.join(templateDir, 'dist', 'junk.txt'), 'junk', 'utf8');
+
+    await createProjectFromTemplate({
+      templateDir,
+      targetDir,
+      projectName: 'my-ds',
+    });
+
+    expect(fs.existsSync(path.join(targetDir, 'node_modules'))).toBe(false);
+    expect(fs.existsSync(path.join(targetDir, 'dist'))).toBe(false);
+  });
+
+  it('throws when projectName normalizes to an empty package name', async () => {
+    const templateDir = path.join(tmp, 'template');
+    const targetDir = path.join(tmp, 'out');
+
+    fs.mkdirSync(templateDir, { recursive: true });
+    writeJson(path.join(templateDir, 'package.json'), { name: '__PACKAGE__', version: '0.0.0' });
+
+    await expect(
+      createProjectFromTemplate({
+        templateDir,
+        targetDir,
+        projectName: '😺😺😺', // should normalize to empty
+      })
+    ).rejects.toThrow(/empty package name/i);
+  });
+});
