@@ -29,7 +29,14 @@ const meta = {
     },
     justifyContent: {
       control: 'select',
-      options: ['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly'],
+      options: [
+        'flex-start',
+        'center',
+        'flex-end',
+        'space-between',
+        'space-around',
+        'space-evenly',
+      ],
     },
   },
 } satisfies Meta<typeof Box>;
@@ -54,9 +61,15 @@ export const FlexRow: Story = {
     border: true,
     children: (
       <>
-        <Box padding={3} backgroundColor="subtle">Item 1</Box>
-        <Box padding={3} backgroundColor="subtle">Item 2</Box>
-        <Box padding={3} backgroundColor="subtle">Item 3</Box>
+        <Box padding={3} backgroundColor="subtle">
+          Item 1
+        </Box>
+        <Box padding={3} backgroundColor="subtle">
+          Item 2
+        </Box>
+        <Box padding={3} backgroundColor="subtle">
+          Item 3
+        </Box>
       </>
     ),
   },
@@ -71,9 +84,15 @@ export const FlexColumn: Story = {
     border: true,
     children: (
       <>
-        <Box padding={3} backgroundColor="subtle">Item 1</Box>
-        <Box padding={3} backgroundColor="subtle">Item 2</Box>
-        <Box padding={3} backgroundColor="subtle">Item 3</Box>
+        <Box padding={3} backgroundColor="subtle">
+          Item 1
+        </Box>
+        <Box padding={3} backgroundColor="subtle">
+          Item 2
+        </Box>
+        <Box padding={3} backgroundColor="subtle">
+          Item 3
+        </Box>
       </>
     ),
   },

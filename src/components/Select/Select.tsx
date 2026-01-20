@@ -27,25 +27,19 @@ export const Select = ({
       )}
       <select
         id={selectId}
-        className={clsx(
-          styles.selectRoot,
-          styles[size],
-          error && styles.error
-        )}
+        className={clsx(styles.selectRoot, styles[size], error && styles.error)}
         {...props}
       >
         {options
           ? options.map((option) => (
-            <option key={option.value} value={option.value} disabled={option.disabled}>
-              {option.label}
-            </option>
+              <option key={option.value} value={option.value} disabled={option.disabled}>
+                {option.label}
+              </option>
             ))
           : children}
       </select>
       {helperText && (
-        <span className={clsx(styles.helperText, error && styles.errorText)}>
-          {helperText}
-        </span>
+        <span className={clsx(styles.helperText, error && styles.errorText)}>{helperText}</span>
       )}
     </div>
   );

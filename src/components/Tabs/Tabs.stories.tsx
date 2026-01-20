@@ -17,7 +17,11 @@ type Story = StoryObj<typeof meta>;
 const items = [
   { id: 'account', label: 'Account', content: 'Account settings and information.' },
   { id: 'password', label: 'Password', content: 'Change your password and security settings.' },
-  { id: 'notifications', label: 'Notifications', content: 'Manage your email and push notifications.' },
+  {
+    id: 'notifications',
+    label: 'Notifications',
+    content: 'Manage your email and push notifications.',
+  },
 ];
 
 export const Line: Story = {

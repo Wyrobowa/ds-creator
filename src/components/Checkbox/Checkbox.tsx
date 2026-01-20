@@ -45,9 +45,7 @@ export const Checkbox = ({
         {label && <span className={styles.label}>{label}</span>}
       </label>
       {helperText && (
-        <span className={clsx(styles.helperText, error && styles.errorText)}>
-          {helperText}
-        </span>
+        <span className={clsx(styles.helperText, error && styles.errorText)}>{helperText}</span>
       )}
     </div>
   );

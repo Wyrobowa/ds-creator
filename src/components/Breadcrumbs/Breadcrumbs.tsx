@@ -17,11 +17,7 @@ export const BreadcrumbItem = ({
     <li className={styles.item}>
       <Component
         href={href}
-        className={clsx(
-          styles.link,
-          isCurrent && styles.current,
-          className
-        )}
+        className={clsx(styles.link, isCurrent && styles.current, className)}
         aria-current={isCurrent ? 'page' : undefined}
         {...props}
       >

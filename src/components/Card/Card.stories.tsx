@@ -32,18 +32,19 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: (args) => (
     <Card {...args} className="w-[400px]">
-      <CardHeader 
-        title="Card Title" 
-        subtitle="This is a card subtitle providing more context." 
-      />
+      <CardHeader title="Card Title" subtitle="This is a card subtitle providing more context." />
       <CardContent>
         <Text>
           This is the main content area of the card. You can put any components or text here.
         </Text>
       </CardContent>
       <CardFooter>
-        <Button variant="outline" size="sm">Cancel</Button>
-        <Button variant="solid" size="sm" intent="info">Confirm</Button>
+        <Button variant="outline" size="sm">
+          Cancel
+        </Button>
+        <Button variant="solid" size="sm" intent="info">
+          Confirm
+        </Button>
       </CardFooter>
     </Card>
   ),
@@ -53,9 +54,7 @@ export const Simple: Story = {
   render: (args) => (
     <Card {...args} className="w-[300px]">
       <CardContent>
-        <Text>
-          A simple card with only content and no border.
-        </Text>
+        <Text>A simple card with only content and no border.</Text>
       </CardContent>
     </Card>
   ),
@@ -68,18 +67,19 @@ export const Simple: Story = {
 export const BackgroundColor: Story = {
   render: (args) => (
     <Card {...args} className="w-[400px]" backgroundColor="subtle">
-      <CardHeader
-        title="Card Title"
-        subtitle="This is a card subtitle providing more context."
-        />
+      <CardHeader title="Card Title" subtitle="This is a card subtitle providing more context." />
       <CardContent>
         <Text>
           This is the main content area of the card. You can put any components or text here.
         </Text>
       </CardContent>
       <CardFooter>
-        <Button variant="outline" size="sm">Cancel</Button>
-        <Button variant="solid" size="sm" intent="info">Confirm</Button>
+        <Button variant="outline" size="sm">
+          Cancel
+        </Button>
+        <Button variant="solid" size="sm" intent="info">
+          Confirm
+        </Button>
       </CardFooter>
     </Card>
   ),

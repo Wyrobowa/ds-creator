@@ -25,17 +25,11 @@ export const Input = ({
       )}
       <input
         id={inputId}
-        className={clsx(
-          styles.inputRoot,
-          styles[size],
-          error && styles.error
-        )}
+        className={clsx(styles.inputRoot, styles[size], error && styles.error)}
         {...props}
       />
       {helperText && (
-        <span className={clsx(styles.helperText, error && styles.errorText)}>
-          {helperText}
-        </span>
+        <span className={clsx(styles.helperText, error && styles.errorText)}>{helperText}</span>
       )}
     </div>
   );

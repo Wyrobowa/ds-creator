@@ -21,7 +21,9 @@
   background-color: var(--ds-surface-0);
   color: var(--ds-text-1);
   padding: var(--ds-space-2) var(--ds-space-3);
-  transition: border-color var(--ds-transition-fast), box-shadow var(--ds-transition-fast);
+  transition:
+    border-color var(--ds-transition-fast),
+    box-shadow var(--ds-transition-fast);
   resize: vertical;
 }
 

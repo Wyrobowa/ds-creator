@@ -20,7 +20,9 @@
   border-radius: var(--ds-radius-md);
   background-color: var(--ds-surface-0);
   color: var(--ds-text-1);
-  transition: border-color var(--ds-transition-fast), box-shadow var(--ds-transition-fast);
+  transition:
+    border-color var(--ds-transition-fast),
+    box-shadow var(--ds-transition-fast);
 }
 
 .inputRoot:focus {
@@ -47,7 +49,10 @@
 }
 
 .md {
-  height: var(--ds-space-10, 40px); /* tokens.css doesn't have space-10, but Button uses 2.5 * space-4 */
+  height: var(
+    --ds-space-10,
+    40px
+  ); /* tokens.css doesn't have space-10, but Button uses 2.5 * space-4 */
   height: calc(var(--ds-space-4) * 2.5);
   padding: 0 var(--ds-space-4);
   font-size: var(--ds-font-size-sm);

@@ -30,10 +30,7 @@ export const Tabs = ({
 
   return (
     <div className={clsx(styles.root, className)}>
-      <div
-        role="tablist"
-        className={clsx(styles.tabList, variant === 'pill' && styles.pillList)}
-      >
+      <div role="tablist" className={clsx(styles.tabList, variant === 'pill' && styles.pillList)}>
         {items.map((item) => (
           <button
             key={item.id}

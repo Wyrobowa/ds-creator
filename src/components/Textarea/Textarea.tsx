@@ -27,17 +27,11 @@ export const Textarea = ({
       <textarea
         id={textareaId}
         rows={rows}
-        className={clsx(
-          styles.textareaRoot,
-          styles[size],
-          error && styles.error
-        )}
+        className={clsx(styles.textareaRoot, styles[size], error && styles.error)}
         {...props}
       />
       {helperText && (
-        <span className={clsx(styles.helperText, error && styles.errorText)}>
-          {helperText}
-        </span>
+        <span className={clsx(styles.helperText, error && styles.errorText)}>{helperText}</span>
       )}
     </div>
   );

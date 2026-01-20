@@ -11,31 +11,69 @@
 }
 
 /* Shadows */
-.shadowNone { box-shadow: none; }
-.shadowSm { box-shadow: var(--ds-shadow-sm); }
-.shadowMd { box-shadow: var(--ds-shadow-md); }
+.shadowNone {
+  box-shadow: none;
+}
+.shadowSm {
+  box-shadow: var(--ds-shadow-sm);
+}
+.shadowMd {
+  box-shadow: var(--ds-shadow-md);
+}
 
 /* Border Colors */
-.borderColor-main { border-color: var(--ds-border-1); }
-.borderColor-subtle { border-color: var(--ds-border-2); }
-.borderColor-danger { border-color: var(--ds-danger); }
-.borderColor-success { border-color: var(--ds-success); }
-.borderColor-info { border-color: var(--ds-info); }
-.borderColor-warning { border-color: var(--ds-warning); }
+.borderColor-main {
+  border-color: var(--ds-border-1);
+}
+.borderColor-subtle {
+  border-color: var(--ds-border-2);
+}
+.borderColor-danger {
+  border-color: var(--ds-danger);
+}
+.borderColor-success {
+  border-color: var(--ds-success);
+}
+.borderColor-info {
+  border-color: var(--ds-info);
+}
+.borderColor-warning {
+  border-color: var(--ds-warning);
+}
 
 /* Background Color */
-.backgroundColor-none { background-color: transparent; }
-.backgroundColor-subtle { background-color: var(--ds-surface-1); }
-.backgroundColor-danger-subtle { background-color: var(--ds-danger-subtle); }
-.backgroundColor-success-subtle { background-color: var(--ds-success-subtle); }
-.backgroundColor-warning-subtle { background-color: var(--ds-warning-subtle); }
-.backgroundColor-info-subtle { background-color: var(--ds-info-subtle); }
+.backgroundColor-none {
+  background-color: transparent;
+}
+.backgroundColor-subtle {
+  background-color: var(--ds-surface-1);
+}
+.backgroundColor-danger-subtle {
+  background-color: var(--ds-danger-subtle);
+}
+.backgroundColor-success-subtle {
+  background-color: var(--ds-success-subtle);
+}
+.backgroundColor-warning-subtle {
+  background-color: var(--ds-warning-subtle);
+}
+.backgroundColor-info-subtle {
+  background-color: var(--ds-info-subtle);
+}
 
 /* Paddings */
-.pNone { padding: 0; }
-.pSm { padding: var(--ds-space-4); }
-.pMd { padding: var(--ds-space-6); }
-.pLg { padding: var(--ds-space-8); }
+.pNone {
+  padding: 0;
+}
+.pSm {
+  padding: var(--ds-space-4);
+}
+.pMd {
+  padding: var(--ds-space-6);
+}
+.pLg {
+  padding: var(--ds-space-8);
+}
 
 /* Subcomponents */
 .header {

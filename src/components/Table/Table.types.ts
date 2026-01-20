@@ -1,4 +1,9 @@
-import type { HTMLAttributes, TableHTMLAttributes, TdHTMLAttributes, ThHTMLAttributes } from 'react';
+import type {
+  HTMLAttributes,
+  TableHTMLAttributes,
+  TdHTMLAttributes,
+  ThHTMLAttributes,
+} from 'react';
 
 export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
   striped?: boolean;
@@ -7,13 +12,13 @@ export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
   isLoading?: boolean;
 }
 
-export type TableHeaderProps = HTMLAttributes<HTMLTableSectionElement>
+export type TableHeaderProps = HTMLAttributes<HTMLTableSectionElement>;
 
-export type TableBodyProps = HTMLAttributes<HTMLTableSectionElement>
+export type TableBodyProps = HTMLAttributes<HTMLTableSectionElement>;
 
-export type TableFooterProps = HTMLAttributes<HTMLTableSectionElement>
+export type TableFooterProps = HTMLAttributes<HTMLTableSectionElement>;
 
-export type TableRowProps = HTMLAttributes<HTMLTableRowElement>
+export type TableRowProps = HTMLAttributes<HTMLTableRowElement>;
 
 export interface TableHeadProps extends ThHTMLAttributes<HTMLTableCellElement> {
   align?: 'left' | 'center' | 'right' | 'justify' | 'char';

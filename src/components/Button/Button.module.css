@@ -18,11 +18,11 @@
 
   /* 3. Global Transitions */
   transition:
-          background-color var(--ds-transition-fast),
-          color var(--ds-transition-fast),
-          border-color var(--ds-transition-fast),
-          box-shadow var(--ds-transition-fast),
-          transform var(--ds-transition-fast);
+    background-color var(--ds-transition-fast),
+    color var(--ds-transition-fast),
+    border-color var(--ds-transition-fast),
+    box-shadow var(--ds-transition-fast),
+    transform var(--ds-transition-fast);
 }
 
 /* Size Mapping - 5 Size Scale */
@@ -238,7 +238,7 @@
   cursor: not-allowed;
   filter: grayscale(0.8);
 }
-  
+
 .fullWidth {
   width: 100%;
 }

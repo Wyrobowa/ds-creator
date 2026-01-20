@@ -35,18 +35,31 @@ export const Login: Story = {
     title: 'Welcome Back',
     description: 'Please enter your details to sign in to your account.',
     children: (
-      <Box as="form" display="flex" flexDirection="column" gap={6} onSubmit={(e) => e.preventDefault()}>
+      <Box
+        as="form"
+        display="flex"
+        flexDirection="column"
+        gap={6}
+        onSubmit={(e) => e.preventDefault()}
+      >
         <Input label="Email Address" type="email" placeholder="name@company.com" required />
         <Box display="flex" flexDirection="column" gap={2}>
           <Input label="Password" type="password" placeholder="••••••••" required />
           <Box display="flex" justifyContent="flex-end">
-            <Button variant="subtle" size="sm" className="p-0">Forgot password?</Button>
+            <Button variant="subtle" size="sm" className="p-0">
+              Forgot password?
+            </Button>
           </Box>
         </Box>
-        <Button variant="solid" intent="info" type="submit" className="w-full">Sign In</Button>
+        <Button variant="solid" intent="info" type="submit" className="w-full">
+          Sign In
+        </Button>
         <Box textAlign="center">
           <Text variant="body-sm" color="subtle">
-            Don't have an account? <Button variant="subtle" size="sm" className="p-0">Sign up</Button>
+            Don't have an account?{' '}
+            <Button variant="subtle" size="sm" className="p-0">
+              Sign up
+            </Button>
           </Text>
         </Box>
       </Box>
@@ -60,17 +73,34 @@ export const SignUp: Story = {
     title: 'Create an Account',
     description: 'Join thousands of designers building better products.',
     children: (
-      <Box as="form" display="flex" flexDirection="column" gap={6} onSubmit={(e) => e.preventDefault()}>
+      <Box
+        as="form"
+        display="flex"
+        flexDirection="column"
+        gap={6}
+        onSubmit={(e) => e.preventDefault()}
+      >
         <Box display="grid" gridTemplateColumns="1fr 1fr" gap={4}>
           <Input label="First Name" placeholder="Jane" required />
           <Input label="Last Name" placeholder="Doe" required />
         </Box>
         <Input label="Email Address" type="email" placeholder="name@company.com" required />
-        <Input label="Password" type="password" placeholder="Create a password" required helperText="Must be at least 8 characters." />
-        <Button variant="solid" intent="info" type="submit" className="w-full">Get Started</Button>
+        <Input
+          label="Password"
+          type="password"
+          placeholder="Create a password"
+          required
+          helperText="Must be at least 8 characters."
+        />
+        <Button variant="solid" intent="info" type="submit" className="w-full">
+          Get Started
+        </Button>
         <Box textAlign="center">
           <Text variant="body-sm" color="subtle">
-            Already have an account? <Button variant="subtle" size="sm" className="p-0">Log in</Button>
+            Already have an account?{' '}
+            <Button variant="subtle" size="sm" className="p-0">
+              Log in
+            </Button>
           </Text>
         </Box>
       </Box>

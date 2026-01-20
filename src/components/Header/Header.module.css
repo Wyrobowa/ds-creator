@@ -28,11 +28,11 @@ svg {
 .title {
   display: inline-block;
   vertical-align: top;
-  font-weight: var( --ds-font-weight-bold);
-  font-size: var( --ds-font-size-lg);
-  line-height: var( --ds-line-height-tight);
+  font-weight: var(--ds-font-weight-bold);
+  font-size: var(--ds-font-size-lg);
+  line-height: var(--ds-line-height-tight);
 }
 
 .welcome {
-  font-size: var( --ds-font-size-sm);
+  font-size: var(--ds-font-size-sm);
 }

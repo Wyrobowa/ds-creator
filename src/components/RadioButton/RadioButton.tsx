@@ -23,11 +23,7 @@ export const RadioButton = ({
           <input
             type="radio"
             id={inputId}
-            className={clsx(
-              styles.radioRoot,
-              styles[size],
-              error && styles.error
-            )}
+            className={clsx(styles.radioRoot, styles[size], error && styles.error)}
             {...props}
           />
           <span className={styles.checkmark} />
@@ -35,9 +31,7 @@ export const RadioButton = ({
         {label && <span className={styles.labelText}>{label}</span>}
       </label>
       {helperText && (
-        <span className={clsx(styles.helperText, error && styles.errorText)}>
-          {helperText}
-        </span>
+        <span className={clsx(styles.helperText, error && styles.errorText)}>{helperText}</span>
       )}
     </div>
   );

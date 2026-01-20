@@ -13,13 +13,7 @@ export const Badge = ({
 }: BadgeProps) => {
   return (
     <span
-      className={clsx(
-        styles.root,
-        styles[variant],
-        styles[size],
-        styles[intent],
-        className
-      )}
+      className={clsx(styles.root, styles[variant], styles[size], styles[intent], className)}
       {...props}
     >
       {children}

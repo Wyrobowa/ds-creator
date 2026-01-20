@@ -13,11 +13,7 @@ export const Notification = ({
   ...props
 }: NotificationProps) => {
   return (
-    <div
-      className={clsx(styles.root, styles[intent], className)}
-      role="alert"
-      {...props}
-    >
+    <div className={clsx(styles.root, styles[intent], className)} role="alert" {...props}>
       <div className={styles.content}>
         {title && <div className={styles.title}>{title}</div>}
         <div className={styles.message}>{children}</div>

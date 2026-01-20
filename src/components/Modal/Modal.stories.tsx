@@ -48,14 +48,16 @@ export const Default: Story = {
           title="Modal Title"
           footer={
             <Box display="flex" gap={2} justifyContent="flex-end" fullWidth>
-              <Button variant="outline" onClick={() => setIsOpen(false)}>Cancel</Button>
-              <Button variant="solid" intent="info" onClick={() => setIsOpen(false)}>Save Changes</Button>
+              <Button variant="outline" onClick={() => setIsOpen(false)}>
+                Cancel
+              </Button>
+              <Button variant="solid" intent="info" onClick={() => setIsOpen(false)}>
+                Save Changes
+              </Button>
             </Box>
           }
         >
-          <Text>
-            This is the modal content. You can put any React components here.
-          </Text>
+          <Text>This is the modal content. You can put any React components here.</Text>
         </Modal>
       </>
     );
@@ -82,15 +84,8 @@ export const Large: Story = {
             args.onClose();
           }}
         >
-          <Box 
-            height="1000px" 
-            padding={4}
-            backgroundColor="info-subtle"
-            borderRadius="md"
-          >
-            <Text>
-              This is a large modal with scrolling content.
-            </Text>
+          <Box height="1000px" padding={4} backgroundColor="info-subtle" borderRadius="md">
+            <Text>This is a large modal with scrolling content.</Text>
           </Box>
         </Modal>
       </>

@@ -7,11 +7,21 @@
 }
 
 /* Intents */
-.neutral { border-top-color: var(--ds-neutral); }
-.info { border-top-color: var(--ds-info); }
-.success { border-top-color: var(--ds-success); }
-.warning { border-top-color: var(--ds-warning); }
-.danger { border-top-color: var(--ds-danger); }
+.neutral {
+  border-top-color: var(--ds-neutral);
+}
+.info {
+  border-top-color: var(--ds-info);
+}
+.success {
+  border-top-color: var(--ds-success);
+}
+.warning {
+  border-top-color: var(--ds-warning);
+}
+.danger {
+  border-top-color: var(--ds-danger);
+}
 
 /* Sizes */
 .sm {

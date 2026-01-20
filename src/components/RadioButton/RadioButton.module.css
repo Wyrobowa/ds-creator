@@ -14,9 +14,15 @@
   color: var(--ds-text-1);
 }
 
-.label.sm { font-size: var(--ds-font-size-xs); }
-.label.md { font-size: var(--ds-font-size-sm); }
-.label.lg { font-size: var(--ds-font-size-base); }
+.label.sm {
+  font-size: var(--ds-font-size-xs);
+}
+.label.md {
+  font-size: var(--ds-font-size-sm);
+}
+.label.lg {
+  font-size: var(--ds-font-size-base);
+}
 
 .inputWrapper {
   position: relative;
@@ -63,7 +69,7 @@
 
 /* Inner circle for checked state */
 .checkmark::after {
-  content: "";
+  content: '';
   display: block;
   border-radius: var(--ds-radius-full);
   background-color: var(--ds-surface-0);
@@ -71,9 +77,18 @@
   transition: transform var(--ds-transition-fast);
 }
 
-.sm .checkmark::after { width: var(--ds-space-2); height: var(--ds-space-2); }
-.md .checkmark::after { width: var(--ds-space-2); height: var(--ds-space-2); }
-.lg .checkmark::after { width: var(--ds-space-3); height: var(--ds-space-3); }
+.sm .checkmark::after {
+  width: var(--ds-space-2);
+  height: var(--ds-space-2);
+}
+.md .checkmark::after {
+  width: var(--ds-space-2);
+  height: var(--ds-space-2);
+}
+.lg .checkmark::after {
+  width: var(--ds-space-3);
+  height: var(--ds-space-3);
+}
 
 /* Checked State */
 .radioRoot:checked ~ .checkmark {
@@ -129,8 +144,12 @@
   padding-left: calc(var(--ds-space-5, 1.25rem) + var(--ds-space-2));
 }
 
-.sm ~ .helperText { padding-left: calc(var(--ds-space-4) + var(--ds-space-2)); }
-.lg ~ .helperText { padding-left: calc(var(--ds-space-6) + var(--ds-space-2)); }
+.sm ~ .helperText {
+  padding-left: calc(var(--ds-space-4) + var(--ds-space-2));
+}
+.lg ~ .helperText {
+  padding-left: calc(var(--ds-space-6) + var(--ds-space-2));
+}
 
 .helperText.errorText {
   color: var(--ds-danger);

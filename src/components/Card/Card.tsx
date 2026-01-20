@@ -1,11 +1,11 @@
 import clsx from 'clsx';
 
 import styles from './Card.module.css';
-import type { 
-  CardProps, 
-  CardHeaderProps, 
-  CardContentProps, 
-  CardFooterProps 
+import type {
+  CardProps,
+  CardHeaderProps,
+  CardContentProps,
+  CardFooterProps,
 } from './Card.types.ts';
 
 export const Card = ({

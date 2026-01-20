@@ -40,11 +40,21 @@ export const ProfileSettings: Story = {
     ),
     sidebar: (
       <Box display="flex" flexDirection="column" gap={1} width="200px">
-        <Button variant="solid" intent="info" className="justify-start">Profile</Button>
-        <Button variant="subtle" className="justify-start">Account</Button>
-        <Button variant="subtle" className="justify-start">Security</Button>
-        <Button variant="subtle" className="justify-start">Notifications</Button>
-        <Button variant="subtle" className="justify-start">Integrations</Button>
+        <Button variant="solid" intent="info" className="justify-start">
+          Profile
+        </Button>
+        <Button variant="subtle" className="justify-start">
+          Account
+        </Button>
+        <Button variant="subtle" className="justify-start">
+          Security
+        </Button>
+        <Button variant="subtle" className="justify-start">
+          Notifications
+        </Button>
+        <Button variant="subtle" className="justify-start">
+          Integrations
+        </Button>
       </Box>
     ),
     children: (
@@ -52,9 +62,12 @@ export const ProfileSettings: Story = {
         <Notification intent="info" title="Public Profile">
           Your profile information will be visible to other members of your organization.
         </Notification>
-        
+
         <Card bordered>
-          <CardHeader title="General Information" subtitle="Update your personal details and how others see you." />
+          <CardHeader
+            title="General Information"
+            subtitle="Update your personal details and how others see you."
+          />
           <CardContent>
             <Box display="flex" flexDirection="column" gap={4}>
               <Box display="grid" gridTemplateColumns="1fr 1fr" gap={4}>
@@ -67,7 +80,9 @@ export const ProfileSettings: Story = {
           </CardContent>
           <CardFooter className="justify-end gap-2">
             <Button variant="outline">Cancel</Button>
-            <Button variant="solid" intent="info">Save Changes</Button>
+            <Button variant="solid" intent="info">
+              Save Changes
+            </Button>
           </CardFooter>
         </Card>
 
@@ -77,7 +92,9 @@ export const ProfileSettings: Story = {
             <Text color="subtle" className="mb-4">
               Once you delete your account, there is no going back. Please be certain.
             </Text>
-            <Button variant="outline" intent="danger">Delete Account</Button>
+            <Button variant="outline" intent="danger">
+              Delete Account
+            </Button>
           </CardContent>
         </Card>
       </Box>

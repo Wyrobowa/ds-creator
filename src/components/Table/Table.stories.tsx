@@ -47,12 +47,18 @@ export const Default: Story = {
             <TableCell>{row.email}</TableCell>
             <TableCell>{row.role}</TableCell>
             <TableCell>
-              <Badge intent={row.status === 'Active' ? 'success' : 'neutral'} variant="subtle" size="sm">
+              <Badge
+                intent={row.status === 'Active' ? 'success' : 'neutral'}
+                variant="subtle"
+                size="sm"
+              >
                 {row.status}
               </Badge>
             </TableCell>
             <TableCell align="right">
-              <Button variant="subtle" size="xs">Edit</Button>
+              <Button variant="subtle" size="xs">
+                Edit
+              </Button>
             </TableCell>
           </TableRow>
         ))}
@@ -86,7 +92,8 @@ export const TanStackTableExample: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'This example shows how you could wrap TanStack Table using our Table components. (Simulated integration)',
+        story:
+          'This example shows how you could wrap TanStack Table using our Table components. (Simulated integration)',
       },
     },
   },

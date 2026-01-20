@@ -4,14 +4,7 @@ import { useId } from 'react';
 import styles from './Switch.module.css';
 import type { SwitchProps } from './Switch.types.ts';
 
-export const Switch = ({
-  label,
-  helperText,
-  className,
-  disabled,
-  id,
-  ...props
-}: SwitchProps) => {
+export const Switch = ({ label, helperText, className, disabled, id, ...props }: SwitchProps) => {
   const generatedId = useId();
   const inputId = id || generatedId;
 

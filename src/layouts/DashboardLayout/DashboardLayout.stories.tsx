@@ -50,8 +50,12 @@ export const Overview: Story = {
     ),
     actions: (
       <Box display="flex" gap={2}>
-        <Button size="sm" variant="outline">Export</Button>
-        <Button size="sm" variant="solid" intent="info">New Component</Button>
+        <Button size="sm" variant="outline">
+          Export
+        </Button>
+        <Button size="sm" variant="solid" intent="info">
+          New Component
+        </Button>
       </Box>
     ),
     stats: (
@@ -60,35 +64,46 @@ export const Overview: Story = {
           <CardHeader title="Total Components" />
           <CardContent>
             <Text variant="h3">12</Text>
-            <Badge intent="success" size="sm">+2 this week</Badge>
+            <Badge intent="success" size="sm">
+              +2 this week
+            </Badge>
           </CardContent>
         </Card>
         <Card padding="md">
           <CardHeader title="Active Tokens" />
           <CardContent>
             <Text variant="h3">156</Text>
-            <Badge intent="neutral" size="sm">Stable</Badge>
+            <Badge intent="neutral" size="sm">
+              Stable
+            </Badge>
           </CardContent>
         </Card>
         <Card padding="md">
           <CardHeader title="System Health" />
           <CardContent>
             <Text variant="h3">98%</Text>
-            <Badge intent="info" size="sm">Optimal</Badge>
+            <Badge intent="info" size="sm">
+              Optimal
+            </Badge>
           </CardContent>
         </Card>
         <Card padding="md">
           <CardHeader title="Open Issues" />
           <CardContent>
             <Text variant="h3">3</Text>
-            <Badge intent="danger" size="sm">Requires action</Badge>
+            <Badge intent="danger" size="sm">
+              Requires action
+            </Badge>
           </CardContent>
         </Card>
       </Box>
     ),
     children: (
       <Card bordered>
-        <CardHeader title="Recent Activity" subtitle="Updates from your team in the last 24 hours" />
+        <CardHeader
+          title="Recent Activity"
+          subtitle="Updates from your team in the last 24 hours"
+        />
         <CardContent>
           <Box display="flex" flexDirection="column" gap={3}>
             {[
@@ -96,20 +111,27 @@ export const Overview: Story = {
               { user: 'Sam', action: 'added Modal component', time: '5h ago', status: 'info' },
               { user: 'Jo', action: 'deprecated legacy colors', time: '1d ago', status: 'warning' },
             ].map((item, i) => (
-              <Box 
-                key={i} 
-                display="flex" 
-                justifyContent="space-between" 
-                alignItems="center" 
-                paddingY={2} 
+              <Box
+                key={i}
+                display="flex"
+                justifyContent="space-between"
+                alignItems="center"
+                paddingY={2}
                 borderBottom={i < 2}
               >
                 <Text variant="body-md">
-                  <Text as="span" weight="bold">{item.user}</Text> {item.action}
+                  <Text as="span" weight="bold">
+                    {item.user}
+                  </Text>{' '}
+                  {item.action}
                 </Text>
                 <Box display="flex" alignItems="center" gap={2}>
-                  <Text variant="body-sm" color="subtle">{item.time}</Text>
-                  <Badge intent={item.status as any} size="sm">{item.status}</Badge>
+                  <Text variant="body-sm" color="subtle">
+                    {item.time}
+                  </Text>
+                  <Badge intent={item.status as any} size="sm">
+                    {item.status}
+                  </Badge>
                 </Box>
               </Box>
             ))}

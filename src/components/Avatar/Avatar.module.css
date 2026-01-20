@@ -31,8 +31,28 @@
 }
 
 /* Sizes */
-.xs { width: var(--ds-space-6); height: var(--ds-space-6); font-size: 10px; }
-.sm { width: var(--ds-space-8); height: var(--ds-space-8); font-size: var(--ds-font-size-xs); }
-.md { width: var(--ds-space-10, 2.5rem); height: var(--ds-space-10, 2.5rem); font-size: var(--ds-font-size-sm); }
-.lg { width: var(--ds-space-12); height: var(--ds-space-12); font-size: var(--ds-font-size-base); }
-.xl { width: var(--ds-space-16, 4rem); height: var(--ds-space-16, 4rem); font-size: var(--ds-font-size-lg); }
+.xs {
+  width: var(--ds-space-6);
+  height: var(--ds-space-6);
+  font-size: 10px;
+}
+.sm {
+  width: var(--ds-space-8);
+  height: var(--ds-space-8);
+  font-size: var(--ds-font-size-xs);
+}
+.md {
+  width: var(--ds-space-10, 2.5rem);
+  height: var(--ds-space-10, 2.5rem);
+  font-size: var(--ds-font-size-sm);
+}
+.lg {
+  width: var(--ds-space-12);
+  height: var(--ds-space-12);
+  font-size: var(--ds-font-size-base);
+}
+.xl {
+  width: var(--ds-space-16, 4rem);
+  height: var(--ds-space-16, 4rem);
+  font-size: var(--ds-font-size-lg);
+}

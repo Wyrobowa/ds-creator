@@ -15,6 +15,6 @@ export interface CardHeaderProps extends Omit<HTMLAttributes<HTMLDivElement>, 't
   subtitle?: ReactNode;
 }
 
-export type CardContentProps = HTMLAttributes<HTMLDivElement>
+export type CardContentProps = HTMLAttributes<HTMLDivElement>;
 
-export type CardFooterProps = HTMLAttributes<HTMLDivElement>
+export type CardFooterProps = HTMLAttributes<HTMLDivElement>;

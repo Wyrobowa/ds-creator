@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 
 import styles from './ProgressBar.module.css';
-import type { ProgressBarProps } from './ProgressBar.types';
+import type { ProgressBarProps } from './ProgressBar.types.ts';
 
 export const ProgressBar = ({
   value,
@@ -29,10 +29,7 @@ export const ProgressBar = ({
         aria-valuemin={0}
         aria-valuemax={max}
       >
-        <div
-          className={styles.indicator}
-          style={{ width: `${percentage}%` }}
-        />
+        <div className={styles.indicator} style={{ width: `${percentage}%` }} />
       </div>
     </div>
   );

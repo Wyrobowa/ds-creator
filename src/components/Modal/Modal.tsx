@@ -49,7 +49,11 @@ export const Modal = ({
         ref={modalRef}
       >
         <div className={styles.header}>
-          {title && <h2 id="modal-title" className={styles.title}>{title}</h2>}
+          {title && (
+            <h2 id="modal-title" className={styles.title}>
+              {title}
+            </h2>
+          )}
           <Button
             variant="subtle"
             size="sm"
@@ -61,14 +65,8 @@ export const Modal = ({
             ✕
           </Button>
         </div>
-        <div className={styles.content}>
-          {children}
-        </div>
-        {footer && (
-          <div className={styles.footer}>
-            {footer}
-          </div>
-        )}
+        <div className={styles.content}>{children}</div>
+        {footer && <div className={styles.footer}>{footer}</div>}
       </div>
     </div>,
     document.body

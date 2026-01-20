@@ -62,19 +62,13 @@ export const TableRow = ({ children, className, ...props }: TableRowProps) => (
 );
 
 export const TableHead = ({ children, className, align, ...props }: TableHeadProps) => (
-  <th
-    className={clsx(styles.th, align && styles[`align-${align}`], className)}
-    {...props}
-  >
+  <th className={clsx(styles.th, align && styles[`align-${align}`], className)} {...props}>
     {children}
   </th>
 );
 
 export const TableCell = ({ children, className, align, ...props }: TableCellProps) => (
-  <td
-    className={clsx(styles.td, align && styles[`align-${align}`], className)}
-    {...props}
-  >
+  <td className={clsx(styles.td, align && styles[`align-${align}`], className)} {...props}>
     {children}
   </td>
 );
