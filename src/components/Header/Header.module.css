@@ -1,6 +1,6 @@
 .root {
-  background-color: var(--ds-color-bg-main);
-  border-bottom: 1px solid var(--ds-color-border-neutral-main);
+  background-color: var(--ds-surface-0);
+  border-bottom: 1px solid var(--ds-border-1);
   padding: var(--ds-space-3) 0;
   width: 100%;
 }

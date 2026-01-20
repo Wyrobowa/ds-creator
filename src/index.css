@@ -1,11 +1,11 @@
 :root {
-  background-color: var(--ds-color-bg-main);
-  color: var(--ds-color-fg-main);
+  background-color: var(--ds-surface-0);
+  color: var(--ds-text-1);
 }
 
 body {
   margin: 0;
-  background-color: var(--ds-color-bg-main);
-  color: var(--ds-color-fg-main);
+  background-color: var(--ds-surface-0);
+  color: var(--ds-text-1);
   font-family: var(--ds-font-family-base);
 }

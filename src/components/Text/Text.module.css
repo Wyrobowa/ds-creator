@@ -61,7 +61,7 @@
 .code {
   font-family: var(--ds-font-family-mono);
   font-size: 0.9em;
-  background-color: var(--ds-color-bg-subtle);
+  background-color: var(--ds-surface-1);
   padding: 0.2em 0.4em;
   border-radius: var(--ds-radius-sm);
 }
@@ -78,14 +78,14 @@
 .bold { font-weight: var(--ds-font-weight-bold); }
 
 /* Colors */
-.color-main { color: var(--ds-color-fg-main); }
-.color-subtle { color: var(--ds-color-fg-subtle); }
-.color-subtle { color: var(--ds-color-fg-subtle); }
-.color-on-brand { color: var(--ds-color-fg-on-brand); }
-.color-danger { color: var(--ds-color-danger-main); }
-.color-success { color: var(--ds-color-success-main); }
-.color-warning { color: var(--ds-color-warning-main); }
-.color-info { color: var(--ds-color-info-main); }
+.color-main { color: var(--ds-text-1); }
+.color-subtle { color: var(--ds-text-2); }
+.color-subtle { color: var(--ds-text-2); }
+.color-on-brand { color: var(--ds-text-on-brand); }
+.color-danger { color: var(--ds-danger); }
+.color-success { color: var(--ds-success); }
+.color-warning { color: var(--ds-warning); }
+.color-info { color: var(--ds-info); }
 
 /* Utils */
 .noWrap {

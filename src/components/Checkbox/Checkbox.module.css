@@ -29,8 +29,8 @@
   flex-shrink: 0;
   height: 18px;
   width: 18px;
-  background-color: var(--ds-color-bg-main);
-  border: 2px solid var(--ds-color-border-neutral-main);
+  background-color: var(--ds-surface-0);
+  border: 2px solid var(--ds-border-1);
   border-radius: var(--ds-radius-sm);
   transition: all var(--ds-transition-fast);
   display: flex;
@@ -40,20 +40,20 @@
 }
 
 .input:checked ~ .control {
-  background-color: var(--ds-color-info-main);
-  border-color: var(--ds-color-info-main);
+  background-color: var(--ds-info);
+  border-color: var(--ds-info);
 }
 
 .input:focus-visible ~ .control {
-  box-shadow: 0 0 0 2px var(--ds-color-info-subtle);
+  box-shadow: 0 0 0 2px var(--ds-info-subtle);
 }
 
 .container:hover .input:not(:checked):not(:disabled) ~ .control {
-  border-color: var(--ds-color-neutral-hover);
+  border-color: var(--ds-neutral-hover);
 }
 
 .checkmark {
-  color: var(--ds-color-fg-on-brand);
+  color: var(--ds-text-on-brand);
   width: 12px;
   height: 12px;
   display: none;
@@ -66,21 +66,21 @@
 .label {
   font-family: var(--ds-font-family-base);
   font-size: var(--ds-font-size-sm);
-  color: var(--ds-color-fg-main);
+  color: var(--ds-text-1);
   line-height: var(--ds-line-height-base);
 }
 
 .error .control {
-  border-color: var(--ds-color-danger-main);
+  border-color: var(--ds-danger);
 }
 
 .helperText {
   font-family: var(--ds-font-family-base);
   font-size: var(--ds-font-size-xs);
-  color: var(--ds-color-fg-subtle);
+  color: var(--ds-text-2);
   margin-left: calc(18px + var(--ds-space-2));
 }
 
 .errorText {
-  color: var(--ds-color-danger-main);
+  color: var(--ds-danger);
 }

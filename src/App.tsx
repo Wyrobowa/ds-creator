@@ -3,7 +3,7 @@ import './App.css';
 const App = ()=> {
   return (
     <>
-        <h1>Design System</h1>
+      <h1>Design System</h1>
     </>
   );
 };

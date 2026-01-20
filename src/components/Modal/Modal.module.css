@@ -13,7 +13,7 @@
 }
 
 .modal {
-  background-color: var(--ds-color-bg-main);
+  background-color: var(--ds-surface-0);
   border-radius: var(--ds-radius-lg);
   box-shadow: var(--ds-shadow-md);
   display: flex;
@@ -29,14 +29,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--ds-color-border-neutral-subtle);
+  border-bottom: 1px solid var(--ds-border-2);
 }
 
 .title {
   margin: 0;
   font-size: var(--ds-font-size-lg);
   font-weight: var(--ds-font-weight-bold);
-  color: var(--ds-color-fg-main);
+  color: var(--ds-text-1);
 }
 
 .closeButton {
@@ -59,8 +59,8 @@
   align-items: center;
   justify-content: flex-end;
   gap: var(--ds-space-3);
-  border-top: 1px solid var(--ds-color-border-neutral-subtle);
-  background-color: var(--ds-color-bg-subtle);
+  border-top: 1px solid var(--ds-border-2);
+  background-color: var(--ds-surface-1);
 }
 
 /* Sizes */

@@ -28,17 +28,17 @@
   position: relative;
   width: 40px;
   height: 20px;
-  background-color: var(--ds-color-border-neutral-main);
+  background-color: var(--ds-border-1);
   border-radius: var(--ds-radius-full);
   transition: background-color var(--ds-transition-fast);
 }
 
 .input:checked ~ .track {
-  background-color: var(--ds-color-info-main);
+  background-color: var(--ds-info);
 }
 
 .input:focus-visible ~ .track {
-  box-shadow: 0 0 0 2px var(--ds-color-info-subtle);
+  box-shadow: 0 0 0 2px var(--ds-info-subtle);
 }
 
 .thumb {
@@ -60,13 +60,13 @@
 .label {
   font-family: var(--ds-font-family-base);
   font-size: var(--ds-font-size-sm);
-  color: var(--ds-color-fg-main);
+  color: var(--ds-text-1);
   font-weight: var(--ds-font-weight-medium);
 }
 
 .helperText {
   font-family: var(--ds-font-family-base);
   font-size: var(--ds-font-size-xs);
-  color: var(--ds-color-fg-subtle);
+  color: var(--ds-text-2);
   margin-left: calc(40px + var(--ds-space-3));
 }

@@ -1,7 +1,7 @@
 .wrapper {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid var(--ds-color-border-neutral-main);
+  border: 1px solid var(--ds-border-1);
   border-radius: var(--ds-radius-md);
 }
 
@@ -10,17 +10,17 @@
   border-collapse: collapse;
   font-family: var(--ds-font-family-base);
   font-size: var(--ds-font-size-sm);
-  color: var(--ds-color-fg-main);
-  background-color: var(--ds-color-bg-main);
+  color: var(--ds-text-1);
+  background-color: var(--ds-surface-0);
 }
 
 .thead {
-  background-color: var(--ds-color-bg-subtle);
-  border-bottom: 2px solid var(--ds-color-border-neutral-main);
+  background-color: var(--ds-surface-1);
+  border-bottom: 2px solid var(--ds-border-1);
 }
 
 .tbody .tr {
-  border-bottom: 1px solid var(--ds-color-border-neutral-main);
+  border-bottom: 1px solid var(--ds-border-1);
 }
 
 .tbody .tr:last-child {
@@ -31,7 +31,7 @@
   padding: var(--ds-space-3) var(--ds-space-4);
   font-weight: var(--ds-font-weight-bold);
   text-align: left;
-  color: var(--ds-color-fg-subtle);
+  color: var(--ds-text-2);
   text-transform: uppercase;
   font-size: var(--ds-font-size-xs);
   letter-spacing: 0.05em;
@@ -44,11 +44,11 @@
 
 /* Modifiers */
 .striped .tbody .tr:nth-child(even) {
-  background-color: var(--ds-color-bg-subtle);
+  background-color: var(--ds-surface-1);
 }
 
 .hoverable .tbody .tr:hover {
-  background-color: var(--ds-color-bg-subtle);
+  background-color: var(--ds-surface-1);
 }
 
 .dense .th {

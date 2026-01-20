@@ -19,23 +19,23 @@
 }
 
 .link {
-  color: var(--ds-color-fg-subtle);
+  color: var(--ds-text-2);
   text-decoration: none;
   transition: color var(--ds-transition-fast);
 }
 
 .link:hover:not(.current) {
-  color: var(--ds-color-info-main);
+  color: var(--ds-info);
   text-decoration: underline;
 }
 
 .current {
-  color: var(--ds-color-fg-main);
+  color: var(--ds-text-1);
   font-weight: var(--ds-font-weight-medium);
   cursor: default;
 }
 
 .separator {
-  color: var(--ds-color-fg-subtle);
+  color: var(--ds-text-2);
   user-select: none;
 }

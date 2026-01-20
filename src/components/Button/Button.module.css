@@ -68,169 +68,169 @@
 
 /* Solid: The main call to action */
 .solid {
-  background-color: var(--ds-color-neutral-main);
-  color: var(--ds-color-fg-on-brand);
+  background-color: var(--ds-neutral);
+  color: var(--ds-text-on-brand);
 }
 .solid:hover:not(:disabled) {
-  background-color: var(--ds-color-neutral-hover);
+  background-color: var(--ds-neutral-hover);
 }
 .solid:active:not(:disabled) {
-  background-color: var(--ds-color-neutral-active);
+  background-color: var(--ds-neutral-active);
   transform: translateY(1px);
 }
 
 .solid.success {
-  background-color: var(--ds-color-success-main);
+  background-color: var(--ds-success);
 }
 .solid.success:hover:not(:disabled) {
-  background-color: var(--ds-color-success-hover);
+  background-color: var(--ds-success-hover);
 }
 .solid.success:active:not(:disabled) {
-  background-color: var(--ds-color-success-active);
+  background-color: var(--ds-success-active);
 }
 
 .solid.warning {
-  background-color: var(--ds-color-warning-main);
+  background-color: var(--ds-warning);
 }
 .solid.warning:hover:not(:disabled) {
-  background-color: var(--ds-color-warning-hover);
+  background-color: var(--ds-warning-hover);
 }
 .solid.warning:active:not(:disabled) {
-  background-color: var(--ds-color-warning-active);
+  background-color: var(--ds-warning-active);
 }
 
 .solid.danger {
-  background-color: var(--ds-color-danger-main);
+  background-color: var(--ds-danger);
 }
 .solid.danger:hover:not(:disabled) {
-  background-color: var(--ds-color-danger-hover);
+  background-color: var(--ds-danger-hover);
 }
 .solid.danger:active:not(:disabled) {
-  background-color: var(--ds-color-danger-active);
+  background-color: var(--ds-danger-active);
 }
 
 .solid.info {
-  background-color: var(--ds-color-info-main);
+  background-color: var(--ds-info);
 }
 .solid.info:hover:not(:disabled) {
-  background-color: var(--ds-color-info-hover);
+  background-color: var(--ds-info-hover);
 }
 .solid.info:active:not(:disabled) {
-  background-color: var(--ds-color-info-active);
+  background-color: var(--ds-info-active);
 }
 
 /* Outline: Outline or subtle background */
 .outline {
   background-color: transparent;
-  color: var(--ds-color-neutral-main);
-  border: 1px solid var(--ds-color-neutral-main);
+  color: var(--ds-neutral);
+  border: 1px solid var(--ds-neutral);
 }
 .outline:hover:not(:disabled) {
-  background-color: var(--ds-color-neutral-hover);
-  color: var(--ds-color-fg-on-brand);
-  border-color: var(--ds-color-neutral-hover);
+  background-color: var(--ds-neutral-hover);
+  color: var(--ds-text-on-brand);
+  border-color: var(--ds-neutral-hover);
 }
 .outline:active:not(:disabled) {
-  background-color: var(--ds-color-neutral-active);
-  color: var(--ds-color-fg-on-brand);
-  border-color: var(--ds-color-neutral-active);
+  background-color: var(--ds-neutral-active);
+  color: var(--ds-text-on-brand);
+  border-color: var(--ds-neutral-active);
 }
 
 .outline.success {
-  color: var(--ds-color-success-main);
-  border-color: var(--ds-color-success-main);
+  color: var(--ds-success);
+  border-color: var(--ds-success);
 }
 .outline.success:hover:not(:disabled) {
-  background-color: var(--ds-color-success-hover);
-  border-color: var(--ds-color-success-hover);
+  background-color: var(--ds-success-hover);
+  border-color: var(--ds-success-hover);
 }
 .outline.success:active:not(:disabled) {
-  background-color: var(--ds-color-success-active);
-  border-color: var(--ds-color-success-active);
+  background-color: var(--ds-success-active);
+  border-color: var(--ds-success-active);
 }
 
 .outline.warning {
-  color: var(--ds-color-warning-main);
-  border-color: var(--ds-color-warning-main);
+  color: var(--ds-warning);
+  border-color: var(--ds-warning);
 }
 .outline.warning:hover:not(:disabled) {
-  background-color: var(--ds-color-warning-hover);
-  border-color: var(--ds-color-warning-hover);
+  background-color: var(--ds-warning-hover);
+  border-color: var(--ds-warning-hover);
 }
 .outline.warning:active:not(:disabled) {
-  background-color: var(--ds-color-warning-active);
-  border-color: var(--ds-color-warning-active);
+  background-color: var(--ds-warning-active);
+  border-color: var(--ds-warning-active);
 }
 
 .outline.danger {
-  color: var(--ds-color-danger-main);
-  border-color: var(--ds-color-danger-main);
+  color: var(--ds-danger);
+  border-color: var(--ds-danger);
 }
 .outline.danger:hover:not(:disabled) {
-  background-color: var(--ds-color-danger-hover);
-  border-color: var(--ds-color-danger-hover);
+  background-color: var(--ds-danger-hover);
+  border-color: var(--ds-danger-hover);
 }
 .outline.danger:active:not(:disabled) {
-  background-color: var(--ds-color-danger-active);
-  border-color: var(--ds-color-danger-active);
+  background-color: var(--ds-danger-active);
+  border-color: var(--ds-danger-active);
 }
 
 .outline.info {
-  color: var(--ds-color-info-main);
-  border-color: var(--ds-color-info-main);
+  color: var(--ds-info);
+  border-color: var(--ds-info);
 }
 .outline.info:hover:not(:disabled) {
-  background-color: var(--ds-color-info-hover);
-  border-color: var(--ds-color-info-hover);
+  background-color: var(--ds-info-hover);
+  border-color: var(--ds-info-hover);
 }
 .outline.info:active:not(:disabled) {
-  background-color: var(--ds-color-info-active);
-  border-color: var(--ds-color-info-active);
+  background-color: var(--ds-info-active);
+  border-color: var(--ds-info-active);
 }
 
 /* Subtle: Minimalist, used in toolbars */
 .subtle {
   background-color: transparent;
-  color: var(--ds-color-neutral-main);
+  color: var(--ds-neutral);
 }
 .subtle:hover:not(:disabled) {
-  background-color: var(--ds-color-neutral-subtle);
+  background-color: var(--ds-surface-1);
 }
 .subtle:active:not(:disabled) {
-  background-color: var(--ds-color-neutral-subtle);
+  background-color: var(--ds-surface-1);
 }
 
 .subtle.success {
-  color: var(--ds-color-success-main);
+  color: var(--ds-success);
 }
 .subtle.success:hover:not(:disabled) {
-  background-color: var(--ds-color-success-subtle);
+  background-color: var(--ds-success-subtle);
 }
 
 .subtle.warning {
-  color: var(--ds-color-warning-main);
+  color: var(--ds-warning);
 }
 .subtle.warning:hover:not(:disabled) {
-  background-color: var(--ds-color-warning-subtle);
+  background-color: var(--ds-warning-subtle);
 }
 
 .subtle.danger {
-  color: var(--ds-color-danger-main);
+  color: var(--ds-danger);
 }
 .subtle.danger:hover:not(:disabled) {
-  background-color: var(--ds-color-danger-subtle);
+  background-color: var(--ds-danger-subtle);
 }
 
 .subtle.info {
-  color: var(--ds-color-info-main);
+  color: var(--ds-info);
 }
 .subtle.info:hover:not(:disabled) {
-  background-color: var(--ds-color-info-subtle);
+  background-color: var(--ds-info-subtle);
 }
 
 /* --- Global States --- */
 .root:focus-visible {
-  outline: 2px solid var(--ds-color-neutral-main);
+  outline: 2px solid var(--ds-neutral);
 }
 
 .root:disabled {

@@ -1,6 +1,6 @@
 .root {
   min-height: 100vh;
-  background-color: var(--ds-color-bg-subtle);
+  background-color: var(--ds-surface-1);
   font-family: var(--ds-font-family-base);
 }
 

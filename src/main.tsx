@@ -3,11 +3,11 @@ import { createRoot } from 'react-dom/client';
 
 import App from './App.tsx';
 
-// Global styles and tokens
+// Global styles
 import './index.css';
-import './styles/tokens.css';
-import './styles/themes/dark.css';
-import './styles/themes/light.css';
+
+// Design system styles (foundation -> theme refs -> semantics)
+import './styles/ds.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

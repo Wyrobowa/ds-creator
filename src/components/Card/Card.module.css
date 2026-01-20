@@ -1,5 +1,5 @@
 .root {
-  background-color: var(--ds-color-bg-main);
+  background-color: var(--ds-surface-0);
   border-radius: var(--ds-radius-lg);
   display: flex;
   flex-direction: column;
@@ -7,7 +7,7 @@
 }
 
 .bordered {
-  border: 1px solid var(--ds-color-border-neutral-main);
+  border: 1px solid var(--ds-border-1);
 }
 
 /* Shadows */
@@ -16,20 +16,20 @@
 .shadowMd { box-shadow: var(--ds-shadow-md); }
 
 /* Border Colors */
-.borderColor-main { border-color: var(--ds-color-border-neutral-main); }
-.borderColor-subtle { border-color: var(--ds-color-border-neutral-subtle); }
-.borderColor-danger { border-color: var(--ds-color-danger-main); }
-.borderColor-success { border-color: var(--ds-color-success-main); }
-.borderColor-info { border-color: var(--ds-color-info-main); }
-.borderColor-warning { border-color: var(--ds-color-warning-main); }
+.borderColor-main { border-color: var(--ds-border-1); }
+.borderColor-subtle { border-color: var(--ds-border-2); }
+.borderColor-danger { border-color: var(--ds-danger); }
+.borderColor-success { border-color: var(--ds-success); }
+.borderColor-info { border-color: var(--ds-info); }
+.borderColor-warning { border-color: var(--ds-warning); }
 
 /* Background Color */
 .backgroundColor-none { background-color: transparent; }
-.backgroundColor-subtle { background-color: var(--ds-color-neutral-subtle); }
-.backgroundColor-danger-subtle { background-color: var(--ds-color-danger-subtle); }
-.backgroundColor-success-subtle { background-color: var(--ds-color-success-subtle); }
-.backgroundColor-warning-subtle { background-color: var(--ds-color-warning-subtle); }
-.backgroundColor-info-subtle { background-color: var(--ds-color-info-subtle); }
+.backgroundColor-subtle { background-color: var(--ds-surface-1); }
+.backgroundColor-danger-subtle { background-color: var(--ds-danger-subtle); }
+.backgroundColor-success-subtle { background-color: var(--ds-success-subtle); }
+.backgroundColor-warning-subtle { background-color: var(--ds-warning-subtle); }
+.backgroundColor-info-subtle { background-color: var(--ds-info-subtle); }
 
 /* Paddings */
 .pNone { padding: 0; }
@@ -40,7 +40,7 @@
 /* Subcomponents */
 .header {
   padding-bottom: var(--ds-space-4);
-  border-bottom: 1px solid var(--ds-color-border-neutral-subtle);
+  border-bottom: 1px solid var(--ds-border-2);
   margin-bottom: var(--ds-space-4);
 }
 
@@ -48,14 +48,14 @@
   font-family: var(--ds-font-family-base);
   font-size: var(--ds-font-size-lg);
   font-weight: var(--ds-font-weight-bold);
-  color: var(--ds-color-fg-main);
+  color: var(--ds-text-1);
   margin: 0;
 }
 
 .subtitle {
   font-family: var(--ds-font-family-base);
   font-size: var(--ds-font-size-sm);
-  color: var(--ds-color-fg-subtle);
+  color: var(--ds-text-2);
   margin: var(--ds-space-1) 0 0 0;
 }
 
@@ -65,7 +65,7 @@
 
 .footer {
   padding-top: var(--ds-space-4);
-  border-top: 1px solid var(--ds-color-border-neutral-subtle);
+  border-top: 1px solid var(--ds-border-2);
   margin-top: var(--ds-space-4);
   display: flex;
   align-items: center;

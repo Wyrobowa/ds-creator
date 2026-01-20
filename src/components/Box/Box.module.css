@@ -129,30 +129,29 @@
 .gap-14 { gap: var(--ds-space-14); }
 
 /* Background Color */
-.bg-main { background-color: var(--ds-color-neutral-main); }
-.bg-subtle { background-color: var(--ds-color-neutral-subtle); }
-.bg-subtle { background-color: var(--ds-color-neutral-subtle); }
-.bg-info-subtle { background-color: var(--ds-color-info-subtle); }
-.bg-success-subtle { background-color: var(--ds-color-success-subtle); }
-.bg-warning-subtle { background-color: var(--ds-color-warning-subtle); }
-.bg-danger-subtle { background-color: var(--ds-color-danger-subtle); }
+.bg-main { background-color: var(--ds-surface-0); }
+.bg-subtle { background-color: var(--ds-surface-1); }
+.bg-info-subtle { background-color: var(--ds-info-subtle, var(--ds-info)); }
+.bg-success-subtle { background-color: var(--ds-success-subtle, var(--ds-success)); }
+.bg-warning-subtle { background-color: var(--ds-warning-subtle, var(--ds-warning)); }
+.bg-danger-subtle { background-color: var(--ds-danger-subtle, var(--ds-danger)); }
 
 /* Border */
-.border { border: 1px solid var(--ds-color-border-neutral-main); }
-.borderBottom { border-bottom: 1px solid var(--ds-color-border-neutral-main); }
+.border { border: 1px solid var(--ds-border-1); }
+.borderBottom { border-bottom: 1px solid var(--ds-border-1); }
 
 /* Border Color */
-.borderColor-main { border-color: var(--ds-color-border-neutral-main); }
-.borderColor-subtle { border-color: var(--ds-color-border-neutral-subtle); }
-.borderColor-danger { border-color: var(--ds-color-danger-main); }
+.borderColor-main { border-color: var(--ds-border-1); }
+.borderColor-subtle { border-color: var(--ds-border-2); }
+.borderColor-danger { border-color: var(--ds-danger); }
 
 /* Background Color */
 .backgroundColor-none { background-color: transparent; }
-.backgroundColor-subtle { background-color: var(--ds-color-neutral-subtle); }
-.backgroundColor-danger-subtle { background-color: var(--ds-color-danger-subtle); }
-.backgroundColor-success-subtle { background-color: var(--ds-color-success-subtle); }
-.backgroundColor-warning-subtle { background-color: var(--ds-color-warning-subtle); }
-.backgroundColor-info-subtle { background-color: var(--ds-color-info-subtle); }
+.backgroundColor-subtle { background-color: var(--ds-surface-1); }
+.backgroundColor-danger-subtle { background-color: var(--ds-danger-subtle); }
+.backgroundColor-success-subtle { background-color: var(--ds-success-subtle); }
+.backgroundColor-warning-subtle { background-color: var(--ds-warning-subtle); }
+.backgroundColor-info-subtle { background-color: var(--ds-info-subtle); }
 
 /* Border Radius */
 .borderRadius-none { border-radius: 0; }

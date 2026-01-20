@@ -1,10 +1,4 @@
-#vite-debug {
-    display: none;
-}
-
 :root {
-    /* --- 1. PRIMITIVE PALETTE (The "Kitchen") --- */
-
     /* Neutral scale */
     --neutral-0: #ffffff;
     --neutral-50: #f9fafb;
@@ -28,6 +22,10 @@
     --blue-500: #3b82f6;
     --blue-600: #2563eb;
     --blue-700: #1d4ed8;
+    --blue-800: #1e40af;
+    --blue-900: #1e3a8a;
+    --blue-950: #172554;
+
 
     /* Success (Green) */
     --green-50: #ecfdf5;
@@ -38,6 +36,9 @@
     --green-500: #10b981;
     --green-600: #059669;
     --green-700: #047857;
+    --green-800: #166534;
+    --green-900: #14532d;
+    --green-950: #052e16;
 
     /* Danger (Red) */
     --red-50: #fef2f2;
@@ -48,6 +49,9 @@
     --red-500: #ef4444;
     --red-600: #dc2626;
     --red-700: #b91c1c;
+    --red-800: #991b1b;
+    --red-900: #7f1d1d;
+    --red-950: #450a0a;
 
     /* Warning (Orange) */
     --orange-50: #fff7ed;
@@ -58,68 +62,11 @@
     --orange-500: #f97316;
     --orange-600: #ea580c;
     --orange-700: #c2410c;
+    --orange-800: #9a3412;
+    --orange-900: #7c2d12;
+    --orange-950: #431407;
 
-    /* --- 2. SEMANTIC TOKENS (The "Menu" - Components use these) --- */
-
-    /* Surfaces */
-    --ds-color-bg-main: var(--neutral-0);
-    --ds-color-bg-subtle: var(--neutral-50);
-    --ds-color-bg-subtle: var(--neutral-100);
-
-    /* Content (Text/Icons) */
-    --ds-color-fg-main: var(--neutral-900);
-    --ds-color-fg-subtle: var(--neutral-600);
-    --ds-color-fg-subtle: var(--neutral-400);
-    --ds-color-fg-on-brand: var(--neutral-0);
-
-    /* Info */
-    --ds-color-info-main: var(--blue-500);
-    --ds-color-info-hover: var(--blue-600);
-    --ds-color-info-active: var(--blue-700);
-    --ds-color-info-subtle: var(--blue-100);
-
-    /* Neutral */
-    --ds-color-neutral-main: var(--neutral-500);
-    --ds-color-neutral-hover: var(--neutral-600);
-    --ds-color-neutral-active: var(--neutral-700);
-    --ds-color-neutral-subtle: var(--neutral-100);
-
-    /* Success */
-    --ds-color-success-main: var(--green-500);
-    --ds-color-success-hover: var(--green-600);
-    --ds-color-success-active: var(--green-700);
-    --ds-color-success-subtle: var(--green-100);
-
-    /* Warning */
-    --ds-color-warning-main: var(--orange-500);
-    --ds-color-warning-hover: var(--orange-600);
-    --ds-color-warning-active: var(--orange-700);
-    --ds-color-warning-subtle: var(--orange-100);
-
-    /* Danger */
-    --ds-color-danger-main: var(--red-500);
-    --ds-color-danger-hover: var(--red-600);
-    --ds-color-danger-active: var(--red-700);
-    --ds-color-danger-subtle: var(--red-100);
-
-    /* Feedback */
-    --ds-color-success: var(--green-500);
-    --ds-color-warning: var(--orange-500);
-    --ds-color-danger: var(--red-500);
-
-    /* Borders */
-    --ds-color-border-neutral-main: var(--neutral-200);
-    --ds-color-border-neutral-subtle: var(--neutral-100);
-    --ds-color-border-info-main: var(--blue-500);
-    --ds-color-border-info-subtle: var(--blue-100);
-    --ds-color-border-success-main: var(--green-500);
-    --ds-color-border-success-subtle: var(--green-100);
-    --ds-color-border-danger-main: var(--red-500);
-    --ds-color-border-danger-subtle: var(--red-100);
-    --ds-color-border-warning-main: var(--orange-500);
-    --ds-color-border-warning-subtle: var(--orange-100);
-
-    /* --- 3. TYPOGRAPHY SCALE --- */
+    /* --- TYPOGRAPHY SCALE --- */
 
     --ds-font-family-base: "Inter", system-ui, sans-serif;
     --ds-font-family-mono: ui-monospace, monospace;
@@ -138,7 +85,7 @@
     --ds-line-height-tight: 1.25;
     --ds-line-height-base: 1.5;
 
-    /* --- 4. SPACING SCALE (Factor of 4) --- */
+    /* --- SPACING SCALE (Factor of 4) --- */
 
     --ds-space-1: 0.25rem;  /* 4px */
     --ds-space-2: 0.5rem;   /* 8px */
@@ -149,7 +96,7 @@
     --ds-space-12: 3rem;    /* 48px */
     --ds-space-14: 3.5rem;  /* 56px */
 
-    /* --- 5. BORDERS & SHADOWS --- */
+    /* --- BORDERS & SHADOWS --- */
 
     --ds-radius-sm: 0.25rem;
     --ds-radius-md: 0.5rem;
@@ -159,7 +106,7 @@
     --ds-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     --ds-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 
-    /* --- 6. ANIMATION --- */
+    /* --- ANIMATION --- */
 
     --ds-transition-fast: 150ms ease;
     --ds-transition-base: 250ms ease;

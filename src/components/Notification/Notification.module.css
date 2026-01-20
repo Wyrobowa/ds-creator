@@ -42,31 +42,31 @@
 
 /* Intents */
 .neutral {
-  background-color: var(--ds-color-bg-subtle);
-  border-color: var(--ds-color-neutral-main);
-  color: var(--ds-color-fg-main);
+  background-color: var(--ds-surface-1);
+  border-color: var(--ds-neutral);
+  color: var(--ds-text-1);
 }
 
 .info {
-  background-color: var(--ds-color-info-subtle);
-  border-color: var(--ds-color-info-main);
-  color: var(--ds-color-info-active);
+  background-color: var(--ds-info-subtle);
+  border-color: var(--ds-info);
+  color: var(--ds-info-active);
 }
 
 .success {
-  background-color: var(--ds-color-success-subtle);
-  border-color: var(--ds-color-success-main);
-  color: var(--ds-color-success-active);
+  background-color: var(--ds-success-subtle);
+  border-color: var(--ds-success);
+  color: var(--ds-success-active);
 }
 
 .warning {
-  background-color: var(--ds-color-warning-subtle);
-  border-color: var(--ds-color-warning-main);
-  color: var(--ds-color-warning-active);
+  background-color: var(--ds-warning-subtle);
+  border-color: var(--ds-warning);
+  color: var(--ds-warning-active);
 }
 
 .danger {
-  background-color: var(--ds-color-danger-subtle);
-  border-color: var(--ds-color-danger-main);
-  color: var(--ds-color-danger-active);
+  background-color: var(--ds-danger-subtle);
+  border-color: var(--ds-danger);
+  color: var(--ds-danger-active);
 }

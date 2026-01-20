@@ -8,10 +8,11 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/ds-creator.js",
-      "types": "./dist/index.d.ts"
+      "default": "./dist/ds-creator.js"
     },
-    "./dist/ds-creator.css": "./dist/ds-creator.css"
+    "./styles.css": "./dist/ds-creator.css"
   },
   "files": [
     "dist"

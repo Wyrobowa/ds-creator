@@ -5,8 +5,8 @@
   overflow: hidden;
   user-select: none;
   border-radius: var(--ds-radius-full);
-  background-color: var(--ds-color-bg-subtle);
-  color: var(--ds-color-fg-subtle);
+  background-color: var(--ds-surface-1);
+  color: var(--ds-text-2);
   font-family: var(--ds-font-family-base);
   font-weight: var(--ds-font-weight-medium);
 }

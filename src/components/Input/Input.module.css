@@ -9,32 +9,32 @@
   font-family: var(--ds-font-family-base);
   font-size: var(--ds-font-size-sm);
   font-weight: var(--ds-font-weight-medium);
-  color: var(--ds-color-fg-main);
+  color: var(--ds-text-1);
 }
 
 .inputRoot {
   box-sizing: border-box;
   width: 100%;
   font-family: var(--ds-font-family-base);
-  border: 1px solid var(--ds-color-border-neutral-main);
+  border: 1px solid var(--ds-border-1);
   border-radius: var(--ds-radius-md);
-  background-color: var(--ds-color-bg-main);
-  color: var(--ds-color-fg-main);
+  background-color: var(--ds-surface-0);
+  color: var(--ds-text-1);
   transition: border-color var(--ds-transition-fast), box-shadow var(--ds-transition-fast);
 }
 
 .inputRoot:focus {
   outline: none;
-  border-color: var(--ds-color-info-main);
-  box-shadow: 0 0 0 2px var(--ds-color-info-subtle);
+  border-color: var(--ds-info);
+  box-shadow: 0 0 0 2px var(--ds-info-subtle);
 }
 
 .inputRoot::placeholder {
-  color: var(--ds-color-fg-subtle);
+  color: var(--ds-text-2);
 }
 
 .inputRoot:disabled {
-  background-color: var(--ds-color-bg-subtle);
+  background-color: var(--ds-surface-1);
   cursor: not-allowed;
   opacity: 0.7;
 }
@@ -61,20 +61,20 @@
 
 /* Error state */
 .error {
-  border-color: var(--ds-color-danger-main);
+  border-color: var(--ds-danger);
 }
 
 .error:focus {
-  border-color: var(--ds-color-danger-main);
-  box-shadow: 0 0 0 2px var(--ds-color-danger-subtle);
+  border-color: var(--ds-danger);
+  box-shadow: 0 0 0 2px var(--ds-danger-subtle);
 }
 
 .helperText {
   font-family: var(--ds-font-family-base);
   font-size: var(--ds-font-size-xs);
-  color: var(--ds-color-fg-subtle);
+  color: var(--ds-text-2);
 }
 
 .helperText.errorText {
-  color: var(--ds-color-danger-main);
+  color: var(--ds-danger);
 }

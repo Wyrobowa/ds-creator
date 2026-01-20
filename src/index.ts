@@ -1,7 +1,5 @@
 // styles
-import './styles/tokens.css';
-import './styles/themes/dark.css';
-import './styles/themes/light.css';
+import './styles/ds.css';
 
 // components
 export { Avatar } from './components/Avatar/Avatar.tsx';
