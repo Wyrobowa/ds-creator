@@ -1,57 +1,17 @@
 {
-  "name": "ds-creator",
-  "private": false,
-  "version": "0.0.0",
+  "name": "ds-creator-template",
+  "version": "0.1.0",
   "type": "module",
-  "main": "./dist/ds-creator.js",
-  "module": "./dist/ds-creator.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/ds-creator.js",
-      "default": "./dist/ds-creator.js"
-    },
-    "./styles.css": "./dist/ds-creator.css"
+  "bin": {
+    "ds-creator": "./dist/index.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "template"
   ],
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "eslint .",
-    "preview": "vite preview",
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
-    "format": "prettier . --check",
-    "format:fix": "prettier . --write"
-  },
-  "dependencies": {
-    "clsx": "^2.1.1",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
-  },
-  "devDependencies": {
-    "@eslint/js": "^9.39.1",
-    "@storybook/react-vite": "^10.1.11",
-    "@types/node": "^24.10.1",
-    "@types/react": "^19.2.5",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^5.1.1",
-    "eslint": "^9.39.1",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^7.0.1",
-    "eslint-plugin-react-refresh": "^0.4.24",
-    "eslint-plugin-storybook": "^10.1.11",
-    "globals": "^16.5.0",
-    "prettier": "^3.8.0",
-    "storybook": "^10.1.11",
-    "typescript": "~5.9.3",
-    "typescript-eslint": "^8.46.4",
-    "vite": "^7.2.4",
-    "vite-plugin-dts": "^4.5.4"
+    "build": "tsc",
+    "dev": "node ./dist/index.js",
+    "template-storybook": "cd template && npm run storybook"
   }
 }
