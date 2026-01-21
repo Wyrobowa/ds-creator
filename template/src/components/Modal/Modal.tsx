@@ -36,7 +36,9 @@ export const Modal = ({
     };
   }, [isOpen, onClose, isLoading]);
 
-  if (!isOpen) return null;
+  if (!isOpen) {
+    return null;
+  }
 
   return createPortal(
     <div className={styles.overlay} onClick={() => !isLoading && onClose()}>

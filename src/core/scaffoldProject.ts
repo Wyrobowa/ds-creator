@@ -1,7 +1,8 @@
+import * as fse from 'fs-extra';
+
+import { normalizePackageName } from './normalizePackageName.js';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import * as fse from 'fs-extra';
-import { normalizePackageName } from './normalizePackageName.js';
 
 type Params = {
   templateDir: string;
@@ -19,8 +20,12 @@ export async function scaffoldProject({ templateDir, targetDir, projectName }: P
     filter: (src) => {
       const base = path.basename(src);
       // Safety: never copy node_modules if someone accidentally had it in template
-      if (base === 'node_modules') return false;
-      if (base === 'dist') return false;
+      if (base === 'node_modules') {
+        return false;
+      }
+      if (base === 'dist') {
+        return false;
+      }
       return true;
     },
   });

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Input } from './Input.tsx';
+import { Box } from '../Box/Box.tsx';
 
 const meta = {
   title: 'Components/Input',
@@ -67,4 +68,33 @@ export const Large: Story = {
     label: 'Large Input',
     placeholder: 'Large input',
   },
+};
+
+export const All: Story = {
+  render: () => (
+    <Box display="flex" flexDirection="column" gap={8} width="400px">
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <Box key={size} display="flex" flexDirection="column" gap={4}>
+          <Box as="h3" m={0} style={{ textTransform: 'capitalize' }}>
+            Size: {size}
+          </Box>
+          <Input size={size} label="Default" placeholder="Default placeholder" />
+          <Input
+            size={size}
+            label="With Error"
+            placeholder="Error placeholder"
+            error
+            helperText="This field is required"
+          />
+          <Input
+            size={size}
+            label="Disabled"
+            placeholder="Disabled placeholder"
+            disabled
+            defaultValue="Some value"
+          />
+        </Box>
+      ))}
+    </Box>
+  ),
 };

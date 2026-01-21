@@ -1,16 +1,16 @@
 #!/usr/bin/env node
+
+import { ensureEmptyTargetDir } from './cli/ensureEmptyTargetDir.js';
+import { printHelp } from './cli/printHelp.js';
+import { promptProjectName } from './cli/promptProjectName.js';
+import { resolveProjectName } from './cli/resolveProjectName.js';
+import { promptViewStorybook, printNextSteps, runCommand } from './cli/ui.js';
+import { MESSAGES } from './consts.js';
+import { scaffoldProject } from './core/scaffoldProject.js';
+import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as process from 'node:process';
 import { fileURLToPath } from 'node:url';
-
-import { scaffoldProject } from './core/scaffoldProject.js';
-import { ensureEmptyTargetDir } from './cli/ensureEmptyTargetDir.js';
-import { resolveProjectName } from './cli/resolveProjectName.js';
-import { promptProjectName } from './cli/promptProjectName.js';
-import { printHelp } from './cli/printHelp.js';
-import { promptViewStorybook, printNextSteps, runCommand } from './cli/ui.js';
-import { MESSAGES } from './consts.js';
-import * as fs from 'node:fs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

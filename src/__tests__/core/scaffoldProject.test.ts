@@ -1,9 +1,9 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import * as fs from 'node:fs';
-import path from 'node:path';
-import os from 'node:os';
 
 import { scaffoldProject } from '../../core/scaffoldProject.js';
+import * as fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 
 const mkTempDir = (prefix = 'ds-creator-test-') => fs.mkdtempSync(path.join(os.tmpdir(), prefix));
 

@@ -3,6 +3,7 @@ import { fn } from 'storybook/test';
 
 import { DashboardLayout } from './DashboardLayout.tsx';
 import { Badge } from '../../components/Badge/Badge.tsx';
+import type { BadgeIntent } from '../../components/Badge/Badge.types.ts';
 import { Box } from '../../components/Box/Box.tsx';
 import { Breadcrumbs, BreadcrumbItem } from '../../components/Breadcrumbs/Breadcrumbs.tsx';
 import { Button } from '../../components/Button/Button.tsx';
@@ -129,7 +130,7 @@ export const Overview: Story = {
                   <Text variant="body-sm" color="subtle">
                     {item.time}
                   </Text>
-                  <Badge intent={item.status as any} size="sm">
+                  <Badge intent={item.status as BadgeIntent} size="sm">
                     {item.status}
                   </Badge>
                 </Box>

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Checkbox } from './Checkbox.tsx';
+import { Box } from '../Box/Box.tsx';
 
 const meta = {
   title: 'Components/Checkbox',
@@ -47,4 +48,17 @@ export const Disabled: Story = {
     label: 'Disabled option',
     disabled: true,
   },
+};
+
+export const All: Story = {
+  render: () => (
+    <Box display="flex" flexDirection="column" gap={6}>
+      <Checkbox label="Default" />
+      <Checkbox label="Checked" defaultChecked />
+      <Checkbox label="With Helper Text" helperText="Additional information here" />
+      <Checkbox label="Error State" error helperText="This field is required" />
+      <Checkbox label="Disabled" disabled />
+      <Checkbox label="Disabled Checked" disabled defaultChecked />
+    </Box>
+  ),
 };

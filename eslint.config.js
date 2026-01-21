@@ -1,26 +1,40 @@
 import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
+import importPlugin from 'eslint-plugin-import';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 import prettierConfig from 'eslint-config-prettier';
 
 export default defineConfig([
   globalIgnores(['dist/**', 'node_modules/**', 'template/**', 'my-ds/**', '**/my-ds/**']),
+  prettierConfig,
 
   {
     files: ['src/**/*.ts'],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
+    plugins: {
+      import: importPlugin,
+    },
     languageOptions: {
       ecmaVersion: 2023,
       sourceType: 'module',
       globals: globals.node,
     },
     rules: {
-      'no-console': 'off',
       '@typescript-eslint/no-unused-vars': [
         'error',
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
       ],
+      curly: ['error', 'all'],
+      'import/order': [
+        'error',
+        {
+          groups: ['external', 'internal'],
+          'newlines-between': 'always',
+          alphabetize: { order: 'asc', caseInsensitive: true },
+        },
+      ],
+      'no-console': 'off',
     },
   },
 
@@ -40,6 +54,4 @@ export default defineConfig([
       },
     },
   },
-
-  prettierConfig,
 ]);

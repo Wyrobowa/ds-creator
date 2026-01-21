@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
 import { Notification } from './Notification.tsx';
+import { Box } from '../Box/Box.tsx';
 
 const meta = {
   title: 'Components/Notification',
@@ -61,4 +62,17 @@ export const Neutral: Story = {
     intent: 'neutral',
     children: 'This is a simple notification message without a title.',
   },
+};
+
+export const All: Story = {
+  render: () => (
+    <Box display="flex" flexDirection="column" gap={4} width="500px">
+      {(['neutral', 'success', 'warning', 'danger', 'info'] as const).map((intent) => (
+        <Notification key={intent} intent={intent} title={intent.toUpperCase()}>
+          This is a {intent} notification with title and description.
+        </Notification>
+      ))}
+      <Notification intent="info">This is a notification without a title.</Notification>
+    </Box>
+  ),
 };

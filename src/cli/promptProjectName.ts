@@ -1,4 +1,5 @@
 import prompts from 'prompts';
+
 import { DEFAULT_PROJECT_NAME, MESSAGES } from '../consts.js';
 
 export async function promptProjectName(message?: string) {
@@ -13,7 +14,9 @@ export async function promptProjectName(message?: string) {
     { onCancel: () => null }
   );
 
-  if (!res) return null;
+  if (!res) {
+    return null;
+  }
 
   return (res.projectName as string | undefined)?.trim() || DEFAULT_PROJECT_NAME;
 }

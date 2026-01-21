@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
 import prompts, { PromptObject } from 'prompts';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+
 import { promptProjectName } from '../../cli/promptProjectName.js';
 import { DEFAULT_PROJECT_NAME } from '../../consts.js';
 
@@ -56,7 +57,9 @@ describe('promptProjectName', () => {
     await promptProjectName();
 
     const firstPromptConfig = vi.mocked(prompts).mock.calls[0]?.[0] as PromptObject;
-    if (!firstPromptConfig?.validate) throw new Error('Expected prompts validate() to be provided');
+    if (!firstPromptConfig?.validate) {
+      throw new Error('Expected prompts validate() to be provided');
+    }
 
     const validate = firstPromptConfig.validate as unknown as PromptValidate;
 

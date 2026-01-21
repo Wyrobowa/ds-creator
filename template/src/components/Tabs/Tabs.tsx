@@ -19,7 +19,9 @@ export const Tabs = ({
   const activeId = controlledActiveId !== undefined ? controlledActiveId : uncontrolledActiveId;
 
   const handleTabClick = (id: string, disabled?: boolean) => {
-    if (disabled) return;
+    if (disabled) {
+      return;
+    }
     if (controlledActiveId === undefined) {
       setUncontrolledActiveId(id);
     }

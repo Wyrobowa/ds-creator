@@ -1,6 +1,7 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import prompts from 'prompts';
 import { execa } from 'execa';
+import prompts from 'prompts';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+
 import { promptViewStorybook, printNextSteps, runCommand } from '../../cli/ui.js';
 import { MESSAGES } from '../../consts.js';
 

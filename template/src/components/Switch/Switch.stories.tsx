@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Switch } from './Switch.tsx';
+import { Box } from '../Box/Box.tsx';
 
 const meta = {
   title: 'Components/Switch',
@@ -39,4 +40,16 @@ export const Disabled: Story = {
     label: 'Disabled setting',
     disabled: true,
   },
+};
+
+export const All: Story = {
+  render: () => (
+    <Box display="flex" flexDirection="column" gap={6}>
+      <Switch label="Default" />
+      <Switch label="Checked" defaultChecked />
+      <Switch label="With Helper Text" helperText="Additional information here" />
+      <Switch label="Disabled" disabled />
+      <Switch label="Disabled Checked" disabled defaultChecked />
+    </Box>
+  ),
 };

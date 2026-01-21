@@ -1,8 +1,9 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import * as fs from 'node:fs';
 import * as fse from 'fs-extra';
 import prompts from 'prompts';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+
 import { ensureEmptyTargetDir } from '../../cli/ensureEmptyTargetDir.js';
+import * as fs from 'node:fs';
 
 vi.mock('node:fs');
 vi.mock('fs-extra');

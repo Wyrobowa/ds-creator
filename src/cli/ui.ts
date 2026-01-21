@@ -1,11 +1,14 @@
-import * as process from 'node:process';
-import prompts from 'prompts';
 import { execa } from 'execa';
+import prompts from 'prompts';
+
 import { STORYBOOK_URL, MESSAGES } from '../consts.js';
+import * as process from 'node:process';
 
 export async function promptViewStorybook(): Promise<boolean> {
   const canPrompt = process.stdin.isTTY && process.stdout.isTTY;
-  if (!canPrompt) return false;
+  if (!canPrompt) {
+    return false;
+  }
 
   const { view } = await prompts(
     {

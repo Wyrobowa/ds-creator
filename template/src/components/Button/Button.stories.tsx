@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
 import { Button } from './Button.tsx';
+import { Box } from '../Box/Box.tsx';
 
 const meta = {
   title: 'Components/Button',
@@ -63,4 +64,29 @@ export const ExtraLarge: Story = {
     size: 'xl',
     children: 'Button',
   },
+};
+
+export const All: Story = {
+  render: () => (
+    <Box display="flex" flexDirection="column" gap={8}>
+      {(['solid', 'subtle', 'outline'] as const).map((variant) => (
+        <Box key={variant} display="flex" flexDirection="column" gap={4}>
+          <Box as="h3" m={0} style={{ textTransform: 'capitalize' }}>
+            {variant}
+          </Box>
+          <Box display="flex" flexWrap="wrap" gap={4}>
+            {(['neutral', 'success', 'warning', 'danger', 'info'] as const).map((intent) => (
+              <Box key={intent} display="flex" gap={2} alignItems="center">
+                {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((size) => (
+                  <Button key={size} variant={variant} intent={intent} size={size}>
+                    Button
+                  </Button>
+                ))}
+              </Box>
+            ))}
+          </Box>
+        </Box>
+      ))}
+    </Box>
+  ),
 };

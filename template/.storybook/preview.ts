@@ -34,8 +34,11 @@ const preview: Preview = {
 
       // <html data-theme="dark"> ... </html>
       const root = document.documentElement;
-      if (theme === 'dark') root.dataset.theme = 'dark';
-      else delete root.dataset.theme;
+      if (theme === 'dark') {
+        root.dataset.theme = 'dark';
+      } else {
+        delete root.dataset.theme;
+      }
 
       return Story();
     },

@@ -1,8 +1,9 @@
-import { describe, it, expect, beforeAll } from 'vitest';
 import { execa } from 'execa';
+import { describe, it, expect, beforeAll } from 'vitest';
+
 import * as fs from 'node:fs';
-import * as path from 'node:path';
 import * as os from 'node:os';
+import * as path from 'node:path';
 
 const repoRoot = process.cwd();
 const distEntry = path.join(repoRoot, 'dist', 'index.js');
@@ -67,10 +68,10 @@ describe('ds-creator CLI', () => {
 
   it('does not copy node_modules/dist from template', async () => {
     const templateDir = path.join(repoRoot, 'template');
-    const junkNodeModules = path.join(templateDir, 'node_modules', 'junk.txt');
-    const junkDist = path.join(templateDir, 'dist', 'junk.txt');
+    const junkNodeModules = path.join(templateDir, 'node_modules', '.junk-test-marker');
+    const junkDist = path.join(templateDir, 'dist', '.junk-test-marker');
 
-    // Create junk in template (simulate accidental commits)
+    // Create junk markers in template (simulate accidental files in these folders)
     fs.mkdirSync(path.dirname(junkNodeModules), { recursive: true });
     fs.mkdirSync(path.dirname(junkDist), { recursive: true });
     fs.writeFileSync(junkNodeModules, 'junk', 'utf8');
@@ -89,14 +90,17 @@ describe('ds-creator CLI', () => {
       expect(result.exitCode).toBe(0);
       expect(fs.existsSync(targetDir)).toBe(true);
 
-      // Ensure junk folders were NOT copied to generated project
+      // Ensure junk folders/files were NOT copied to generated project
       expect(fs.existsSync(path.join(targetDir, 'node_modules'))).toBe(false);
       expect(fs.existsSync(path.join(targetDir, 'dist'))).toBe(false);
     } finally {
-      // Cleanup junk in template
-      // rmSync with force so it doesn't fail if something is missing
-      fs.rmSync(path.join(templateDir, 'node_modules'), { recursive: true, force: true });
-      fs.rmSync(path.join(templateDir, 'dist'), { recursive: true, force: true });
+      // Cleanup ONLY the markers, not the whole directories
+      if (fs.existsSync(junkNodeModules)) {
+        fs.unlinkSync(junkNodeModules);
+      }
+      if (fs.existsSync(junkDist)) {
+        fs.unlinkSync(junkDist);
+      }
     }
   });
 

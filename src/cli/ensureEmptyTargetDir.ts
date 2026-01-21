@@ -1,7 +1,8 @@
-import * as fs from 'node:fs';
 import * as fse from 'fs-extra';
 import prompts from 'prompts';
+
 import { MESSAGES } from '../consts.js';
+import * as fs from 'node:fs';
 
 type Params = {
   targetDir: string;
@@ -16,7 +17,9 @@ export async function ensureEmptyTargetDir({
   displayName,
   force = false,
 }: Params): Promise<EnsureDirResult> {
-  if (!fs.existsSync(targetDir)) return 'ok';
+  if (!fs.existsSync(targetDir)) {
+    return 'ok';
+  }
 
   if (force) {
     await fse.remove(targetDir);
@@ -35,8 +38,12 @@ export async function ensureEmptyTargetDir({
     }
   );
 
-  if (!res) return 'cancelled';
-  if (!res.overwrite) return 'rename';
+  if (!res) {
+    return 'cancelled';
+  }
+  if (!res.overwrite) {
+    return 'rename';
+  }
 
   await fse.remove(targetDir);
   return 'ok';

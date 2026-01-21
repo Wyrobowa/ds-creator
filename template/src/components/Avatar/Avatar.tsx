@@ -35,8 +35,12 @@ export const Avatar = ({
       );
     }
 
-    if (fallback) return <span className={styles.fallback}>{fallback}</span>;
-    if (name) return <span className={styles.fallback}>{getInitials(name)}</span>;
+    if (fallback) {
+      return <span className={styles.fallback}>{fallback}</span>;
+    }
+    if (name) {
+      return <span className={styles.fallback}>{getInitials(name)}</span>;
+    }
 
     return (
       <svg

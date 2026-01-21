@@ -11,17 +11,18 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
+    "build:template": "cd template && tsc -b && vite build",
     "dev": "tsx src/index.ts",
     "start": "node dist/index.js",
+    "template-storybook": "cd template && npm run storybook",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "lint:template": "cd template && npm run lint",
+    "lint:template": "cd template && eslint . --fix",
     "format": "prettier . --check",
     "format:fix": "prettier . --write",
     "format:template": "cd template && prettier . --write",
     "test": "vitest run",
-    "test:watch": "vitest",
-    "template-storybook": "cd template && npm run storybook"
+    "test:watch": "vitest"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",
