@@ -63,6 +63,35 @@ npm install
 - `npm test`: Run the test suite using Vitest.
 - `npm run template-storybook`: Run Storybook within the template directory for testing component changes.
 
+## 📦 GitHub Actions & Package Publishing
+
+This project includes GitHub Actions workflows to automate CI/CD:
+
+### CI Workflow
+Runs on every push and pull request to `main` or `master`. It performs:
+- Dependency installation
+- Linting (root and template)
+- Building (root and template)
+- Testing (root)
+
+### Release Template Workflow
+Allows publishing the design system in the `template` folder as an independent package to GitHub Packages.
+
+To publish a new version:
+1. Update the version in `template/package.json`.
+2. Create and push a tag:
+   ```bash
+   git tag template-v0.0.1
+   git push origin template-v0.0.1
+   ```
+The workflow will automatically build and publish the package to GitHub Packages under the `@aniawyroba` scope.
+
+### Using the Template as a Package
+You can install the design system directly if it's published:
+```bash
+npm install @aniawyroba/ds-creator
+```
+
 ## 📄 License
 
 MIT

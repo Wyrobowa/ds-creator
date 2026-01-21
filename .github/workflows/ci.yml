@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install template dependencies
+        run: cd template && npm ci
+
+      - name: Lint root
+        run: npm run lint
+
+      - name: Lint template
+        run: npm run lint:template
+
+      - name: Build root
+        run: npm run build
+
+      - name: Build template
+        run: npm run build:template
+
+      - name: Test root
+        run: npm run test

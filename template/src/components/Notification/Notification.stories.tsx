@@ -65,6 +65,9 @@ export const Neutral: Story = {
 };
 
 export const All: Story = {
+  args: {
+    children: '',
+  },
   render: () => (
     <Box display="flex" flexDirection="column" gap={4} width="500px">
       {(['neutral', 'success', 'warning', 'danger', 'info'] as const).map((intent) => (

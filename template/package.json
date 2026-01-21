@@ -1,6 +1,9 @@
 {
-  "name": "ds-creator",
-  "version": "0.0.0",
+  "name": "@aniawyroba/ds-creator",
+  "version": "0.0.1",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "type": "module",
   "main": "./dist/ds.js",
   "types": "./dist/index.d.ts",
