@@ -1,17 +1,17 @@
+import { DEFAULT_PROJECT_NAME } from '../consts.js';
+
 export function printHelp() {
   console.log(`
     Usage:
-      npx ds-creator <project-name>
-      npx ds-creator -p <project-name>
-      npx ds-creator --project <project-name>
-    
+      npx ds-creator [project-name] [options]
+
     Options:
-      -p, --project <name>   Project name
       --force                Overwrite existing directory
       -h, --help             Show help
-    
+
     Examples:
+      npx ds-creator
       npx ds-creator my-ds
-      npx ds-creator -p my-ds --force
+      npx ds-creator ${DEFAULT_PROJECT_NAME} --force
   `);
 }

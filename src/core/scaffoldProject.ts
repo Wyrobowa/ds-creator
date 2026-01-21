@@ -9,7 +9,7 @@ type Params = {
   projectName: string;
 };
 
-export async function createProjectFromTemplate({ templateDir, targetDir, projectName }: Params) {
+export async function scaffoldProject({ templateDir, targetDir, projectName }: Params) {
   if (!fs.existsSync(templateDir)) {
     throw new Error(`Template folder not found: ${templateDir}`);
   }
@@ -39,7 +39,7 @@ export async function createProjectFromTemplate({ templateDir, targetDir, projec
     throw new Error('Project name results in an empty package name.');
   }
 
-  console.log(`\n📦 Package name: ${normalizedPkgName}`);
+  console.log(`\n📦 Your new DS package name: ${normalizedPkgName}`);
 
   pkg.name = normalizedPkgName;
   pkg.version = '0.1.0';

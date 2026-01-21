@@ -1,1 +1,18 @@
 export const DEFAULT_PROJECT_NAME = 'my-design-system';
+export const STORYBOOK_URL = 'http://localhost:6006';
+
+export const MESSAGES = {
+  CANCELLED: '\nCancelled.',
+  DONE: '\n✅ Done!',
+  INSTALLING: 'Installing dependencies',
+  STARTING_STORYBOOK: 'Starting Storybook',
+  STORYBOOK_PROMPT:
+    'Would you like to see the Storybook documentation of your new design system now?',
+  RENAME_PROMPT:
+    'That directory already exists. What would you like to name your design system instead?',
+  PROJECT_NAME_PROMPT: 'How would you like your design system to be named?',
+  DIR_EXISTS_ERROR: (name: string) =>
+    `❌ Target directory already exists: ${name}. Use --force to overwrite.`,
+  OVERWRITE_CONFIRM: (name: string) => `Directory "${name}" already exists. Overwrite?`,
+  ERROR_PREFIX: '\n❌ Error:',
+};

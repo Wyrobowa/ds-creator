@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import prompts, { PromptObject } from 'prompts';
-import { promptProjectName } from './promptProjectName.js';
-import { DEFAULT_PROJECT_NAME } from '../consts.js';
+import { promptProjectName } from '../../cli/promptProjectName.js';
+import { DEFAULT_PROJECT_NAME } from '../../consts.js';
 
 type PromptValidate = (value: string) => boolean | string;
 

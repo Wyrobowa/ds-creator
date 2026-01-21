@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { printHelp } from './printHelp.js';
+import { printHelp } from '../../cli/printHelp.js';
 
 describe('printHelp', () => {
   beforeEach(() => {

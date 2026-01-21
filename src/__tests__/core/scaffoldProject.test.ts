@@ -3,7 +3,7 @@ import * as fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 
-import { createProjectFromTemplate } from './createProjectFromTemplate.js';
+import { scaffoldProject } from '../../core/scaffoldProject.js';
 
 const mkTempDir = (prefix = 'ds-creator-test-') => fs.mkdtempSync(path.join(os.tmpdir(), prefix));
 
@@ -14,7 +14,7 @@ const writeJson = (filePath: string, data: unknown) => {
 
 const readJson = (filePath: string) => JSON.parse(fs.readFileSync(filePath, 'utf8'));
 
-describe('createProjectFromTemplate', () => {
+describe('scaffoldProject', () => {
   let tmp: string;
 
   beforeEach(() => {
@@ -32,7 +32,7 @@ describe('createProjectFromTemplate', () => {
     // required file
     writeJson(path.join(templateDir, 'package.json'), { name: '__PACKAGE__', version: '0.0.0' });
 
-    await createProjectFromTemplate({
+    await scaffoldProject({
       templateDir,
       targetDir,
       projectName: 'My DS!',
@@ -56,7 +56,7 @@ describe('createProjectFromTemplate', () => {
     writeJson(path.join(templateDir, 'package.json'), { name: 'tpl' });
     fs.writeFileSync(path.join(templateDir, 'README.md'), '# Old Name\nSome content', 'utf8');
 
-    await createProjectFromTemplate({
+    await scaffoldProject({
       templateDir,
       targetDir,
       projectName: 'New DS',
@@ -71,9 +71,9 @@ describe('createProjectFromTemplate', () => {
     const templateDir = path.join(tmp, 'missing-template');
     const targetDir = path.join(tmp, 'out');
 
-    await expect(
-      createProjectFromTemplate({ templateDir, targetDir, projectName: 'my-ds' })
-    ).rejects.toThrow(/Template folder not found/i);
+    await expect(scaffoldProject({ templateDir, targetDir, projectName: 'my-ds' })).rejects.toThrow(
+      /Template folder not found/i
+    );
   });
 
   it('throws if template is missing package.json', async () => {
@@ -82,9 +82,9 @@ describe('createProjectFromTemplate', () => {
 
     fs.mkdirSync(templateDir, { recursive: true });
 
-    await expect(
-      createProjectFromTemplate({ templateDir, targetDir, projectName: 'my-ds' })
-    ).rejects.toThrow(/missing package\.json/i);
+    await expect(scaffoldProject({ templateDir, targetDir, projectName: 'my-ds' })).rejects.toThrow(
+      /missing package\.json/i
+    );
   });
 
   it('does not copy node_modules and dist from template', async () => {
@@ -102,7 +102,7 @@ describe('createProjectFromTemplate', () => {
     fs.mkdirSync(path.join(templateDir, 'dist'), { recursive: true });
     fs.writeFileSync(path.join(templateDir, 'dist', 'junk.txt'), 'junk', 'utf8');
 
-    await createProjectFromTemplate({
+    await scaffoldProject({
       templateDir,
       targetDir,
       projectName: 'my-ds',
@@ -120,7 +120,7 @@ describe('createProjectFromTemplate', () => {
     writeJson(path.join(templateDir, 'package.json'), { name: '__PACKAGE__', version: '0.0.0' });
 
     await expect(
-      createProjectFromTemplate({
+      scaffoldProject({
         templateDir,
         targetDir,
         projectName: '😺😺😺', // should normalize to empty

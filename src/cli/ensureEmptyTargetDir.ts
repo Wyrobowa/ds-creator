@@ -1,6 +1,7 @@
 import * as fs from 'node:fs';
 import * as fse from 'fs-extra';
 import prompts from 'prompts';
+import { MESSAGES } from '../consts.js';
 
 type Params = {
   targetDir: string;
@@ -26,7 +27,7 @@ export async function ensureEmptyTargetDir({
     {
       type: 'confirm',
       name: 'overwrite',
-      message: `Directory "${displayName}" already exists. Overwrite?`,
+      message: MESSAGES.OVERWRITE_CONFIRM(displayName),
       initial: false,
     },
     {

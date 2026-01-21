@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { normalizePackageName } from './normalizePackageName.js';
+import { normalizePackageName } from '../../core/normalizePackageName.js';
 
 describe('normalizePackageName', () => {
   it('lowercases and trims input', () => {

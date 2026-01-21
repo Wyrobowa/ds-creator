@@ -3,11 +3,13 @@ import * as path from 'node:path';
 import * as process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
-import { createProjectFromTemplate } from './helpers/createProjectFromTemplate.js';
-import { ensureEmptyTargetDir } from './helpers/ensureEmptyTargetDir.js';
-import { resolveProjectName } from './helpers/resolveProjectName.js';
-import { promptProjectName } from './helpers/promptProjectName.js';
-import { printHelp } from './helpers/printHelp.js';
+import { scaffoldProject } from './core/scaffoldProject.js';
+import { ensureEmptyTargetDir } from './cli/ensureEmptyTargetDir.js';
+import { resolveProjectName } from './cli/resolveProjectName.js';
+import { promptProjectName } from './cli/promptProjectName.js';
+import { printHelp } from './cli/printHelp.js';
+import { promptViewStorybook, printNextSteps, runCommand } from './cli/ui.js';
+import { MESSAGES } from './consts.js';
 import * as fs from 'node:fs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -22,13 +24,12 @@ async function main() {
   }
 
   const force = args.includes('--force');
-
-  let projectName = await resolveProjectName(args);
+  let projectName = resolveProjectName(args);
 
   if (!projectName) {
     projectName = await promptProjectName();
     if (!projectName) {
-      console.log('\nCancelled.');
+      console.log(MESSAGES.CANCELLED);
       process.exit(1);
     }
   }
@@ -41,9 +42,7 @@ async function main() {
 
     // Headless safety: require --force
     if (fs.existsSync(targetDir) && !process.stdin.isTTY && !force) {
-      console.error(
-        `❌ Target directory already exists: ${projectName}. Use --force to overwrite.`
-      );
+      console.error(MESSAGES.DIR_EXISTS_ERROR(projectName));
       process.exit(1);
     }
 
@@ -54,16 +53,14 @@ async function main() {
     });
 
     if (status === 'cancelled') {
-      console.log('\nCancelled.');
+      console.log(MESSAGES.CANCELLED);
       process.exit(1);
     }
 
     if (status === 'rename') {
-      const nextName = await promptProjectName(
-        'That directory already exists. What would you like to name your design system instead?'
-      );
+      const nextName = await promptProjectName(MESSAGES.RENAME_PROMPT);
       if (!nextName) {
-        console.log('\nCancelled.');
+        console.log(MESSAGES.CANCELLED);
         process.exit(1);
       }
       projectName = nextName;
@@ -71,15 +68,21 @@ async function main() {
     }
 
     // status === 'ok'
-    await createProjectFromTemplate({ templateDir, targetDir, projectName });
+    await scaffoldProject({ templateDir, targetDir, projectName });
 
-    console.log('\n✅ Done!');
-    console.log(`\nNext:\n  cd ${projectName}\n  npm install\n  npm run storybook\n`);
+    const viewStorybookNow = await promptViewStorybook();
+
+    if (viewStorybookNow) {
+      await runCommand('npm', ['install'], targetDir, MESSAGES.INSTALLING);
+      await runCommand('npm', ['run', 'storybook'], targetDir, MESSAGES.STARTING_STORYBOOK);
+    } else {
+      printNextSteps(projectName);
+    }
     return;
   }
 }
 
 main().catch((err) => {
-  console.error('\n❌ Error:', err?.message ?? err);
+  console.error(MESSAGES.ERROR_PREFIX, err?.message ?? err);
   process.exit(1);
 });
