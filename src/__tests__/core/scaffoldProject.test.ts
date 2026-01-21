@@ -28,6 +28,8 @@ describe('scaffoldProject', () => {
     // minimal template structure
     fs.mkdirSync(path.join(templateDir, 'src'), { recursive: true });
     fs.mkdirSync(path.join(templateDir, '.storybook'), { recursive: true });
+    fs.mkdirSync(path.join(templateDir, '.github'), { recursive: true });
+    fs.writeFileSync(path.join(templateDir, '.github', 'dependabot.yml'), 'version: 2', 'utf8');
 
     // required file
     writeJson(path.join(templateDir, 'package.json'), { name: '__PACKAGE__', version: '0.0.0' });
@@ -41,6 +43,7 @@ describe('scaffoldProject', () => {
     expect(fs.existsSync(targetDir)).toBe(true);
     expect(fs.existsSync(path.join(targetDir, 'src'))).toBe(true);
     expect(fs.existsSync(path.join(targetDir, '.storybook'))).toBe(true);
+    expect(fs.existsSync(path.join(targetDir, '.github', 'dependabot.yml'))).toBe(true);
 
     const pkg = readJson(path.join(targetDir, 'package.json'));
     expect(pkg.name).toBe('my-ds');
