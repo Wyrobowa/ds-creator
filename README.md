@@ -84,12 +84,12 @@ To publish a new version:
    git tag template-v0.0.1
    git push origin template-v0.0.1
    ```
-The workflow will automatically build and publish the package to GitHub Packages under the `@aniawyroba` scope.
+The workflow will automatically build and publish the package to GitHub Packages under the `@wyrobowa` scope.
 
 ### Using the Template as a Package
 You can install the design system directly if it's published:
 ```bash
-npm install @aniawyroba/ds-creator
+npm install @wyrobowa/ds-creator
 ```
 
 ## 📄 License
