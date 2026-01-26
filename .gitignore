@@ -26,3 +26,5 @@ output
 
 *storybook.log
 storybook-static
+
+output/*
