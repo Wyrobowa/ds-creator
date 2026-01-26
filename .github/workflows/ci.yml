@@ -29,13 +29,13 @@ jobs:
         run: npm run lint
 
       - name: Lint design system
-        run: npm run lint:design-system
+        run: npm run lint:ds
 
       - name: Build root
         run: npm run build
 
       - name: Build design system
-        run: npm run build:design-system
+        run: npm run build:ds
 
       - name: Test root
         run: npm run test
