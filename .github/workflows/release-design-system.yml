@@ -1,9 +1,9 @@
-name: Release Template
+name: Release Design System
 
 on:
   push:
     tags:
-      - 'template-v*'
+      - 'design-system-v*'
 
 jobs:
   publish:
@@ -22,12 +22,12 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci && cd template && npm ci
+        run: npm ci && cd design-system && npm ci
 
-      - name: Build template
-        run: npm run build:template
+      - name: Build design system
+        run: npm run build:design-system
 
       - name: Publish to GitHub Packages
-        run: cd template && npm publish
+        run: cd design-system && npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

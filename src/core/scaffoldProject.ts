@@ -26,6 +26,15 @@ export async function scaffoldProject({ templateDir, targetDir, projectName }: P
       if (base === 'dist') {
         return false;
       }
+      if (base === '.DS_Store') {
+        return false;
+      }
+      if (base === '.git') {
+        return false;
+      }
+      if (base === '.idea') {
+        return false;
+      }
       return true;
     },
   });

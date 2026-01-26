@@ -67,7 +67,7 @@ describe('ds-creator CLI', () => {
   });
 
   it('does not copy node_modules/dist from template', async () => {
-    const templateDir = path.join(repoRoot, 'template');
+    const templateDir = path.join(repoRoot, 'design-system');
     const junkNodeModules = path.join(templateDir, 'node_modules', '.junk-test-marker');
     const junkDist = path.join(templateDir, 'dist', '.junk-test-marker');
 

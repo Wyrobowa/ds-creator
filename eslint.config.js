@@ -6,7 +6,14 @@ import tseslint from 'typescript-eslint';
 import prettierConfig from 'eslint-config-prettier';
 
 export default defineConfig([
-  globalIgnores(['dist/**', 'node_modules/**', 'template/**', 'my-ds/**', '**/my-ds/**']),
+  globalIgnores([
+    'dist/**',
+    'node_modules/**',
+    'design-system/**',
+    'output/**',
+    'my-ds/**',
+    '**/my-ds/**',
+  ]),
   prettierConfig,
 
   {

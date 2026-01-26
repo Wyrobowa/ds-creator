@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const repoRoot = path.resolve(__dirname, '..');
 
 async function main() {
   const args = process.argv.slice(2);
@@ -34,21 +35,28 @@ async function main() {
     }
   }
 
-  const templateDir = path.resolve(__dirname, '..', 'template');
+  const templateDir = path.resolve(__dirname, '..', 'design-system');
+  const isRepoRoot = path.resolve(process.cwd()) === repoRoot;
+  const baseDir = isRepoRoot ? path.join(repoRoot, 'output') : process.cwd();
+
+  if (isRepoRoot) {
+    fs.mkdirSync(baseDir, { recursive: true });
+  }
 
   // Loop until we have a usable target dir or user cancels
   while (true) {
-    const targetDir = path.resolve(process.cwd(), projectName);
+    const targetDir = path.resolve(baseDir, projectName);
+    const displayPath = isRepoRoot ? path.join('output', projectName) : projectName;
 
     // Headless safety: require --force
     if (fs.existsSync(targetDir) && !process.stdin.isTTY && !force) {
-      console.error(MESSAGES.DIR_EXISTS_ERROR(projectName));
+      console.error(MESSAGES.DIR_EXISTS_ERROR(displayPath));
       process.exit(1);
     }
 
     const status = await ensureEmptyTargetDir({
       targetDir,
-      displayName: projectName,
+      displayName: displayPath,
       force,
     });
 
@@ -76,7 +84,7 @@ async function main() {
       await runCommand('npm', ['install'], targetDir, MESSAGES.INSTALLING);
       await runCommand('npm', ['run', 'storybook'], targetDir, MESSAGES.STARTING_STORYBOOK);
     } else {
-      printNextSteps(projectName);
+      printNextSteps(displayPath);
     }
     return;
   }

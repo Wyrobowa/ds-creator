@@ -61,7 +61,9 @@ npm install
 - `npm run lint`: Run ESLint across the project.
 - `npm run format:fix`: Format the codebase with Prettier.
 - `npm test`: Run the test suite using Vitest.
-- `npm run template-storybook`: Run Storybook within the template directory for testing component changes.
+- `npm run design-system-storybook`: Run Storybook within the design system directory for testing component changes.
+
+When running the CLI from this repo root, generated projects are created in `output/`.
 
 ## 📦 GitHub Actions & Package Publishing
 
@@ -70,26 +72,26 @@ This project includes GitHub Actions workflows to automate CI/CD:
 ### CI Workflow
 Runs on every push and pull request to `main` or `master`. It performs:
 - Dependency installation
-- Linting (root and template)
-- Building (root and template)
+- Linting (root and design system)
+- Building (root and design system)
 - Testing (root)
 
-### Release Template Workflow
-Allows publishing the design system in the `template` folder as an independent package to GitHub Packages.
+### Release Design System Workflow
+Allows publishing the design system in the `design-system` folder as an independent package to GitHub Packages.
 
 To publish a new version:
-1. Update the version in `template/package.json`.
+1. Update the version in `design-system/package.json`.
 2. Create and push a tag:
    ```bash
-   git tag template-v0.0.1
-   git push origin template-v0.0.1
+   git tag design-system-v0.0.1
+   git push origin design-system-v0.0.1
    ```
 The workflow will automatically build and publish the package to GitHub Packages under the `@wyrobowa` scope.
 
 ### Using the Template as a Package
-You can install the design system directly if it's published:
+You can install the default design system directly if it's published:
 ```bash
-npm install @wyrobowa/ds-creator
+npm install @wyrobowa/design-system
 ```
 
 ## 📄 License

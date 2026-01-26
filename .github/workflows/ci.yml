@@ -22,20 +22,20 @@ jobs:
       - name: Install root dependencies
         run: npm ci
 
-      - name: Install template dependencies
-        run: cd template && npm ci
+      - name: Install design system dependencies
+        run: cd design-system && npm ci
 
       - name: Lint root
         run: npm run lint
 
-      - name: Lint template
-        run: npm run lint:template
+      - name: Lint design system
+        run: npm run lint:design-system
 
       - name: Build root
         run: npm run build
 
-      - name: Build template
-        run: npm run build:template
+      - name: Build design system
+        run: npm run build:design-system
 
       - name: Test root
         run: npm run test

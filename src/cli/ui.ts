@@ -23,11 +23,12 @@ export async function promptViewStorybook(): Promise<boolean> {
   return !!view;
 }
 
-export function printNextSteps(projectName: string) {
+export function printNextSteps(projectPath: string) {
   const nextSteps = [
-    `cd ${projectName}`,
+    `cd ${projectPath}`,
     'npm install',
     `npm run storybook  # then open ${STORYBOOK_URL}`,
+    'open docs/GETTING_STARTED.md',
   ];
 
   console.log(MESSAGES.DONE);
