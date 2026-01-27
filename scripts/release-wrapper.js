@@ -104,7 +104,17 @@ async function runRelease() {
       }
     }
 
-    let allArgs = [...process.argv.slice(3), ...extraArgs];
+    let allArgs = [...process.argv.slice(3)];
+    allArgs = [...allArgs, ...extraArgs];
+
+    // If we have --release-as, we MUST remove --prerelease because standard-version 9.x
+    // bug causes it to set version to 'null' if both are present.
+    if (allArgs.includes('--release-as')) {
+      const prereleaseIdx = allArgs.indexOf('--prerelease');
+      if (prereleaseIdx !== -1) {
+        allArgs.splice(prereleaseIdx, 2); // remove --prerelease and its value
+      }
+    }
 
     // First call to bump both packages and update root CHANGELOG
     await execa('npm', ['run', 'release:all:internal', '--', ...allArgs], {
@@ -230,7 +240,17 @@ async function handleRelease(config, checkOnly = false) {
 
   if (!checkOnly) {
     const isDryRun = process.argv.includes('--dry-run');
-    const finalArgs = [...allArgs, ...extraArgs];
+
+    let finalArgs = [...allArgs, ...extraArgs];
+    // If we have --release-as, we MUST remove --prerelease because standard-version 9.x
+    // bug causes it to set version to 'null' if both are present.
+    if (finalArgs.includes('--release-as')) {
+      const prereleaseIdx = finalArgs.indexOf('--prerelease');
+      if (prereleaseIdx !== -1) {
+        finalArgs.splice(prereleaseIdx, 2); // remove --prerelease and its value
+      }
+    }
+
     await execa('npm', ['run', config.command, '--', ...finalArgs], { stdio: 'inherit' });
 
     const pkg = JSON.parse(readFileSync(join(process.cwd(), config.pkgPath), 'utf8'));
