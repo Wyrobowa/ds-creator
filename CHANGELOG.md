@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
+
+### 0.1.1 (2026-01-27)
+
+### Features
+
+- add base components ([33635bc](https://github.com/aniawyroba/ds-creator/commit/33635bc029872bc4c8d9dcc93193577f9704d500))
+- add copying template ([8225d88](https://github.com/aniawyroba/ds-creator/commit/8225d88b7ddf6c1fbe5d2ed620e9f713b1567f6d))
+- adjust components and add new ones ([47298f8](https://github.com/aniawyroba/ds-creator/commit/47298f8ad268202ff82dd1385ff77c639befdc5d))
+- configure dependabot ([cbf53db](https://github.com/aniawyroba/ds-creator/commit/cbf53db7ce593da24f6793c3ec7f83245a057b55))
+- configure github actions ([c107429](https://github.com/aniawyroba/ds-creator/commit/c10742967a04e4a1007807f6b2ee213febe92244))
+- make ds a template ([2322213](https://github.com/aniawyroba/ds-creator/commit/2322213e48832bd64482b4c66d828e4598a60d03))
+- update architecture and prompts ([ad980aa](https://github.com/aniawyroba/ds-creator/commit/ad980aacac59e4b1c8ae03b699802bc85e2ef0fc))
+- update Box component and remove inline styles ([a386342](https://github.com/aniawyroba/ds-creator/commit/a386342d8dd31d5bf36becaf83dfe575a27ea758))
+- update default ds dir and scripts ([e2ed3b7](https://github.com/aniawyroba/ds-creator/commit/e2ed3b70f280e093196406b9a5a6fb9ef06e7f1d))
+- update dirs and scripts ([26855f5](https://github.com/aniawyroba/ds-creator/commit/26855f51dea64a096ebcd34af98772be13cedd4f))
+- update tokens and styles based on theme ([7706a12](https://github.com/aniawyroba/ds-creator/commit/7706a12da833fa4e8ab06c813afd6045949a81cb))
