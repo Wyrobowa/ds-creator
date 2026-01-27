@@ -10,15 +10,25 @@
 .tooltip {
   position: absolute;
   z-index: 1000;
-  padding: var(--ds-spacing-2) var(--ds-spacing-3);
-  background-color: var(--ds-color-neutral-900);
-  color: var(--ds-color-white);
+  padding: var(--ds-space-2) var(--ds-space-3);
   font-size: var(--ds-font-size-xs);
-  border-radius: var(--ds-border-radius-sm);
+  border-radius: var(--ds-radius-sm);
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.2s;
+}
+
+.dark {
+  background-color: var(--neutral-900);
+  color: var(--neutral-0);
+}
+
+.light {
+  background-color: var(--ds-surface-0);
+  color: var(--ds-text-1);
+  border: 1px solid var(--ds-border-1);
+  box-shadow: var(--ds-shadow-md);
 }
 
 .visible {
@@ -29,25 +39,25 @@
 .top {
   bottom: 100%;
   left: 50%;
-  transform: translateX(-50%) translateY(calc(-1 * var(--ds-spacing-2)));
+  transform: translateX(-50%) translateY(calc(-1 * var(--ds-space-2)));
 }
 
 .bottom {
   top: 100%;
   left: 50%;
-  transform: translateX(-50%) translateY(var(--ds-spacing-2));
+  transform: translateX(-50%) translateY(var(--ds-space-2));
 }
 
 .left {
   top: 50%;
   right: 100%;
-  transform: translateY(-50%) translateX(calc(-1 * var(--ds-spacing-2)));
+  transform: translateY(-50%) translateX(calc(-1 * var(--ds-space-2)));
 }
 
 .right {
   top: 50%;
   left: 100%;
-  transform: translateY(-50%) translateX(var(--ds-spacing-2));
+  transform: translateY(-50%) translateX(var(--ds-space-2));
 }
 
 /* Arrow (optional, simple version) */
@@ -62,26 +72,54 @@
   top: 100%;
   left: 50%;
   margin-left: -5px;
-  border-color: var(--ds-color-neutral-900) transparent transparent transparent;
+}
+
+.top.dark::after {
+  border-color: var(--neutral-900) transparent transparent transparent;
+}
+
+.top.light::after {
+  border-color: var(--ds-border-1) transparent transparent transparent;
 }
 
 .bottom::after {
   bottom: 100%;
   left: 50%;
   margin-left: -5px;
-  border-color: transparent transparent var(--ds-color-neutral-900) transparent;
+}
+
+.bottom.dark::after {
+  border-color: transparent transparent var(--neutral-900) transparent;
+}
+
+.bottom.light::after {
+  border-color: transparent transparent var(--ds-border-1) transparent;
 }
 
 .left::after {
   left: 100%;
   top: 50%;
   margin-top: -5px;
-  border-color: transparent transparent transparent var(--ds-color-neutral-900);
+}
+
+.left.dark::after {
+  border-color: transparent transparent transparent var(--neutral-900);
+}
+
+.left.light::after {
+  border-color: transparent transparent transparent var(--ds-border-1);
 }
 
 .right::after {
   right: 100%;
   top: 50%;
   margin-top: -5px;
-  border-color: transparent var(--ds-color-neutral-900) transparent transparent;
+}
+
+.right.dark::after {
+  border-color: transparent var(--neutral-900) transparent transparent;
+}
+
+.right.light::after {
+  border-color: transparent var(--ds-border-1) transparent transparent;
 }
