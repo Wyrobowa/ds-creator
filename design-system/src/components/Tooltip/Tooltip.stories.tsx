@@ -1,0 +1,45 @@
+import type { Meta, StoryObj } from '@storybook/react';
+
+import { Tooltip } from './Tooltip.tsx';
+import { Button } from '../Button/Button.tsx';
+
+const meta: Meta<typeof Tooltip> = {
+  title: 'Components/Tooltip',
+  component: Tooltip,
+  tags: ['autodocs'],
+};
+
+export default meta;
+type Story = StoryObj<typeof Tooltip>;
+
+export const Top: Story = {
+  args: {
+    content: 'Tooltip content',
+    children: <Button>Hover me</Button>,
+    position: 'top',
+  },
+};
+
+export const Bottom: Story = {
+  args: {
+    content: 'Tooltip content',
+    children: <Button>Hover me</Button>,
+    position: 'bottom',
+  },
+};
+
+export const Left: Story = {
+  args: {
+    content: 'Tooltip content',
+    children: <Button>Hover me</Button>,
+    position: 'left',
+  },
+};
+
+export const Right: Story = {
+  args: {
+    content: 'Tooltip content',
+    children: <Button>Hover me</Button>,
+    position: 'right',
+  },
+};

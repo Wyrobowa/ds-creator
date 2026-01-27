@@ -2,6 +2,8 @@
 import './styles/ds.css';
 
 // components
+export { Accordion } from './components/Accordion/Accordion.tsx';
+export type { AccordionProps, AccordionItem } from './components/Accordion/Accordion.types.ts';
 export { Avatar } from './components/Avatar/Avatar.tsx';
 export type { AvatarProps, AvatarSize } from './components/Avatar/Avatar.types.ts';
 export { Badge } from './components/Badge/Badge.tsx';
@@ -98,6 +100,8 @@ export type {
 } from './components/Text/Text.types.ts';
 export { Textarea } from './components/Textarea/Textarea.tsx';
 export type { TextareaProps, TextareaSize } from './components/Textarea/Textarea.types.ts';
+export { Tooltip } from './components/Tooltip/Tooltip.tsx';
+export type { TooltipProps, TooltipPosition } from './components/Tooltip/Tooltip.types.ts';
 
 // layouts
 export { AppLayout } from './layouts/AppLayout/AppLayout.tsx';
