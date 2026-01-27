@@ -8,6 +8,7 @@ export const Tooltip = ({
   content,
   children,
   position = 'top',
+  variant = 'dark',
   delay = 200,
   className,
 }: TooltipProps) => {
@@ -35,7 +36,14 @@ export const Tooltip = ({
     >
       <div className={styles.trigger}>{children}</div>
       {isVisible && (
-        <div className={clsx(styles.tooltip, styles[position], isVisible && styles.visible)}>
+        <div
+          className={clsx(
+            styles.tooltip,
+            styles[position],
+            styles[variant],
+            isVisible && styles.visible
+          )}
+        >
           {content}
         </div>
       )}

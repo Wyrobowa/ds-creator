@@ -43,3 +43,11 @@ export const Right: Story = {
     position: 'right',
   },
 };
+
+export const LightVariant: Story = {
+  args: {
+    content: 'Light Tooltip',
+    children: <Button variant="subtle">Hover me (Light)</Button>,
+    variant: 'light',
+  },
+};
