@@ -76,7 +76,7 @@
 }
 .solid:active:not(:disabled) {
   background-color: var(--ds-neutral-active);
-  transform: translateY(1px);
+  transform: translateY(0.0625rem);
 }
 
 .solid.success {
@@ -230,7 +230,7 @@
 
 /* --- Global States --- */
 .root:focus-visible {
-  outline: 2px solid var(--ds-neutral);
+  outline: 0.125rem solid var(--ds-neutral);
 }
 
 .root:disabled {

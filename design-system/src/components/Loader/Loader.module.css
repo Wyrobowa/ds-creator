@@ -1,7 +1,7 @@
 .loader {
   display: inline-block;
   border-radius: var(--ds-radius-full);
-  border: 2px solid var(--ds-surface-1);
+  border: 0.125rem solid var(--ds-surface-1);
   border-top-color: var(--ds-info);
   animation: spin 0.8s linear infinite;
 }
@@ -27,19 +27,19 @@
 .sm {
   width: var(--ds-space-4);
   height: var(--ds-space-4);
-  border-width: 2px;
+  border-width: 0.125rem;
 }
 
 .md {
   width: var(--ds-space-8);
   height: var(--ds-space-8);
-  border-width: 3px;
+  border-width: 0.1875rem;
 }
 
 .lg {
   width: var(--ds-space-12);
   height: var(--ds-space-12);
-  border-width: 4px;
+  border-width: 0.25rem;
 }
 
 @keyframes spin {

@@ -64,14 +64,14 @@
 .tooltip::after {
   content: '';
   position: absolute;
-  border-width: 5px;
+  border-width: 0.3125rem;
   border-style: solid;
 }
 
 .top::after {
   top: 100%;
   left: 50%;
-  margin-left: -5px;
+  margin-left: -0.3125rem;
 }
 
 .top.dark::after {
@@ -85,7 +85,7 @@
 .bottom::after {
   bottom: 100%;
   left: 50%;
-  margin-left: -5px;
+  margin-left: -0.3125rem;
 }
 
 .bottom.dark::after {
@@ -99,7 +99,7 @@
 .left::after {
   left: 100%;
   top: 50%;
-  margin-top: -5px;
+  margin-top: -0.3125rem;
 }
 
 .left.dark::after {
@@ -113,7 +113,7 @@
 .right::after {
   right: 100%;
   top: 50%;
-  margin-top: -5px;
+  margin-top: -0.3125rem;
 }
 
 .right.dark::after {

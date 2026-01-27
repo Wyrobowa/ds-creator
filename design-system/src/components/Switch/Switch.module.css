@@ -26,8 +26,8 @@
 
 .track {
   position: relative;
-  width: 40px;
-  height: 20px;
+  width: 2.5rem;
+  height: 1.25rem;
   background-color: var(--ds-border-1);
   border-radius: var(--ds-radius-full);
   transition: background-color var(--ds-transition-fast);
@@ -38,15 +38,15 @@
 }
 
 .input:focus-visible ~ .track {
-  box-shadow: 0 0 0 2px var(--ds-info-subtle);
+  box-shadow: 0 0 0 0.125rem var(--ds-info-subtle);
 }
 
 .thumb {
   position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 16px;
-  height: 16px;
+  top: 0.125rem;
+  left: 0.125rem;
+  width: 1rem;
+  height: 1rem;
   background-color: white;
   border-radius: var(--ds-radius-full);
   transition: transform var(--ds-transition-fast);
@@ -54,7 +54,7 @@
 }
 
 .input:checked ~ .track .thumb {
-  transform: translateX(20px);
+  transform: translateX(1.25rem);
 }
 
 .label {
@@ -68,5 +68,5 @@
   font-family: var(--ds-font-family-base);
   font-size: var(--ds-font-size-xs);
   color: var(--ds-text-2);
-  margin-left: calc(40px + var(--ds-space-3));
+  margin-left: calc(2.5rem + var(--ds-space-3));
 }

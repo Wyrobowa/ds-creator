@@ -21,7 +21,7 @@
   font-weight: var(--ds-font-weight-medium);
   color: var(--ds-text-2);
   transition: all var(--ds-transition-fast);
-  border-bottom: 2px solid transparent;
+  border-bottom: 0.125rem solid transparent;
 }
 
 .tabItem:hover:not(.disabled):not(.active) {
