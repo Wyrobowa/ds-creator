@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.6-alpha.6](https://github.com/aniawyroba/ds-creator/compare/design-system-v0.1.6-alpha.5...design-system-v0.1.6-alpha.6) (2026-01-27)
+
+### Features
+
+- add Pagination component ([ad58899](https://github.com/aniawyroba/ds-creator/commit/ad58899fa57ba97dca71abcf4032c20b9af7bc96))
+
 ### [0.1.6-alpha.5](https://github.com/aniawyroba/ds-creator/compare/design-system-v0.1.6-alpha.4...design-system-v0.1.6-alpha.5) (2026-01-27)
 
 ### Features
