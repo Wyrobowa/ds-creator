@@ -17,6 +17,15 @@ async function getLatestTag(prefix) {
   }
 }
 
+async function tagExists(tag) {
+  try {
+    const { stdout } = await execa('git', ['tag', '-l', tag]);
+    return stdout.trim() === tag;
+  } catch {
+    return false;
+  }
+}
+
 async function runRelease() {
   console.log(`🚀 Starting release wrapper for type: ${type}`);
 
@@ -93,18 +102,25 @@ async function runRelease() {
 
     const cliPkg = JSON.parse(readFileSync(join(process.cwd(), 'package.json'), 'utf8'));
     const finalVer = cliPkg.version;
-    console.log(
-      `✅ Release:all completed. Tagging with v${finalVer} and design-system-v${finalVer}`
-    );
 
-    await execa('git', ['tag', '-a', `v${finalVer}`, '-m', `chore(release): v${finalVer}`]);
-    await execa('git', [
-      'tag',
-      '-a',
-      `design-system-v${finalVer}`,
-      '-m',
-      `chore(release): design-system-v${finalVer}`,
-    ]);
+    let finalCliTag = `v${finalVer}`;
+    let finalDsTag = `design-system-v${finalVer}`;
+
+    if ((await tagExists(finalCliTag)) || (await tagExists(finalDsTag))) {
+      console.log(`⚠️ One of the tags already exists. Finding a unique synchronized version...`);
+      let nextVer = finalVer;
+      while ((await tagExists(`v${nextVer}`)) || (await tagExists(`design-system-v${nextVer}`))) {
+        nextVer = semver.inc(nextVer, isPrerelease ? 'prerelease' : 'patch', prereleaseTag);
+      }
+      finalCliTag = `v${nextVer}`;
+      finalDsTag = `design-system-v${nextVer}`;
+      console.log(`Using unique synchronized version: ${nextVer}`);
+    }
+
+    console.log(`✅ Release:all completed. Tagging with ${finalCliTag} and ${finalDsTag}`);
+
+    await execa('git', ['tag', '-a', finalCliTag, '-m', `chore(release): ${finalCliTag}`]);
+    await execa('git', ['tag', '-a', finalDsTag, '-m', `chore(release): ${finalDsTag}`]);
     return;
   }
 
@@ -169,7 +185,18 @@ async function handleRelease(config, checkOnly = false) {
 
     const pkg = JSON.parse(readFileSync(join(process.cwd(), config.pkgPath), 'utf8'));
     const finalVer = pkg.version;
-    const finalTag = `${config.prefix}${finalVer}`;
+    let finalTag = `${config.prefix}${finalVer}`;
+
+    if (await tagExists(finalTag)) {
+      console.log(`⚠️ Tag ${finalTag} already exists. Attempting to find a unique tag...`);
+      let nextVer = finalVer;
+      while (await tagExists(`${config.prefix}${nextVer}`)) {
+        nextVer = semver.inc(nextVer, isPrerelease ? 'prerelease' : 'patch', prereleaseTag);
+      }
+      finalTag = `${config.prefix}${nextVer}`;
+      console.log(`Using unique tag: ${finalTag}`);
+    }
+
     console.log(`✅ Release completed. Tagging with ${finalTag}`);
     await execa('git', ['tag', '-a', finalTag, '-m', `chore(release): ${finalTag}`]);
   }
