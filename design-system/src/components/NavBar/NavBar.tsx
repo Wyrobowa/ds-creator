@@ -26,6 +26,7 @@ export const NavBar = ({ items, activeId, logo, actions, onItemClick, className 
                   )}
                   onClick={() => !item.disabled && onItemClick?.(item.id)}
                   disabled={item.disabled}
+                  aria-current={activeId === item.id ? 'page' : undefined}
                 >
                   {item.label}
                 </button>

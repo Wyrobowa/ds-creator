@@ -16,6 +16,7 @@ export const Textarea = ({
 }: TextareaProps) => {
   const generatedId = useId();
   const textareaId = id || generatedId;
+  const helperId = helperText ? `${textareaId}-help` : undefined;
 
   return (
     <div className={clsx(styles.wrapper, className)}>
@@ -28,10 +29,14 @@ export const Textarea = ({
         id={textareaId}
         rows={rows}
         className={clsx(styles.textareaRoot, styles[size], error && styles.error)}
+        aria-describedby={helperId}
+        aria-invalid={error || undefined}
         {...props}
       />
       {helperText && (
-        <span className={clsx(styles.helperText, error && styles.errorText)}>{helperText}</span>
+        <span id={helperId} className={clsx(styles.helperText, error && styles.errorText)}>
+          {helperText}
+        </span>
       )}
     </div>
   );

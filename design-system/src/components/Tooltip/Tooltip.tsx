@@ -1,5 +1,13 @@
 import clsx from 'clsx';
-import { useState, useRef } from 'react';
+import {
+  useState,
+  useRef,
+  useId,
+  isValidElement,
+  cloneElement,
+  type KeyboardEvent,
+  type ReactElement,
+} from 'react';
 
 import styles from './Tooltip.module.css';
 import type { TooltipProps } from './Tooltip.types.ts';
@@ -14,6 +22,7 @@ export const Tooltip = ({
 }: TooltipProps) => {
   const [isVisible, setIsVisible] = useState(false);
   const timeoutRef = useRef<number | null>(null);
+  const tooltipId = useId();
 
   const showTooltip = () => {
     timeoutRef.current = window.setTimeout(() => {
@@ -28,13 +37,33 @@ export const Tooltip = ({
     setIsVisible(false);
   };
 
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Escape') {
+      hideTooltip();
+    }
+  };
+
+  const trigger = isValidElement(children)
+    ? (() => {
+        const child = children as ReactElement<{ 'aria-describedby'?: string }>;
+        return cloneElement(child, {
+          'aria-describedby': [child.props['aria-describedby'], tooltipId]
+            .filter(Boolean)
+            .join(' '),
+        });
+      })()
+    : children;
+
   return (
     <div
       className={clsx(styles.root, className)}
       onMouseEnter={showTooltip}
       onMouseLeave={hideTooltip}
+      onFocus={showTooltip}
+      onBlur={hideTooltip}
+      onKeyDown={handleKeyDown}
     >
-      <div className={styles.trigger}>{children}</div>
+      <div className={styles.trigger}>{trigger}</div>
       {isVisible && (
         <div
           className={clsx(
@@ -43,6 +72,8 @@ export const Tooltip = ({
             styles[variant],
             isVisible && styles.visible
           )}
+          id={tooltipId}
+          role="tooltip"
         >
           {content}
         </div>

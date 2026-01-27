@@ -11,6 +11,7 @@ export const Skeleton = ({
   animation = 'pulse',
   className,
   style,
+  'aria-hidden': ariaHidden,
   ...props
 }: SkeletonProps) => {
   return (
@@ -24,6 +25,7 @@ export const Skeleton = ({
       width={width}
       height={height}
       style={style}
+      aria-hidden={ariaHidden ?? true}
       {...props}
     />
   );

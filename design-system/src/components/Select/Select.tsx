@@ -17,6 +17,7 @@ export const Select = ({
 }: SelectProps) => {
   const generatedId = useId();
   const selectId = id || generatedId;
+  const helperId = helperText ? `${selectId}-help` : undefined;
 
   return (
     <div className={clsx(styles.wrapper, className)}>
@@ -28,6 +29,8 @@ export const Select = ({
       <select
         id={selectId}
         className={clsx(styles.selectRoot, styles[size], error && styles.error)}
+        aria-describedby={helperId}
+        aria-invalid={error || undefined}
         {...props}
       >
         {options
@@ -39,7 +42,9 @@ export const Select = ({
           : children}
       </select>
       {helperText && (
-        <span className={clsx(styles.helperText, error && styles.errorText)}>{helperText}</span>
+        <span id={helperId} className={clsx(styles.helperText, error && styles.errorText)}>
+          {helperText}
+        </span>
       )}
     </div>
   );

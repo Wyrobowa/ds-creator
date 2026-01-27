@@ -71,6 +71,8 @@ export const Tabs = ({
       >
         {items.map((item) => {
           const isSelected = item.id === activeId;
+          const isDisabled = Boolean(item.disabled);
+          const tabIndex = isDisabled ? -1 : isSelected ? 0 : -1;
           return (
             <button
               key={item.id}
@@ -78,16 +80,17 @@ export const Tabs = ({
               id={`${baseId}-tab-${item.id}`}
               aria-selected={isSelected}
               aria-controls={`${baseId}-panel-${item.id}`}
-              aria-disabled={item.disabled}
-              tabIndex={isSelected ? 0 : -1}
+              aria-disabled={isDisabled}
+              tabIndex={tabIndex}
+              disabled={isDisabled}
               data-id={item.id}
               className={clsx(
                 styles.tabItem,
                 variant === 'pill' && styles.pillItem,
                 isSelected && styles.active,
-                item.disabled && styles.disabled
+                isDisabled && styles.disabled
               )}
-              onClick={() => handleTabClick(item.id, item.disabled)}
+              onClick={() => handleTabClick(item.id, isDisabled)}
             >
               {item.label}
             </button>

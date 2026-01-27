@@ -15,6 +15,7 @@ export const Checkbox = ({
 }: CheckboxProps) => {
   const generatedId = useId();
   const inputId = id || generatedId;
+  const helperId = helperText ? `${inputId}-help` : undefined;
 
   return (
     <div className={clsx(styles.wrapper, className)}>
@@ -27,6 +28,8 @@ export const Checkbox = ({
           id={inputId}
           disabled={disabled}
           className={styles.input}
+          aria-describedby={helperId}
+          aria-invalid={error || undefined}
           {...props}
         />
         <span className={styles.control}>
@@ -45,7 +48,9 @@ export const Checkbox = ({
         {label && <span className={styles.label}>{label}</span>}
       </label>
       {helperText && (
-        <span className={clsx(styles.helperText, error && styles.errorText)}>{helperText}</span>
+        <span id={helperId} className={clsx(styles.helperText, error && styles.errorText)}>
+          {helperText}
+        </span>
       )}
     </div>
   );

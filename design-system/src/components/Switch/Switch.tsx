@@ -7,6 +7,7 @@ import type { SwitchProps } from './Switch.types.ts';
 export const Switch = ({ label, helperText, className, disabled, id, ...props }: SwitchProps) => {
   const generatedId = useId();
   const inputId = id || generatedId;
+  const helperId = helperText ? `${inputId}-help` : undefined;
 
   return (
     <div className={clsx(styles.wrapper, className)}>
@@ -17,6 +18,7 @@ export const Switch = ({ label, helperText, className, disabled, id, ...props }:
           role="switch"
           disabled={disabled}
           className={styles.input}
+          aria-describedby={helperId}
           {...props}
         />
         <span className={styles.track}>
@@ -24,7 +26,11 @@ export const Switch = ({ label, helperText, className, disabled, id, ...props }:
         </span>
         {label && <span className={styles.label}>{label}</span>}
       </label>
-      {helperText && <span className={styles.helperText}>{helperText}</span>}
+      {helperText && (
+        <span id={helperId} className={styles.helperText}>
+          {helperText}
+        </span>
+      )}
     </div>
   );
 };

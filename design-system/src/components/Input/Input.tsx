@@ -15,6 +15,7 @@ export const Input = ({
 }: InputProps) => {
   const generatedId = useId();
   const inputId = id || generatedId;
+  const helperId = helperText ? `${inputId}-help` : undefined;
 
   return (
     <div className={clsx(styles.wrapper, className)}>
@@ -26,10 +27,14 @@ export const Input = ({
       <input
         id={inputId}
         className={clsx(styles.inputRoot, styles[size], error && styles.error)}
+        aria-describedby={helperId}
+        aria-invalid={error || undefined}
         {...props}
       />
       {helperText && (
-        <span className={clsx(styles.helperText, error && styles.errorText)}>{helperText}</span>
+        <span id={helperId} className={clsx(styles.helperText, error && styles.errorText)}>
+          {helperText}
+        </span>
       )}
     </div>
   );
