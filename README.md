@@ -63,13 +63,9 @@ npm install
 - `npm test`: Run the test suite using Vitest.
 - `npm run ds-storybook`: Run Storybook within the design system directory for testing component changes.
 
-### Quality Checks
-
-This project uses **Husky**, **lint-staged**, and **commitlint** to ensure code quality:
-
-- **Pre-commit Hook**: Automatically runs `lint-staged` (Prettier and ESLint) and `npm test` before every commit.
-- **Commit Message Hook**: Ensures all commit messages follow the [Conventional Commits](https://www.conventionalcommits.org/) specification (required for automated versioning).
-- **AI Code Review**: Integrated ChatGPT-based code reviews for Pull Requests using `magnificode-ltd/chatgpt-code-reviewer`.
+- **Quality Checks**: This project uses **Husky**, **lint-staged**, and **commitlint** to ensure code quality:
+  - **Pre-commit Hook**: Automatically runs `lint-staged` (Prettier and ESLint) and `npm test` before every commit.
+  - **Commit Message Hook**: Ensures all commit messages follow the [Conventional Commits](https://www.conventionalcommits.org/) specification (required for automated versioning).
 
 When running the CLI from this repo root, generated projects are created in `output/`.
 
@@ -147,14 +143,6 @@ To allow GitHub Actions to push version updates back to the repository:
 1.  Create a **Personal Access Token (PAT)** with `repo` permissions.
 2.  Add it as a Repository Secret named `RELEASE_TOKEN`.
 3.  If `RELEASE_TOKEN` is not provided, the workflow will use the default `GITHUB_TOKEN`, but it might not trigger subsequent workflows (like publishing) due to GitHub's recursive action prevention. Using a PAT is recommended for a fully automated flow.
-
-### 🤖 AI Code Review Setup
-
-To enable automated AI code reviews for your Pull Requests:
-
-1.  **OpenAI API Key**: Obtain an API key from [platform.openai.com](https://platform.openai.com/).
-2.  **GitHub Secret**: Add the key as a Repository Secret named `OPENAI_API_KEY` (Settings > Secrets and variables > Actions).
-3.  **Automatic Operation**: Once the secret is added, the **AI Code Review** workflow will automatically post comments on new or updated Pull Requests, suggesting improvements and catching potential issues.
 
 ### Using the Template as a Package
 
