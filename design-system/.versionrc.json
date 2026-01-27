@@ -1,16 +1,4 @@
 {
-  "packageFiles": [
-    {
-      "filename": "design-system/package.json",
-      "type": "json"
-    }
-  ],
-  "bumpFiles": [
-    {
-      "filename": "design-system/package.json",
-      "type": "json"
-    }
-  ],
   "skip": {
     "commit": false,
     "tag": false
