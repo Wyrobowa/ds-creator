@@ -72,45 +72,63 @@ This project uses **Husky**, **lint-staged**, and **commitlint** to ensure code 
 
 When running the CLI from this repo root, generated projects are created in `output/`.
 
-### 🚀 CI Workflow
+### 🚀 Unified Workflow
 
-Runs on every push and pull request to `main` or `master`. It performs:
+The project uses a single **Main Workflow** that handles both verification and releases.
 
-- Dependency installation
-- Linting (root and design system)
-- Building (root and design system)
-- Testing (root)
+- **On Pull Requests**: Only the `verify` job runs to ensure the code is safe to merge.
+- **On Push to `main`**:
+  1. The `verify` job runs first.
+  2. If it passes, the `release` job automatically handles versioning and tagging (Stable release).
+- **On Push to `dev`**:
+  1. The `verify` job runs.
+  2. If it passes, it automatically triggers an **ALPHA** pre-release (e.g., `0.1.2-alpha.0`).
+- **On Tag Creation**: Specific release workflows build and publish the packages to GitHub Packages.
 
 ## 📦 GitHub Actions & Automated Releases
 
-This project uses **Continuous Delivery**. When you merge code into the `main` branch, GitHub Actions automatically handles the release process.
+This project uses a unified **Continuous Delivery** workflow.
 
 ### Automated Workflow
 
-1.  **Develop**: Work on a separate branch (e.g., `dev` or a feature branch).
-2.  **Commit**: Use [Conventional Commits](https://www.conventionalcommits.org/) (e.g., `feat:`, `fix:`).
-3.  **Merge**: Create a Pull Request and merge it into `main`.
-4.  **Automatic Release**:
-    - GitHub Actions detects the changes.
+1.  **Verify**: On every push and Pull Request, the **`verify`** job runs:
+    - Installs dependencies (root and design system).
+    - Lints and builds both the CLI and the template.
+    - Runs all tests.
+2.  **Release**: Only when code is merged into the `main` branch **and** the `verify` job passes:
+    - GitHub Actions detects whether the changes were in the CLI, the Design System, or both.
     - It runs `standard-version` to bump the version and update the `CHANGELOG.md`.
     - It creates a new Git tag and a GitHub Release.
-    - It publishes the updated package(s) to GitHub Packages.
+    - It pushes the tag back to the repository, which triggers the publishing workflows.
+3.  **Publish**: When a new tag is pushed:
+    - The `Release CLI` or `Release Design System` workflow triggers.
+    - It builds the package and publishes it to GitHub Packages.
 
-### Manual Releases (for emergency or specific versions)
+### Manual Releases (for overrides or pre-releases)
 
-While the process is automated, you can still trigger releases manually if needed:
+While the process is automated on `main`, you can still run releases manually to specify a version bump (e.g., `major`) or create pre-releases (alpha/beta):
 
 #### Release CLI
 
 ```bash
+# Standard patch/minor/major
 npm run release:cli
+git push --follow-tags
+
+# Pre-release (alpha/beta)
+npm run release:cli -- --prerelease alpha
 git push --follow-tags
 ```
 
 #### Release Design System
 
 ```bash
+# Standard patch/minor/major
 npm run release:ds
+git push --follow-tags
+
+# Pre-release (alpha/beta)
+npm run release:ds -- --prerelease beta
 git push --follow-tags
 ```
 
