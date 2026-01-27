@@ -16,8 +16,8 @@ export default defineConfig({
   build: {
     lib: {
       entry: resolve(__dirname, 'src/index.ts'),
-      name: 'DsCreator',
-      fileName: 'ds-creator',
+      name: 'DesignSystem',
+      fileName: 'ds',
     },
     rollupOptions: {
       external: ['react', 'react-dom', 'react/jsx-runtime'],
