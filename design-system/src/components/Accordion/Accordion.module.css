@@ -2,16 +2,49 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  border: 1px solid var(--ds-color-neutral-300);
-  border-radius: var(--ds-border-radius-md);
+}
+
+/* Variants */
+.default {
+  border: 1px solid var(--ds-border-1);
+  border-radius: var(--ds-radius-md);
   overflow: hidden;
 }
 
-.item {
-  border-bottom: 1px solid var(--ds-color-neutral-300);
+.bordered .item {
+  border: 1px solid var(--ds-border-1);
+  border-radius: var(--ds-radius-md);
+  margin-bottom: var(--ds-space-2);
 }
 
-.item:last-child {
+.bordered .item:last-child {
+  margin-bottom: 0;
+}
+
+.separated .item {
+  background-color: var(--ds-surface-1);
+  border-radius: var(--ds-radius-md);
+  margin-bottom: var(--ds-space-3);
+}
+
+.separated .item:last-child {
+  margin-bottom: 0;
+}
+
+.ghost .header {
+  background-color: transparent;
+}
+
+.ghost .item {
+  border-bottom: 1px solid var(--ds-border-2);
+}
+
+/* Items */
+.default .item {
+  border-bottom: 1px solid var(--ds-border-1);
+}
+
+.default .item:last-child {
   border-bottom: none;
 }
 
@@ -20,18 +53,32 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: var(--ds-spacing-4) var(--ds-spacing-5);
-  background-color: var(--ds-color-white);
+  background-color: var(--ds-surface-0);
   border: none;
   cursor: pointer;
   text-align: left;
   font-weight: var(--ds-font-weight-medium);
-  font-size: var(--ds-font-size-md);
   transition: background-color 0.2s;
 }
 
+/* Sizes */
+.sm .header {
+  padding: var(--ds-space-2) var(--ds-space-3);
+  font-size: var(--ds-font-size-xs);
+}
+
+.md .header {
+  padding: var(--ds-space-4) var(--ds-space-5);
+  font-size: var(--ds-font-size-sm);
+}
+
+.lg .header {
+  padding: var(--ds-space-5) var(--ds-space-6);
+  font-size: var(--ds-font-size-base);
+}
+
 .header:hover:not(:disabled) {
-  background-color: var(--ds-color-neutral-50);
+  background-color: var(--ds-surface-1);
 }
 
 .header:disabled {
@@ -48,10 +95,46 @@
   transform: rotate(180deg);
 }
 
+.contentWrapper {
+  display: grid;
+  /* Use a length fallback to ensure fully-collapsed content is truly hidden */
+  grid-template-rows: var(--ds-accordion-peek-height, 0px);
+  transition: grid-template-rows 0.3s ease-out;
+  overflow: hidden;
+}
+
+.contentExpanded {
+  grid-template-rows: 1fr;
+}
+
 .content {
-  padding: var(--ds-spacing-4) var(--ds-spacing-5);
-  background-color: var(--ds-color-white);
-  border-top: 1px solid var(--ds-color-neutral-100);
-  font-size: var(--ds-font-size-md);
-  color: var(--ds-color-neutral-700);
+  min-height: 0;
+  background-color: var(--ds-surface-0);
+  border-top: 1px solid var(--ds-border-2);
+  color: var(--ds-text-2);
+}
+
+.peek .content {
+  border-top: none;
+}
+
+.sm .content {
+  padding: var(--ds-space-2) var(--ds-space-3);
+  font-size: var(--ds-font-size-xs);
+}
+
+.md .content {
+  padding: var(--ds-space-4) var(--ds-space-5);
+  font-size: var(--ds-font-size-sm);
+}
+
+.lg .content {
+  padding: var(--ds-space-5) var(--ds-space-6);
+  font-size: var(--ds-font-size-base);
+}
+
+.separated .content,
+.ghost .content {
+  background-color: transparent;
+  border-top: none;
 }
