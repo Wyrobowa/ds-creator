@@ -1,6 +1,6 @@
 {
   "name": "@wyrobowa/design-system",
-  "version": "0.1.6-alpha.6",
+  "version": "0.1.6",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },

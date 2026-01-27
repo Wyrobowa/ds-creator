@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.6](https://github.com/aniawyroba/ds-creator/compare/design-system-v0.1.6-alpha.6...design-system-v0.1.6) (2026-01-27)
+
 ### [0.1.6-alpha.6](https://github.com/aniawyroba/ds-creator/compare/design-system-v0.1.6-alpha.5...design-system-v0.1.6-alpha.6) (2026-01-27)
 
 ### Features
