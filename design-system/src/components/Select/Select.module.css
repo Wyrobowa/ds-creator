@@ -33,8 +33,10 @@
 
 .selectRoot:focus {
   outline: none;
-  border-color: var(--ds-info);
-  box-shadow: 0 0 0 0.125rem var(--ds-info-subtle);
+  border-color: var(--ds-ring);
+  box-shadow:
+    0 0 0 2px var(--ds-ring-offset),
+    0 0 0 4px var(--ds-ring);
 }
 
 .selectRoot:disabled {

@@ -38,7 +38,9 @@
 }
 
 .input:focus-visible ~ .track {
-  box-shadow: 0 0 0 0.125rem var(--ds-info-subtle);
+  box-shadow:
+    0 0 0 2px var(--ds-ring-offset),
+    0 0 0 4px var(--ds-ring);
 }
 
 .thumb {

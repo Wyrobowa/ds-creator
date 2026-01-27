@@ -20,35 +20,39 @@
   --ds-ref-ring-offset: var(--ds-ref-surface-0);
 
   /* Intents (base) */
-  --ds-ref-info: var(--blue-500);
-  --ds-ref-success: var(--green-500);
-  --ds-ref-warning: var(--orange-500);
-  --ds-ref-danger: var(--red-500);
-  --ds-ref-neutral: var(--neutral-500);
+  --ds-ref-info: var(--blue-600);
+  --ds-ref-success: var(--green-700);
+  --ds-ref-warning: var(--orange-700);
+  --ds-ref-danger: var(--red-600);
+  --ds-ref-neutral: var(--neutral-700);
 
   /* Intents (states) */
-  --ds-ref-info-hover: var(--blue-600);
-  --ds-ref-info-active: var(--blue-700);
+  --ds-ref-info-hover: var(--blue-700);
+  --ds-ref-info-active: var(--blue-800);
   --ds-ref-info-subtle: var(--blue-100);
 
-  --ds-ref-success-hover: var(--green-600);
-  --ds-ref-success-active: var(--green-700);
+  --ds-ref-success-hover: var(--green-800);
+  --ds-ref-success-active: var(--green-900);
   --ds-ref-success-subtle: var(--green-100);
 
-  --ds-ref-warning-hover: var(--orange-600);
-  --ds-ref-warning-active: var(--orange-700);
+  --ds-ref-warning-hover: var(--orange-800);
+  --ds-ref-warning-active: var(--orange-900);
   --ds-ref-warning-subtle: var(--orange-100);
 
-  --ds-ref-danger-hover: var(--red-600);
-  --ds-ref-danger-active: var(--red-700);
+  --ds-ref-danger-hover: var(--red-700);
+  --ds-ref-danger-active: var(--red-800);
   --ds-ref-danger-subtle: var(--red-100);
 
-  --ds-ref-neutral-hover: var(--neutral-600);
-  --ds-ref-neutral-active: var(--neutral-700);
+  --ds-ref-neutral-hover: var(--neutral-800);
+  --ds-ref-neutral-active: var(--neutral-900);
   --ds-ref-neutral-subtle: var(--neutral-100);
 
   /* Disabled */
   --ds-ref-text-disabled: var(--neutral-400);
   --ds-ref-surface-disabled: var(--neutral-100);
   --ds-ref-border-disabled: var(--neutral-200);
+
+  /* Skeleton */
+  --ds-ref-skeleton: var(--neutral-200);
+  --ds-ref-skeleton-highlight: rgba(255, 255, 255, 0.4);
 }

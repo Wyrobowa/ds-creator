@@ -81,6 +81,14 @@
   background-color: var(--ds-surface-1);
 }
 
+.header:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 2px var(--ds-ring-offset),
+    inset 0 0 0 4px var(--ds-ring);
+  z-index: 1;
+}
+
 .header:disabled {
   cursor: not-allowed;
   opacity: 0.5;
@@ -98,7 +106,7 @@
 .contentWrapper {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.3s ease-out;
+  transition: grid-template-rows 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
   overflow: hidden;
 }
 
@@ -114,6 +122,18 @@
   background-color: var(--ds-surface-0);
   border-top: 1px solid var(--ds-border-2);
   color: var(--ds-text-2);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.35s ease 0.05s,
+    transform 0.45s ease 0.05s;
+  will-change: opacity, transform;
+}
+
+.contentBodyExpanded {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .sm .contentBody {

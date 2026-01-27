@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { useState } from 'react';
+import { useId, useState, useRef, type KeyboardEvent } from 'react';
 
 import styles from './Tabs.module.css';
 import type { TabsProps } from './Tabs.types.ts';
@@ -12,11 +12,13 @@ export const Tabs = ({
   className,
   variant = 'line',
 }: TabsProps) => {
+  const baseId = useId();
   const [uncontrolledActiveId, setUncontrolledActiveId] = useState(
     defaultActiveId || (items.length > 0 ? items[0].id : '')
   );
 
   const activeId = controlledActiveId !== undefined ? controlledActiveId : uncontrolledActiveId;
+  const tabListRef = useRef<HTMLDivElement>(null);
 
   const handleTabClick = (id: string, disabled?: boolean) => {
     if (disabled) {
@@ -28,30 +30,77 @@ export const Tabs = ({
     onChange?.(id);
   };
 
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const enabledTabs = items.filter((item) => !item.disabled);
+    const currentIndex = enabledTabs.findIndex((item) => item.id === activeId);
+
+    let nextIndex = -1;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      nextIndex = (currentIndex + 1) % enabledTabs.length;
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      nextIndex = (currentIndex - 1 + enabledTabs.length) % enabledTabs.length;
+    } else if (e.key === 'Home') {
+      nextIndex = 0;
+    } else if (e.key === 'End') {
+      nextIndex = enabledTabs.length - 1;
+    }
+
+    if (nextIndex !== -1) {
+      e.preventDefault();
+      const nextId = enabledTabs[nextIndex].id;
+      handleTabClick(nextId);
+
+      // Focus the new tab
+      const tabElements = tabListRef.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+      const nextTabElement = Array.from(tabElements || []).find(
+        (el) => el.getAttribute('data-id') === nextId
+      );
+      nextTabElement?.focus();
+    }
+  };
+
   const activeTab = items.find((item) => item.id === activeId);
 
   return (
     <div className={clsx(styles.root, className)}>
-      <div role="tablist" className={clsx(styles.tabList, variant === 'pill' && styles.pillList)}>
-        {items.map((item) => (
-          <button
-            key={item.id}
-            role="tab"
-            aria-selected={item.id === activeId}
-            aria-disabled={item.disabled}
-            className={clsx(
-              styles.tabItem,
-              variant === 'pill' && styles.pillItem,
-              item.id === activeId && styles.active,
-              item.disabled && styles.disabled
-            )}
-            onClick={() => handleTabClick(item.id, item.disabled)}
-          >
-            {item.label}
-          </button>
-        ))}
+      <div
+        role="tablist"
+        ref={tabListRef}
+        className={clsx(styles.tabList, variant === 'pill' && styles.pillList)}
+        onKeyDown={handleKeyDown}
+      >
+        {items.map((item) => {
+          const isSelected = item.id === activeId;
+          return (
+            <button
+              key={item.id}
+              role="tab"
+              id={`${baseId}-tab-${item.id}`}
+              aria-selected={isSelected}
+              aria-controls={`${baseId}-panel-${item.id}`}
+              aria-disabled={item.disabled}
+              tabIndex={isSelected ? 0 : -1}
+              data-id={item.id}
+              className={clsx(
+                styles.tabItem,
+                variant === 'pill' && styles.pillItem,
+                isSelected && styles.active,
+                item.disabled && styles.disabled
+              )}
+              onClick={() => handleTabClick(item.id, item.disabled)}
+            >
+              {item.label}
+            </button>
+          );
+        })}
       </div>
-      <div role="tabpanel" className={styles.tabPanel}>
+      <div
+        role="tabpanel"
+        id={`${baseId}-panel-${activeId}`}
+        aria-labelledby={`${baseId}-tab-${activeId}`}
+        className={styles.tabPanel}
+        tabIndex={0}
+      >
         {activeTab?.content}
       </div>
     </div>

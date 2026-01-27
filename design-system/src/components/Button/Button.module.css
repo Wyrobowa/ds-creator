@@ -230,7 +230,10 @@
 
 /* --- Global States --- */
 .root:focus-visible {
-  outline: 0.125rem solid var(--ds-neutral);
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--ds-ring-offset),
+    0 0 0 4px var(--ds-ring);
 }
 
 .root:disabled {

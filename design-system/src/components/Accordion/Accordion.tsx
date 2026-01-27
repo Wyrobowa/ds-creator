@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { useState } from 'react';
+import { useState, useId } from 'react';
 
 import styles from './Accordion.module.css';
 import type { AccordionProps } from './Accordion.types.ts';
@@ -12,6 +12,7 @@ export const Accordion = ({
   size = 'md',
   className,
 }: AccordionProps) => {
+  const baseId = useId();
   const [expandedItems, setExpandedItems] = useState<string[]>(defaultExpanded);
 
   const toggleItem = (id: string) => {
@@ -35,17 +36,26 @@ export const Accordion = ({
           <div key={item.id} className={styles.item}>
             <button
               type="button"
+              id={`${baseId}-header-${item.id}`}
               className={styles.header}
               onClick={() => toggleItem(item.id)}
               disabled={item.isDisabled}
               aria-expanded={isExpanded}
+              aria-controls={`${baseId}-content-${item.id}`}
             >
               <span>{item.title}</span>
               <span className={clsx(styles.icon, isExpanded && styles.iconExpanded)}>▼</span>
             </button>
-            <div className={clsx(styles.contentWrapper, isExpanded && styles.contentExpanded)}>
+            <div
+              id={`${baseId}-content-${item.id}`}
+              role="region"
+              aria-labelledby={`${baseId}-header-${item.id}`}
+              className={clsx(styles.contentWrapper, isExpanded && styles.contentExpanded)}
+            >
               <div className={styles.content}>
-                <div className={styles.contentBody}>{item.content}</div>
+                <div className={clsx(styles.contentBody, isExpanded && styles.contentBodyExpanded)}>
+                  {item.content}
+                </div>
               </div>
             </div>
           </div>

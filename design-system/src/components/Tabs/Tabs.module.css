@@ -29,6 +29,15 @@
   border-bottom-color: var(--ds-border-1);
 }
 
+.tabItem:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--ds-ring-offset),
+    0 0 0 4px var(--ds-ring);
+  border-radius: var(--ds-radius-sm);
+  z-index: 1;
+}
+
 .tabItem.active {
   color: var(--ds-info);
   border-bottom-color: var(--ds-info);
