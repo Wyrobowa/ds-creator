@@ -75,7 +75,7 @@ When running the CLI from this repo root, generated projects are created in `out
 
 ### 🚀 Unified Workflow
 
-The project uses a single **Main Workflow** that handles both verification and releases.
+The project uses a single **Main Workflow** that handles both verification and releases. It is robust against `git commit --amend` and force-pushes, automatically bumping to the next available version if a tag conflict is detected.
 
 - **On Pull Requests**: Only the `verify` job runs to ensure the code is safe to merge.
 - **On Push to `main`**:
