@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.2-alpha.1](https://github.com/aniawyroba/ds-creator/compare/v0.1.2-alpha.0...v0.1.2-alpha.1) (2026-01-27)
+
+### Features
+
+- update components stories ([742ac87](https://github.com/aniawyroba/ds-creator/commit/742ac870497a5ea65c05918d93066cdbf66f4fa5))
+
+### Bug Fixes
+
+- release process and update scripts and actions ([e741fa0](https://github.com/aniawyroba/ds-creator/commit/e741fa044d7f12c26008551b1ef95377103a2348))
+- update font styles ([48c98e6](https://github.com/aniawyroba/ds-creator/commit/48c98e60274e2b779dd8f69e6ea2a7b902e0657a))
+- update release process ([275c9ff](https://github.com/aniawyroba/ds-creator/commit/275c9ffb38aaf577fdd7299bac2b20856b8f7c0d))
+- update release script ([e4a66dd](https://github.com/aniawyroba/ds-creator/commit/e4a66dde2196846a64eda48d9a3316b2ab0a7785))
+
 ### [0.1.2-alpha.0](https://github.com/aniawyroba/ds-creator/compare/v0.1.1...v0.1.2-alpha.0) (2026-01-27)
 
 ### 0.1.1 (2026-01-27)
