@@ -5,7 +5,11 @@ import { join } from 'node:path';
 
 const type = process.argv[2]; // 'cli', 'ds', or 'all'
 const isPrerelease = process.argv.includes('--prerelease');
-const prereleaseTag = isPrerelease ? process.argv[process.argv.indexOf('--prerelease') + 1] : null;
+let prereleaseTag = isPrerelease ? process.argv[process.argv.indexOf('--prerelease') + 1] : null;
+
+if (isPrerelease && (!prereleaseTag || prereleaseTag.startsWith('-'))) {
+  prereleaseTag = 'alpha';
+}
 
 async function getLatestTag(prefix) {
   try {
@@ -103,6 +107,10 @@ async function runRelease() {
     const cliPkg = JSON.parse(readFileSync(join(process.cwd(), 'package.json'), 'utf8'));
     const finalVer = cliPkg.version;
 
+    if (!finalVer || finalVer === 'null') {
+      throw new Error(`Invalid version detected in package.json after release: ${finalVer}`);
+    }
+
     let finalCliTag = `v${finalVer}`;
     let finalDsTag = `design-system-v${finalVer}`;
 
@@ -131,6 +139,12 @@ async function runRelease() {
   }
 
   await handleRelease(config);
+}
+
+async function isTagUnique(ver) {
+  const cliTag = `v${ver}`;
+  const dsTag = `design-system-v${ver}`;
+  return !(await tagExists(cliTag)) && !(await tagExists(dsTag));
 }
 
 async function handleRelease(config, checkOnly = false) {
@@ -185,12 +199,17 @@ async function handleRelease(config, checkOnly = false) {
 
     const pkg = JSON.parse(readFileSync(join(process.cwd(), config.pkgPath), 'utf8'));
     const finalVer = pkg.version;
+
+    if (!finalVer || finalVer === 'null') {
+      throw new Error(`Invalid version detected in ${config.pkgPath} after release: ${finalVer}`);
+    }
+
     let finalTag = `${config.prefix}${finalVer}`;
 
-    if (await tagExists(finalTag)) {
-      console.log(`⚠️ Tag ${finalTag} already exists. Attempting to find a unique tag...`);
+    if (!(await isTagUnique(finalVer))) {
+      console.log(`⚠️ Tag collision detected for version ${finalVer}. Finding a unique tag...`);
       let nextVer = finalVer;
-      while (await tagExists(`${config.prefix}${nextVer}`)) {
+      while (!(await isTagUnique(nextVer))) {
         nextVer = semver.inc(nextVer, isPrerelease ? 'prerelease' : 'patch', prereleaseTag);
       }
       finalTag = `${config.prefix}${nextVer}`;
