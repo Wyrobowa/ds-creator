@@ -97,8 +97,7 @@
 
 .contentWrapper {
   display: grid;
-  /* Use a length fallback to ensure fully-collapsed content is truly hidden */
-  grid-template-rows: var(--ds-accordion-peek-height, 0);
+  grid-template-rows: 0fr;
   transition: grid-template-rows 0.3s ease-out;
   overflow: hidden;
 }
@@ -109,32 +108,31 @@
 
 .content {
   min-height: 0;
+}
+
+.contentBody {
   background-color: var(--ds-surface-0);
   border-top: 1px solid var(--ds-border-2);
   color: var(--ds-text-2);
 }
 
-.peek .content {
-  border-top: none;
-}
-
-.sm .content {
+.sm .contentBody {
   padding: var(--ds-space-2) var(--ds-space-3);
   font-size: var(--ds-font-size-xs);
 }
 
-.md .content {
+.md .contentBody {
   padding: var(--ds-space-4) var(--ds-space-5);
   font-size: var(--ds-font-size-sm);
 }
 
-.lg .content {
+.lg .contentBody {
   padding: var(--ds-space-5) var(--ds-space-6);
   font-size: var(--ds-font-size-base);
 }
 
-.separated .content,
-.ghost .content {
+.separated .contentBody,
+.ghost .contentBody {
   background-color: transparent;
   border-top: none;
 }

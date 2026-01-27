@@ -131,11 +131,3 @@ export const ComplexContent: Story = {
     ],
   },
 };
-
-export const WithPeek: Story = {
-  args: {
-    items,
-    showPeek: true,
-    peekHeight: '60px',
-  },
-};
