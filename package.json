@@ -1,6 +1,6 @@
 {
   "name": "@wyrobowa/ds-creator",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },
@@ -39,8 +39,8 @@
     "release:ds": "npm run lint:all && npm run build:all && npm test && node scripts/release-wrapper.js ds",
     "release:all": "npm run lint:all && npm run build:all && npm test && node scripts/release-wrapper.js all",
     "release:cli:internal": "standard-version --skip.tag",
-    "release:ds:internal": "standard-version --tag-prefix design-system-v --infile design-system/CHANGELOG.md --config design-system/.versionrc.json --path design-system --skip.tag",
-    "release:all:internal": "standard-version --bumpFiles package.json --bumpFiles design-system/package.json --skip.tag && standard-version --infile design-system/CHANGELOG.md --config design-system/.versionrc.json --path design-system --skip.tag --skip.commit --skip.bump",
+    "release:ds:internal": "standard-version --tag-prefix design-system-v --infile design-system/CHANGELOG.md --path design-system --skip.tag",
+    "release:all:internal": "standard-version --bumpFiles package.json --bumpFiles design-system/package.json --skip.tag && standard-version --infile design-system/CHANGELOG.md --path design-system --skip.tag --skip.commit --skip.bump",
     "prepare": "husky"
   },
   "lint-staged": {
