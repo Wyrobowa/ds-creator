@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.6-alpha.2](https://github.com/aniawyroba/ds-creator/compare/v0.1.1...v0.1.6-alpha.2) (2026-01-27)
+
+### Features
+
+- add NavBar component and AppLayout ([05e8948](https://github.com/aniawyroba/ds-creator/commit/05e89482cbe216712cf83c5c7d9aadf97d59098c))
+- adjust css unit in ds creating flow ([5e66580](https://github.com/aniawyroba/ds-creator/commit/5e66580f16b76b32721e7c8f16c338fbdd4d9d1b))
+- create Accordion component ([fed73f6](https://github.com/aniawyroba/ds-creator/commit/fed73f6d50687d9ce47d01748667155dda99bc01))
+- create Tooltip component ([45a8dd8](https://github.com/aniawyroba/ds-creator/commit/45a8dd867e7722a47e2307b6e4a8541279158979))
+- update Accordion component ([9943b39](https://github.com/aniawyroba/ds-creator/commit/9943b39d6e51266bca399c4af0b5d32e972424c5))
+- update components stories ([8a7b539](https://github.com/aniawyroba/ds-creator/commit/8a7b5391ab4d1ac7525b4b4d9430e15deccc185a))
+- update css tokens ([11e088e](https://github.com/aniawyroba/ds-creator/commit/11e088eb3b25244ed6a2ad7157fae92edd0ada1b))
+- update px units to rem ([4aa6943](https://github.com/aniawyroba/ds-creator/commit/4aa6943dd9160541e41e073935c612b416d4199b))
+- update Tooltip component ([59b8478](https://github.com/aniawyroba/ds-creator/commit/59b8478a6772d7bcc44df2520bdc228d7b6e0422))
+
+### Bug Fixes
+
+- release process and update scripts and actions ([c0abf63](https://github.com/aniawyroba/ds-creator/commit/c0abf63ee8f7983aca4e008085f01ac5f578376e))
+- update bin option ([41b4414](https://github.com/aniawyroba/ds-creator/commit/41b4414b93f702e7243a1e146820c3123dfde88b))
+- update font styles ([7fb3e2a](https://github.com/aniawyroba/ds-creator/commit/7fb3e2a75541941514ea03f0f02126bd0369a042))
+- update packages names ([20b7b7b](https://github.com/aniawyroba/ds-creator/commit/20b7b7b4922cac00165cac77c5330a3d3ac06597))
+- update release process ([0b73c08](https://github.com/aniawyroba/ds-creator/commit/0b73c08432e5eb48585d6cdd341b1bd573b0edd3))
+- update release script ([e85db7c](https://github.com/aniawyroba/ds-creator/commit/e85db7c801e1536068d7fb1345540d54b61d2496))
+
 ### [0.1.6-alpha.1](https://github.com/aniawyroba/ds-creator/compare/v0.1.3-alpha.0...v0.1.6-alpha.1) (2026-01-27)
 
 ### Features
