@@ -74,11 +74,20 @@ jobs:
             RELEASE_FLAGS="--prerelease alpha"
           fi
 
+          # Get the range of commits to check for changes
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            DIFF_RANGE="${{ github.event.before }}..HEAD"
+            echo "Push detected. Checking changes in range: $DIFF_RANGE"
+          else
+            DIFF_RANGE="HEAD^..HEAD"
+            echo "Checking changes in single commit: $DIFF_RANGE"
+          fi
+
           # Detect changes in design-system directory
-          DS_CHANGED=$(git diff --name-only HEAD^ HEAD | grep "^design-system/" || true)
+          DS_CHANGED=$(git diff --name-only $DIFF_RANGE | grep "^design-system/" || true)
           
           # Detect changes outside design-system directory (CLI changes)
-          CLI_CHANGED=$(git diff --name-only HEAD^ HEAD | grep -v "^design-system/" || true)
+          CLI_CHANGED=$(git diff --name-only $DIFF_RANGE | grep -v "^design-system/" || true)
 
           if [ -n "$DS_CHANGED" ] && [ -n "$CLI_CHANGED" ]; then
             echo "Both CLI and Design System changed."
