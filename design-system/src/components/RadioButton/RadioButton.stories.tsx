@@ -80,3 +80,35 @@ export const Disabled: Story = {
     </Box>
   ),
 };
+
+export const Gallery: Story = {
+  render: () => (
+    <Box display="flex" flexDirection="column" gap={8}>
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <Box key={size} display="flex" flexDirection="column" gap={4}>
+          <Box as="h3" m={0} style={{ textTransform: 'capitalize' }}>
+            Size: {size}
+          </Box>
+          <Box display="flex" gap={4}>
+            <RadioButton size={size} name={`radio-${size}`} label="Default" />
+            <RadioButton size={size} name={`radio-${size}`} label="Checked" defaultChecked />
+            <RadioButton
+              size={size}
+              name={`radio-helper-${size}`}
+              label="With helper"
+              helperText="Help text"
+            />
+            <RadioButton
+              size={size}
+              name={`radio-error-${size}`}
+              label="Error"
+              error
+              helperText="Error text"
+            />
+            <RadioButton size={size} name={`radio-disabled-${size}`} label="Disabled" disabled />
+          </Box>
+        </Box>
+      ))}
+    </Box>
+  ),
+};

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Select } from './Select.tsx';
+import { Box } from '../Box/Box.tsx';
 
 const meta = {
   title: 'Components/Select',
@@ -72,4 +73,27 @@ export const Large: Story = {
     label: 'Large Select',
     options,
   },
+};
+
+export const Gallery: Story = {
+  render: () => (
+    <Box display="flex" flexDirection="column" gap={8} width="400px">
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <Box key={size} display="flex" flexDirection="column" gap={4}>
+          <Box as="h3" m={0} style={{ textTransform: 'capitalize' }}>
+            Size: {size}
+          </Box>
+          <Select size={size} label="Default" options={options} />
+          <Select
+            size={size}
+            label="With Error"
+            options={options}
+            error
+            helperText="This field is required"
+          />
+          <Select size={size} label="Disabled" options={options} disabled />
+        </Box>
+      ))}
+    </Box>
+  ),
 };

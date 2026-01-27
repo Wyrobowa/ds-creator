@@ -55,6 +55,7 @@ export const Sizes: Story = {
 };
 
 export const All: Story = {
+  name: 'Gallery',
   render: () => (
     <Box display="flex" flexDirection="column" gap={8}>
       {(['sm', 'md', 'lg'] as const).map((size) => (

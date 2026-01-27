@@ -51,6 +51,7 @@ export const Disabled: Story = {
 };
 
 export const All: Story = {
+  name: 'Gallery',
   render: () => (
     <Box display="flex" flexDirection="column" gap={6}>
       <Checkbox label="Default" />
