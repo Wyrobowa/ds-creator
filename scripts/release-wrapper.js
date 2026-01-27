@@ -1,0 +1,181 @@
+import { execa } from 'execa';
+import semver from 'semver';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const type = process.argv[2]; // 'cli', 'ds', or 'all'
+const isPrerelease = process.argv.includes('--prerelease');
+const prereleaseTag = isPrerelease ? process.argv[process.argv.indexOf('--prerelease') + 1] : null;
+
+async function getLatestTag(prefix) {
+  try {
+    const { stdout } = await execa('git', ['tag', '-l', `${prefix}*`, '--sort=-v:refname']);
+    const tags = stdout.split('\n').filter(Boolean);
+    return tags[0] || null;
+  } catch {
+    return null;
+  }
+}
+
+async function runRelease() {
+  console.log(`🚀 Starting release wrapper for type: ${type}`);
+
+  const releaseConfigs = {
+    cli: {
+      prefix: 'v',
+      command: 'release:cli:internal',
+      pkgPath: 'package.json',
+    },
+    ds: {
+      prefix: 'design-system-v',
+      command: 'release:ds:internal',
+      pkgPath: 'design-system/package.json',
+    },
+  };
+
+  if (type === 'all') {
+    console.log('Running release:all...');
+    // For release:all, we'll try to detect if we need a force bump for either CLI or DS
+    const cliTag = await getLatestTag('v');
+    const dsTag = await getLatestTag('design-system-v');
+
+    let extraArgs = [];
+    let cliBump = false;
+    let dsBump = false;
+
+    if (cliTag) {
+      const cliVer = cliTag.replace('v', '');
+      const cliPkg = JSON.parse(readFileSync(join(process.cwd(), 'package.json'), 'utf8'));
+      if (semver.lte(cliPkg.version, cliVer)) cliBump = true;
+    }
+
+    if (dsTag) {
+      const dsVer = dsTag.replace('design-system-v', '');
+      const dsPkg = JSON.parse(
+        readFileSync(join(process.cwd(), 'design-system/package.json'), 'utf8')
+      );
+      if (semver.lte(dsPkg.version, dsVer)) dsBump = true;
+    }
+
+    if (cliBump || dsBump) {
+      console.log('⚠️ Amendment/Force-push detected in synchronized release.');
+
+      const nextCli = cliTag
+        ? semver.inc(cliTag.replace('v', ''), isPrerelease ? 'prerelease' : 'patch', prereleaseTag)
+        : null;
+      const nextDs = dsTag
+        ? semver.inc(
+            dsTag.replace('design-system-v', ''),
+            isPrerelease ? 'prerelease' : 'patch',
+            prereleaseTag
+          )
+        : null;
+
+      // Take the max of nextCli and nextDs to keep them in sync
+      let nextVer = null;
+      if (nextCli && nextDs) {
+        nextVer = semver.gt(nextCli, nextDs) ? nextCli : nextDs;
+      } else {
+        nextVer = nextCli || nextDs;
+      }
+
+      if (nextVer) {
+        console.log(`Forcing synchronized version to: ${nextVer}`);
+        extraArgs = ['--release-as', nextVer];
+      }
+    }
+
+    let allArgs = [...process.argv.slice(3), ...extraArgs];
+
+    await execa('npm', ['run', 'release:all:internal', '--', ...allArgs], {
+      stdio: 'inherit',
+    });
+
+    const cliPkg = JSON.parse(readFileSync(join(process.cwd(), 'package.json'), 'utf8'));
+    const finalVer = cliPkg.version;
+    console.log(
+      `✅ Release:all completed. Tagging with v${finalVer} and design-system-v${finalVer}`
+    );
+
+    await execa('git', ['tag', '-a', `v${finalVer}`, '-m', `chore(release): v${finalVer}`]);
+    await execa('git', [
+      'tag',
+      '-a',
+      `design-system-v${finalVer}`,
+      '-m',
+      `chore(release): design-system-v${finalVer}`,
+    ]);
+    return;
+  }
+
+  const config = releaseConfigs[type];
+  if (!config) {
+    console.error(`Invalid release type: ${type}`);
+    process.exit(1);
+  }
+
+  await handleRelease(config);
+}
+
+async function handleRelease(config, checkOnly = false) {
+  const latestTag = await getLatestTag(config.prefix);
+  if (!latestTag) {
+    if (!checkOnly) {
+      await execa('npm', ['run', config.command, ...process.argv.slice(3)], { stdio: 'inherit' });
+    }
+    return;
+  }
+
+  const latestVersion = latestTag.replace(config.prefix, '');
+
+  // Get current version from package.json
+  const pkg = JSON.parse(readFileSync(join(process.cwd(), config.pkgPath), 'utf8'));
+  const currentPkgVersion = pkg.version;
+
+  console.log(`Latest tag: ${latestTag} (version: ${latestVersion})`);
+  console.log(`Current package.json version: ${currentPkgVersion}`);
+
+  // standard-version will look at reachable tags.
+  // If we amended, the reachable tag is probably older than latestTag.
+
+  let extraArgs = [];
+  let allArgs = [...process.argv.slice(3)];
+
+  // If latestTag exists in the whole repo but might not be reachable,
+  // or if currentPkgVersion is <= latestVersion, we might need a force bump.
+  if (semver.lte(currentPkgVersion, latestVersion)) {
+    console.log('⚠️ Amendment or force-push detected (or version was not bumped).');
+
+    let nextVersion;
+    if (isPrerelease && prereleaseTag) {
+      nextVersion = semver.inc(latestVersion, 'prerelease', prereleaseTag);
+    } else {
+      // If the latest tag was a prerelease, and we are NOT doing a prerelease now,
+      // it means we are merging to main. We should ideally follow what standard-version would do.
+      // But standard-version will think the current version is currentPkgVersion.
+      // If we force a 'patch', it will be based on currentPkgVersion.
+      // If currentPkgVersion is 0.1.0 and latestTag is 0.1.1-alpha.0,
+      // semver.inc(0.1.1-alpha.0, 'patch') gives 0.1.1.
+      nextVersion = semver.inc(latestVersion, 'patch');
+    }
+
+    console.log(`Forcing next version to: ${nextVersion}`);
+    extraArgs = ['--release-as', nextVersion];
+  }
+
+  if (!checkOnly) {
+    const finalArgs = [...allArgs, ...extraArgs];
+    await execa('npm', ['run', config.command, '--', ...finalArgs], { stdio: 'inherit' });
+
+    const pkg = JSON.parse(readFileSync(join(process.cwd(), config.pkgPath), 'utf8'));
+    const finalVer = pkg.version;
+    const finalTag = `${config.prefix}${finalVer}`;
+    console.log(`✅ Release completed. Tagging with ${finalTag}`);
+    await execa('git', ['tag', '-a', finalTag, '-m', `chore(release): ${finalTag}`]);
+  }
+}
+
+runRelease().catch((err) => {
+  console.error('Release wrapper failed:', err);
+  process.exit(1);
+});

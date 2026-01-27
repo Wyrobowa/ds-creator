@@ -25,17 +25,13 @@ jobs:
       - name: Install dependencies
         run: |
           npm ci
-          cd design-system && npm ci
+          npm run install:ds
 
       - name: Lint
-        run: |
-          npm run lint
-          npm run lint:ds
+        run: npm run lint:all
 
       - name: Build
-        run: |
-          npm run build
-          npm run build:ds
+        run: npm run build:all
 
       - name: Test
         run: npm run test
@@ -62,7 +58,7 @@ jobs:
       - name: Install dependencies
         run: |
           npm ci
-          cd design-system && npm ci
+          npm run install:ds
 
       - name: Configure Git
         run: |
@@ -75,7 +71,7 @@ jobs:
           RELEASE_FLAGS=""
           if [ "${{ github.ref }}" = "refs/heads/dev" ]; then
             echo "Branch is 'dev'. Triggering ALPHA pre-release."
-            RELEASE_FLAGS="-- --prerelease alpha"
+            RELEASE_FLAGS="--prerelease alpha"
           fi
 
           # Detect changes in design-system directory
@@ -86,13 +82,13 @@ jobs:
 
           if [ -n "$DS_CHANGED" ] && [ -n "$CLI_CHANGED" ]; then
             echo "Both CLI and Design System changed."
-            npm run release:all $RELEASE_FLAGS
+            node scripts/release-wrapper.js all $RELEASE_FLAGS
           elif [ -n "$DS_CHANGED" ]; then
             echo "Design System changed."
-            npm run release:ds $RELEASE_FLAGS
+            node scripts/release-wrapper.js ds $RELEASE_FLAGS
           elif [ -n "$CLI_CHANGED" ]; then
             echo "CLI changed."
-            npm run release:cli $RELEASE_FLAGS
+            node scripts/release-wrapper.js cli $RELEASE_FLAGS
           else
             echo "No relevant changes detected for release."
           fi
