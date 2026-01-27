@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.6-alpha.5](https://github.com/aniawyroba/ds-creator/compare/design-system-v0.1.6-alpha.4...design-system-v0.1.6-alpha.5) (2026-01-27)
+
+### Features
+
+- update accessibility ([5887be6](https://github.com/aniawyroba/ds-creator/commit/5887be6207eb945ffc1b2e85a26880eb550e410c))
+- update colors to make components more accessible ([bbb4be4](https://github.com/aniawyroba/ds-creator/commit/bbb4be4f05a362a291ed5c820cab6459eacc0609))
+- update id props ([552bfe8](https://github.com/aniawyroba/ds-creator/commit/552bfe8925fd9dcb6a61dc28945d63dd0ecb740b))
+
 ### 0.1.6-alpha.3 (2026-01-27)
 
 ### Features
