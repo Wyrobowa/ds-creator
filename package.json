@@ -1,6 +1,6 @@
 {
   "name": "@wyrobowa/ds-creator",
-  "version": null,
+  "version": "0.1.3",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },
