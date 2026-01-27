@@ -15,10 +15,13 @@ export const Modal = ({
   size = 'md',
   isLoading = false,
   className,
+  id,
 }: ModalProps) => {
   const modalRef = useRef<HTMLDivElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
-  const titleId = useId();
+  const baseId = useId();
+  const componentId = id ?? `ds-modal-${baseId}`;
+  const titleId = `${componentId}-title`;
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -78,6 +81,7 @@ export const Modal = ({
   return createPortal(
     <div className={styles.overlay} onClick={() => !isLoading && onClose()}>
       <div
+        id={componentId}
         className={clsx(styles.modal, styles[size], isLoading && styles.loading, className)}
         onClick={(e) => e.stopPropagation()}
         role="dialog"

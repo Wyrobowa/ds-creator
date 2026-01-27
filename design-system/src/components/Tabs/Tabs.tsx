@@ -11,8 +11,10 @@ export const Tabs = ({
   onChange,
   className,
   variant = 'line',
+  id,
 }: TabsProps) => {
   const baseId = useId();
+  const componentId = id ?? `ds-tabs-${baseId}`;
   const [uncontrolledActiveId, setUncontrolledActiveId] = useState(
     defaultActiveId || (items.length > 0 ? items[0].id : '')
   );
@@ -62,7 +64,7 @@ export const Tabs = ({
   const activeTab = items.find((item) => item.id === activeId);
 
   return (
-    <div className={clsx(styles.root, className)}>
+    <div id={componentId} className={clsx(styles.root, className)}>
       <div
         role="tablist"
         ref={tabListRef}
@@ -77,9 +79,9 @@ export const Tabs = ({
             <button
               key={item.id}
               role="tab"
-              id={`${baseId}-tab-${item.id}`}
+              id={`${componentId}-tab-${item.id}`}
               aria-selected={isSelected}
-              aria-controls={`${baseId}-panel-${item.id}`}
+              aria-controls={`${componentId}-panel-${item.id}`}
               aria-disabled={isDisabled}
               tabIndex={tabIndex}
               disabled={isDisabled}
@@ -99,8 +101,8 @@ export const Tabs = ({
       </div>
       <div
         role="tabpanel"
-        id={`${baseId}-panel-${activeId}`}
-        aria-labelledby={`${baseId}-tab-${activeId}`}
+        id={`${componentId}-panel-${activeId}`}
+        aria-labelledby={`${componentId}-tab-${activeId}`}
         className={styles.tabPanel}
         tabIndex={0}
       >

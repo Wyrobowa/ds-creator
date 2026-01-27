@@ -13,19 +13,19 @@ export const Checkbox = ({
   id,
   ...props
 }: CheckboxProps) => {
-  const generatedId = useId();
-  const inputId = id || generatedId;
-  const helperId = helperText ? `${inputId}-help` : undefined;
+  const baseId = useId();
+  const componentId = id ?? `ds-checkbox-${baseId}`;
+  const helperId = helperText ? `${componentId}-help` : undefined;
 
   return (
     <div className={clsx(styles.wrapper, className)}>
       <label
-        htmlFor={inputId}
+        htmlFor={componentId}
         className={clsx(styles.container, disabled && styles.disabled, error && styles.error)}
       >
         <input
           type="checkbox"
-          id={inputId}
+          id={componentId}
           disabled={disabled}
           className={styles.input}
           aria-describedby={helperId}

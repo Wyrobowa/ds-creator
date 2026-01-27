@@ -11,8 +11,10 @@ export const Accordion = ({
   variant = 'default',
   size = 'md',
   className,
+  id,
 }: AccordionProps) => {
   const baseId = useId();
+  const componentId = id ?? `ds-accordion-${baseId}`;
   const [expandedItems, setExpandedItems] = useState<string[]>(defaultExpanded);
 
   const toggleItem = (id: string) => {
@@ -28,7 +30,7 @@ export const Accordion = ({
   };
 
   return (
-    <div className={clsx(styles.root, styles[variant], styles[size], className)}>
+    <div id={componentId} className={clsx(styles.root, styles[variant], styles[size], className)}>
       {items.map((item) => {
         const isExpanded = expandedItems.includes(item.id);
 
@@ -36,20 +38,20 @@ export const Accordion = ({
           <div key={item.id} className={styles.item}>
             <button
               type="button"
-              id={`${baseId}-header-${item.id}`}
+              id={`${componentId}-header-${item.id}`}
               className={styles.header}
               onClick={() => toggleItem(item.id)}
               disabled={item.isDisabled}
               aria-expanded={isExpanded}
-              aria-controls={`${baseId}-content-${item.id}`}
+              aria-controls={`${componentId}-content-${item.id}`}
             >
               <span>{item.title}</span>
               <span className={clsx(styles.icon, isExpanded && styles.iconExpanded)}>▼</span>
             </button>
             <div
-              id={`${baseId}-content-${item.id}`}
+              id={`${componentId}-content-${item.id}`}
               role="region"
-              aria-labelledby={`${baseId}-header-${item.id}`}
+              aria-labelledby={`${componentId}-header-${item.id}`}
               className={clsx(styles.contentWrapper, isExpanded && styles.contentExpanded)}
             >
               <div className={styles.content}>

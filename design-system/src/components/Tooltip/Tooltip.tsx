@@ -19,10 +19,13 @@ export const Tooltip = ({
   variant = 'dark',
   delay = 200,
   className,
+  id,
 }: TooltipProps) => {
   const [isVisible, setIsVisible] = useState(false);
   const timeoutRef = useRef<number | null>(null);
-  const tooltipId = useId();
+  const baseId = useId();
+  const componentId = id ?? `ds-tooltip-${baseId}`;
+  const tooltipId = `${componentId}-content`;
 
   const showTooltip = () => {
     timeoutRef.current = window.setTimeout(() => {
@@ -56,6 +59,7 @@ export const Tooltip = ({
 
   return (
     <div
+      id={componentId}
       className={clsx(styles.root, className)}
       onMouseEnter={showTooltip}
       onMouseLeave={hideTooltip}

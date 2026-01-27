@@ -17,4 +17,5 @@ export interface AccordionProps {
   variant?: AccordionVariant;
   size?: AccordionSize;
   className?: string;
+  id?: string;
 }

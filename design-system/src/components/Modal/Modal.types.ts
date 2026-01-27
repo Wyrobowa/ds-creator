@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 export interface ModalProps {
+  id?: string;
   isOpen: boolean;
   onClose: () => void;
   title?: string;

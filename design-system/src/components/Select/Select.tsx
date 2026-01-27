@@ -15,19 +15,19 @@ export const Select = ({
   children,
   ...props
 }: SelectProps) => {
-  const generatedId = useId();
-  const selectId = id || generatedId;
-  const helperId = helperText ? `${selectId}-help` : undefined;
+  const baseId = useId();
+  const componentId = id ?? `ds-select-${baseId}`;
+  const helperId = helperText ? `${componentId}-help` : undefined;
 
   return (
     <div className={clsx(styles.wrapper, className)}>
       {label && (
-        <label htmlFor={selectId} className={styles.label}>
+        <label htmlFor={componentId} className={styles.label}>
           {label}
         </label>
       )}
       <select
-        id={selectId}
+        id={componentId}
         className={clsx(styles.selectRoot, styles[size], error && styles.error)}
         aria-describedby={helperId}
         aria-invalid={error || undefined}
