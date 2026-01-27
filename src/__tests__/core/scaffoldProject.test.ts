@@ -44,7 +44,7 @@ describe('scaffoldProject', () => {
 
     const pkg = readJson(path.join(targetDir, 'package.json'));
     expect(pkg.name).toBe('my-ds');
-    expect(pkg.version).toBe('0.1.0');
+    expect(pkg.version).toBe('0.1.0'); // matches version in writeJson call above
     expect(pkg.author).toBeUndefined();
   });
 

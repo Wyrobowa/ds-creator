@@ -56,9 +56,10 @@ describe('ds-creator CLI', () => {
     expect(fs.existsSync(path.join(targetDir, '.storybook'))).toBe(true);
 
     // package.json patched
+    const dsPkg = readJson(path.join(repoRoot, 'design-system', 'package.json'));
     const pkg = readJson(path.join(targetDir, 'package.json'));
     expect(pkg.name).toBe(projectName);
-    expect(pkg.version).toBe('0.1.0');
+    expect(pkg.version).toBe(dsPkg.version);
     expect(pkg.author).toBeUndefined();
 
     // README patched

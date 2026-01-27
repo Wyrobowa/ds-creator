@@ -32,9 +32,13 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "release": "standard-version",
-    "release:cli": "standard-version",
-    "release:ds": "standard-version --tag-prefix design-system-v --infile design-system/CHANGELOG.md --config design-system/.versionrc.json --path design-system",
-    "release:all": "standard-version --bumpFiles package.json --bumpFiles design-system/package.json",
+    "release:cli": "npm run lint && npm run build && npm test && standard-version",
+    "release:cli:alpha": "npm run lint && npm run build && npm test && standard-version --prerelease alpha",
+    "release:cli:beta": "npm run lint && npm run build && npm test && standard-version --prerelease beta",
+    "release:ds": "npm run lint && npm run build:ds && npm test && standard-version --tag-prefix design-system-v --infile design-system/CHANGELOG.md --config design-system/.versionrc.json --path design-system",
+    "release:ds:alpha": "npm run lint && npm run build:ds && npm test && standard-version --tag-prefix design-system-v --infile design-system/CHANGELOG.md --config design-system/.versionrc.json --path design-system --prerelease alpha",
+    "release:ds:beta": "npm run lint && npm run build:ds && npm test && standard-version --tag-prefix design-system-v --infile design-system/CHANGELOG.md --config design-system/.versionrc.json --path design-system --prerelease beta",
+    "release:all": "npm run lint && npm run build && npm run build:ds && npm test && standard-version --bumpFiles package.json --bumpFiles design-system/package.json",
     "prepare": "husky"
   },
   "lint-staged": {

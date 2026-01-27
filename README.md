@@ -72,11 +72,7 @@ This project uses **Husky**, **lint-staged**, and **commitlint** to ensure code 
 
 When running the CLI from this repo root, generated projects are created in `output/`.
 
-## 📦 GitHub Actions & Package Publishing
-
-This project includes GitHub Actions workflows to automate CI/CD:
-
-### CI Workflow
+### 🚀 CI Workflow
 
 Runs on every push and pull request to `main` or `master`. It performs:
 
@@ -85,78 +81,53 @@ Runs on every push and pull request to `main` or `master`. It performs:
 - Building (root and design system)
 - Testing (root)
 
-### Release CLI Workflow
+## 📦 GitHub Actions & Automated Releases
 
-Allows publishing the CLI tool (`ds-creator`) to GitHub Packages.
-To publish a new version:
+This project uses **Continuous Delivery**. When you merge code into the `main` branch, GitHub Actions automatically handles the release process.
 
-1. Run the release command:
+### Automated Workflow
 
-   ```bash
-   npm run release:cli
-   ```
+1.  **Develop**: Work on a separate branch (e.g., `dev` or a feature branch).
+2.  **Commit**: Use [Conventional Commits](https://www.conventionalcommits.org/) (e.g., `feat:`, `fix:`).
+3.  **Merge**: Create a Pull Request and merge it into `main`.
+4.  **Automatic Release**:
+    - GitHub Actions detects the changes.
+    - It runs `standard-version` to bump the version and update the `CHANGELOG.md`.
+    - It creates a new Git tag and a GitHub Release.
+    - It publishes the updated package(s) to GitHub Packages.
 
-   By default, this tool uses [Conventional Commits](https://www.conventionalcommits.org/) to automatically determine the next version (patch, minor, or major) based on the commit history since the last release:
-   - `fix:` commits trigger a **patch** bump.
-   - `feat:` commits trigger a **minor** bump.
-   - Commits with `BREAKING CHANGE` or `!` trigger a **major** bump.
+### Manual Releases (for emergency or specific versions)
 
-   **Manual Override:**
-   If you want to force a specific version bump, you can pass arguments to the underlying `standard-version`:
+While the process is automated, you can still trigger releases manually if needed:
 
-   ```bash
-   npm run release:cli -- --release-as major
-   # or
-   npm run release:cli -- --release-as 1.2.3
-   ```
+#### Release CLI
 
-2. Push the changes and the tag:
-   ```bash
-   git push --follow-tags
-   ```
+```bash
+npm run release:cli
+git push --follow-tags
+```
 
-### Release Design System Workflow
+#### Release Design System
 
-Allows publishing the design system template as an independent package to GitHub Packages.
-To publish a new version of the template only:
+```bash
+npm run release:ds
+git push --follow-tags
+```
 
-1. Run the design system release command:
-
-   ```bash
-   npm run release:ds
-   ```
-
-   Like the CLI release, this also uses Conventional Commits, but it only considers changes within the `design-system/` directory.
-
-   **Manual Override:**
-
-   ```bash
-   npm run release:ds -- --release-as minor
-   ```
-
-2. Push the changes and the tag:
-   ```bash
-   git push --follow-tags
-   ```
-
-### Synchronized Release (Optional)
-
-If you want to release both the CLI and the template with the same version:
+#### Synchronized Release
 
 ```bash
 npm run release:all
+git push --follow-tags
 ```
 
-This will bump versions in both `package.json` and `design-system/package.json` and create a single `v*` tag.
-The workflow will automatically build and publish the package to GitHub Packages under the `@wyrobowa` scope.
+### 🔐 Prerequisites for Automation
 
-### 🔐 Prerequisites for Publishing
+To allow GitHub Actions to push version updates back to the repository:
 
-To ensure the GitHub Actions can publish to GitHub Packages:
-
-- The repository must be hosted on GitHub.
-- The `publishConfig` and `repository` fields in `package.json` must be correct (they have been pre-configured).
-- The `GITHUB_TOKEN` (automatically provided by GitHub Actions) must have `packages: write` permissions, which is already configured in the workflow files.
+1.  Create a **Personal Access Token (PAT)** with `repo` permissions.
+2.  Add it as a Repository Secret named `RELEASE_TOKEN`.
+3.  If `RELEASE_TOKEN` is not provided, the workflow will use the default `GITHUB_TOKEN`, but it might not trigger subsequent workflows (like publishing) due to GitHub's recursive action prevention. Using a PAT is recommended for a fully automated flow.
 
 ### Using the Template as a Package
 
