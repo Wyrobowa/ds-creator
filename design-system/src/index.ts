@@ -44,6 +44,8 @@ export { Checkbox } from './components/Checkbox/Checkbox.tsx';
 export type { CheckboxProps } from './components/Checkbox/Checkbox.types.ts';
 export { Header } from './components/Header/Header.tsx';
 export type { HeaderProps } from './components/Header/Header.types.ts';
+export { NavBar } from './components/NavBar/NavBar.tsx';
+export type { NavBarProps, NavBarItem } from './components/NavBar/NavBar.types.ts';
 export { Input } from './components/Input/Input.tsx';
 export type { InputProps } from './components/Input/Input.types.ts';
 export { Loader } from './components/Loader/Loader.tsx';
@@ -98,6 +100,8 @@ export { Textarea } from './components/Textarea/Textarea.tsx';
 export type { TextareaProps, TextareaSize } from './components/Textarea/Textarea.types.ts';
 
 // layouts
+export { AppLayout } from './layouts/AppLayout/AppLayout.tsx';
+export type { AppLayoutProps } from './layouts/AppLayout/AppLayout.types.ts';
 export { AuthLayout } from './layouts/AuthLayout/AuthLayout.tsx';
 export type { AuthLayoutProps } from './layouts/AuthLayout/AuthLayout.types.tsx';
 export { DashboardLayout } from './layouts/DashboardLayout/DashboardLayout.tsx';
