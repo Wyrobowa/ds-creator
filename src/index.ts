@@ -3,6 +3,7 @@
 import { ensureEmptyTargetDir } from './cli/ensureEmptyTargetDir.js';
 import { printHelp } from './cli/printHelp.js';
 import { promptProjectName } from './cli/promptProjectName.js';
+import { promptTokenUnit } from './cli/promptTokenUnit.js';
 import { resolveProjectName } from './cli/resolveProjectName.js';
 import { promptViewStorybook, printNextSteps, runCommand } from './cli/ui.js';
 import { MESSAGES } from './consts.js';
@@ -35,6 +36,8 @@ async function main() {
       process.exit(1);
     }
   }
+
+  const tokenUnit = await promptTokenUnit();
 
   const templateDir = path.resolve(__dirname, '..', 'design-system');
   const isRepoRoot = cwd === repoRoot;
@@ -77,7 +80,7 @@ async function main() {
     }
 
     // status === 'ok'
-    await scaffoldProject({ templateDir, targetDir, projectName });
+    await scaffoldProject({ templateDir, targetDir, projectName, tokenUnit });
 
     const viewStorybookNow = await promptViewStorybook();
 

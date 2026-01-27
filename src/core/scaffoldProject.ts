@@ -1,6 +1,8 @@
 import * as fse from 'fs-extra';
 
+import { applyTokensUnit } from './applyTokensUnit.js';
 import { normalizePackageName } from './normalizePackageName.js';
+import type { TokenUnit } from '../cli/promptTokenUnit.js';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 
@@ -8,6 +10,7 @@ type Params = {
   templateDir: string;
   targetDir: string;
   projectName: string;
+  tokenUnit: TokenUnit;
 };
 
 const EXCLUDED_COPY_NAMES = new Set([
@@ -19,7 +22,7 @@ const EXCLUDED_COPY_NAMES = new Set([
   '.idea',
 ]);
 
-export async function scaffoldProject({ templateDir, targetDir, projectName }: Params) {
+export async function scaffoldProject({ templateDir, targetDir, projectName, tokenUnit }: Params) {
   if (!fs.existsSync(templateDir)) {
     throw new Error(`Template folder not found: ${templateDir}`);
   }
@@ -76,4 +79,7 @@ export async function scaffoldProject({ templateDir, targetDir, projectName }: P
     readme = readme.replace(/^# .*$/m, `# ${projectName}`);
     await fs.promises.writeFile(readmePath, readme, 'utf8');
   }
+
+  // Apply chosen unit to design tokens in the generated project
+  await applyTokensUnit({ targetDir, unit: tokenUnit });
 }

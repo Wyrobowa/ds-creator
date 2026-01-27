@@ -8,6 +8,7 @@ export const MESSAGES = {
   STARTING_STORYBOOK: 'Starting Storybook',
   STORYBOOK_PROMPT:
     'Would you like to see the Storybook documentation of your new design system now?',
+  UNIT_PROMPT: 'Which CSS unit should the generated design tokens use?',
   RENAME_PROMPT:
     'That directory already exists. What would you like to name your design system instead?',
   PROJECT_NAME_PROMPT: 'How would you like your design system to be named?',
