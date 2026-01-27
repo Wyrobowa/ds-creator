@@ -36,6 +36,7 @@ describe('scaffoldProject', () => {
       templateDir,
       targetDir,
       projectName: 'My DS!',
+      tokenUnit: 'rem',
     });
 
     expect(fs.existsSync(targetDir)).toBe(true);
@@ -60,6 +61,7 @@ describe('scaffoldProject', () => {
       templateDir,
       targetDir,
       projectName: 'New DS',
+      tokenUnit: 'rem',
     });
 
     const readme = fs.readFileSync(path.join(targetDir, 'README.md'), 'utf8');
@@ -71,9 +73,9 @@ describe('scaffoldProject', () => {
     const templateDir = path.join(tmp, 'missing-template');
     const targetDir = path.join(tmp, 'out');
 
-    await expect(scaffoldProject({ templateDir, targetDir, projectName: 'my-ds' })).rejects.toThrow(
-      /Template folder not found/i
-    );
+    await expect(
+      scaffoldProject({ templateDir, targetDir, projectName: 'my-ds', tokenUnit: 'rem' })
+    ).rejects.toThrow(/Template folder not found/i);
   });
 
   it('throws if template is missing package.json', async () => {
@@ -82,9 +84,9 @@ describe('scaffoldProject', () => {
 
     fs.mkdirSync(templateDir, { recursive: true });
 
-    await expect(scaffoldProject({ templateDir, targetDir, projectName: 'my-ds' })).rejects.toThrow(
-      /missing package\.json/i
-    );
+    await expect(
+      scaffoldProject({ templateDir, targetDir, projectName: 'my-ds', tokenUnit: 'rem' })
+    ).rejects.toThrow(/missing package\.json/i);
   });
 
   it('does not copy node_modules and dist from template', async () => {
@@ -106,6 +108,7 @@ describe('scaffoldProject', () => {
       templateDir,
       targetDir,
       projectName: 'my-ds',
+      tokenUnit: 'rem',
     });
 
     expect(fs.existsSync(path.join(targetDir, 'node_modules'))).toBe(false);
@@ -124,6 +127,7 @@ describe('scaffoldProject', () => {
         templateDir,
         targetDir,
         projectName: '😺😺😺', // should normalize to empty
+        tokenUnit: 'rem',
       })
     ).rejects.toThrow(/empty package name/i);
   });
