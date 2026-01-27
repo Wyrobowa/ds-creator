@@ -8,4 +8,5 @@ export interface AvatarProps extends HTMLAttributes<HTMLDivElement> {
   name?: string;
   size?: AvatarSize;
   fallback?: string;
+  className?: string;
 }
