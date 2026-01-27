@@ -11,7 +11,7 @@ export const Accordion = ({
   variant = 'default',
   size = 'md',
   showPeek = false,
-  peekHeight = '48px',
+  peekHeight = '3rem',
   className,
 }: AccordionProps) => {
   const [expandedItems, setExpandedItems] = useState<string[]>(defaultExpanded);

@@ -10,7 +10,7 @@
 
 .card {
   width: 100%;
-  max-width: 400px;
+  max-width: 25rem;
   background-color: var(--ds-surface-0);
   border-radius: var(--ds-radius-lg);
   box-shadow: var(--ds-shadow-md);

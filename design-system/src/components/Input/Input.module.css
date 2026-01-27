@@ -28,7 +28,7 @@
 .inputRoot:focus {
   outline: none;
   border-color: var(--ds-info);
-  box-shadow: 0 0 0 2px var(--ds-info-subtle);
+  box-shadow: 0 0 0 0.125rem var(--ds-info-subtle);
 }
 
 .inputRoot::placeholder {
@@ -51,7 +51,7 @@
 .md {
   height: var(
     --ds-space-10,
-    40px
+    2.5rem
   ); /* tokens.css doesn't have space-10, but Button uses 2.5 * space-4 */
   height: calc(var(--ds-space-4) * 2.5);
   padding: 0 var(--ds-space-4);
@@ -71,7 +71,7 @@
 
 .error:focus {
   border-color: var(--ds-danger);
-  box-shadow: 0 0 0 2px var(--ds-danger-subtle);
+  box-shadow: 0 0 0 0.125rem var(--ds-danger-subtle);
 }
 
 .helperText {

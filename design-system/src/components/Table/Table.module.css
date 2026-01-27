@@ -16,7 +16,7 @@
 
 .thead {
   background-color: var(--ds-surface-1);
-  border-bottom: 2px solid var(--ds-border-1);
+  border-bottom: 0.125rem solid var(--ds-border-1);
 }
 
 .tbody .tr {

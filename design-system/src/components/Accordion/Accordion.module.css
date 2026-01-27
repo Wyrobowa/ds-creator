@@ -98,7 +98,7 @@
 .contentWrapper {
   display: grid;
   /* Use a length fallback to ensure fully-collapsed content is truly hidden */
-  grid-template-rows: var(--ds-accordion-peek-height, 0px);
+  grid-template-rows: var(--ds-accordion-peek-height, 0);
   transition: grid-template-rows 0.3s ease-out;
   overflow: hidden;
 }

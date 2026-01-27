@@ -34,7 +34,7 @@
 .xs {
   width: var(--ds-space-6);
   height: var(--ds-space-6);
-  font-size: 10px;
+  font-size: 0.625rem;
 }
 .sm {
   width: var(--ds-space-8);

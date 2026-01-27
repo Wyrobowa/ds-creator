@@ -30,7 +30,7 @@
 .textareaRoot:focus {
   outline: none;
   border-color: var(--ds-info);
-  box-shadow: 0 0 0 2px var(--ds-info-subtle);
+  box-shadow: 0 0 0 0.125rem var(--ds-info-subtle);
 }
 
 .textareaRoot::placeholder {
@@ -66,7 +66,7 @@
 
 .error:focus {
   border-color: var(--ds-danger);
-  box-shadow: 0 0 0 2px var(--ds-danger-subtle);
+  box-shadow: 0 0 0 0.125rem var(--ds-danger-subtle);
 }
 
 .helperText {
