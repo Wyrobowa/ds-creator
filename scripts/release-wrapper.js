@@ -59,7 +59,9 @@ async function runRelease() {
     if (cliTag) {
       const cliVer = cliTag.replace('v', '');
       const cliPkg = JSON.parse(readFileSync(join(process.cwd(), 'package.json'), 'utf8'));
-      if (semver.lte(cliPkg.version, cliVer)) cliBump = true;
+      if (cliPkg.version && semver.valid(cliPkg.version) && semver.lte(cliPkg.version, cliVer)) {
+        cliBump = true;
+      }
     }
 
     if (dsTag) {
@@ -67,8 +69,12 @@ async function runRelease() {
       const dsPkg = JSON.parse(
         readFileSync(join(process.cwd(), 'design-system/package.json'), 'utf8')
       );
-      if (semver.lte(dsPkg.version, dsVer)) dsBump = true;
+      if (dsPkg.version && semver.valid(dsPkg.version) && semver.lte(dsPkg.version, dsVer)) {
+        dsBump = true;
+      }
     }
+
+    const isDryRun = process.argv.includes('--dry-run');
 
     if (cliBump || dsBump) {
       console.log('⚠️ Amendment/Force-push detected in synchronized release.');
@@ -100,6 +106,7 @@ async function runRelease() {
 
     let allArgs = [...process.argv.slice(3), ...extraArgs];
 
+    // First call to bump both packages and update root CHANGELOG
     await execa('npm', ['run', 'release:all:internal', '--', ...allArgs], {
       stdio: 'inherit',
     });
@@ -110,6 +117,25 @@ async function runRelease() {
     if (!finalVer || finalVer === 'null') {
       throw new Error(`Invalid version detected in package.json after release: ${finalVer}`);
     }
+
+    // Second call to update design-system/CHANGELOG.md with the SAME version
+    console.log(`Updating design-system/CHANGELOG.md for version ${finalVer}...`);
+    await execa(
+      'npm',
+      [
+        'run',
+        'release:ds:internal',
+        '--',
+        '--release-as',
+        finalVer,
+        '--skip.bump',
+        '--skip.commit',
+        ...(isDryRun ? ['--dry-run'] : []),
+      ],
+      {
+        stdio: 'inherit',
+      }
+    );
 
     let finalCliTag = `v${finalVer}`;
     let finalDsTag = `design-system-v${finalVer}`;
@@ -123,6 +149,11 @@ async function runRelease() {
       finalCliTag = `v${nextVer}`;
       finalDsTag = `design-system-v${nextVer}`;
       console.log(`Using unique synchronized version: ${nextVer}`);
+    }
+
+    if (isDryRun) {
+      console.log('--- DRY RUN: No tags will be created ---');
+      return;
     }
 
     console.log(`✅ Release:all completed. Tagging with ${finalCliTag} and ${finalDsTag}`);
@@ -173,7 +204,11 @@ async function handleRelease(config, checkOnly = false) {
 
   // If latestTag exists in the whole repo but might not be reachable,
   // or if currentPkgVersion is <= latestVersion, we might need a force bump.
-  if (semver.lte(currentPkgVersion, latestVersion)) {
+  if (
+    currentPkgVersion &&
+    semver.valid(currentPkgVersion) &&
+    semver.lte(currentPkgVersion, latestVersion)
+  ) {
     console.log('⚠️ Amendment or force-push detected (or version was not bumped).');
 
     let nextVersion;
@@ -194,6 +229,7 @@ async function handleRelease(config, checkOnly = false) {
   }
 
   if (!checkOnly) {
+    const isDryRun = process.argv.includes('--dry-run');
     const finalArgs = [...allArgs, ...extraArgs];
     await execa('npm', ['run', config.command, '--', ...finalArgs], { stdio: 'inherit' });
 
@@ -214,6 +250,11 @@ async function handleRelease(config, checkOnly = false) {
       }
       finalTag = `${config.prefix}${nextVer}`;
       console.log(`Using unique tag: ${finalTag}`);
+    }
+
+    if (isDryRun) {
+      console.log('--- DRY RUN: No tags will be created ---');
+      return;
     }
 
     console.log(`✅ Release completed. Tagging with ${finalTag}`);
