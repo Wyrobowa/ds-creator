@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Textarea } from './Textarea.tsx';
+import { Box } from '../Box/Box.tsx';
 
 const meta = {
   title: 'Components/Textarea',
@@ -66,4 +67,33 @@ export const Large: Story = {
     label: 'Large Textarea',
     placeholder: 'Large textarea',
   },
+};
+
+export const Gallery: Story = {
+  render: () => (
+    <Box display="flex" flexDirection="column" gap={8} width="400px">
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <Box key={size} display="flex" flexDirection="column" gap={4}>
+          <Box as="h3" m={0} style={{ textTransform: 'capitalize' }}>
+            Size: {size}
+          </Box>
+          <Textarea size={size} label="Default" placeholder="Default placeholder" />
+          <Textarea
+            size={size}
+            label="With Error"
+            placeholder="Error placeholder"
+            error
+            helperText="This field is required"
+          />
+          <Textarea
+            size={size}
+            label="Disabled"
+            placeholder="Disabled placeholder"
+            disabled
+            defaultValue="Some value"
+          />
+        </Box>
+      ))}
+    </Box>
+  ),
 };

@@ -67,6 +67,7 @@ export const ExtraLarge: Story = {
 };
 
 export const All: Story = {
+  name: 'Gallery',
   render: () => (
     <Box display="flex" flexDirection="column" gap={8}>
       {(['solid', 'subtle', 'outline'] as const).map((variant) => (

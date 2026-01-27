@@ -71,6 +71,7 @@ export const Large: Story = {
 };
 
 export const All: Story = {
+  name: 'Gallery',
   render: () => (
     <Box display="flex" flexDirection="column" gap={8} width="400px">
       {(['sm', 'md', 'lg'] as const).map((size) => (
