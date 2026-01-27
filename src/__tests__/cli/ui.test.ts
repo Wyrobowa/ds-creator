@@ -52,7 +52,7 @@ describe('ui helpers', () => {
   describe('printNextSteps', () => {
     it('logs next steps with project name', () => {
       printNextSteps('my-test-ds');
-      expect(console.log).toHaveBeenCalledWith(MESSAGES.DONE);
+      expect(console.log).toHaveBeenCalledWith(MESSAGES.SUCCESS);
       expect(console.log).toHaveBeenCalledWith(expect.stringContaining('cd my-test-ds'));
       expect(console.log).toHaveBeenCalledWith(expect.stringContaining('npm install'));
     });

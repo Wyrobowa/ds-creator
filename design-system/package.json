@@ -5,24 +5,22 @@
     "registry": "https://npm.pkg.github.com"
   },
   "type": "module",
-  "main": "./dist/ds-creator.js",
+  "main": "./dist/ds.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/ds-creator.js",
+      "import": "./dist/ds.js",
       "types": "./dist/index.d.ts"
     },
-    "./styles.css": "./dist/ds-creator.css"
+    "./styles.css": "./dist/ds.css"
   },
   "files": [
     "dist"
   ],
   "scripts": {
-    "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "format": "prettier . --check",

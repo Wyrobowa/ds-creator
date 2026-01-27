@@ -31,7 +31,7 @@ export function printNextSteps(projectPath: string) {
     'open docs/GETTING_STARTED.md',
   ];
 
-  console.log(MESSAGES.DONE);
+  console.log(MESSAGES.SUCCESS);
   console.log(`\nNext:\n  ${nextSteps.join('\n  ')}\n`);
 }
 

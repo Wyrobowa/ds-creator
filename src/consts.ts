@@ -3,7 +3,7 @@ export const STORYBOOK_URL = 'http://localhost:6006';
 
 export const MESSAGES = {
   CANCELLED: '\nCancelled.',
-  DONE: '\n✅ Done!',
+  SUCCESS: '\n✅ Done! \n You can find your design system in the "output" directory.',
   INSTALLING: 'Installing dependencies',
   STARTING_STORYBOOK: 'Starting Storybook',
   STORYBOOK_PROMPT:

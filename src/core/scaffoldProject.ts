@@ -10,6 +10,15 @@ type Params = {
   projectName: string;
 };
 
+const EXCLUDED_COPY_NAMES = new Set([
+  'node_modules',
+  'dist',
+  '.DS_Store',
+  '.github',
+  '.git',
+  '.idea',
+]);
+
 export async function scaffoldProject({ templateDir, targetDir, projectName }: Params) {
   if (!fs.existsSync(templateDir)) {
     throw new Error(`Template folder not found: ${templateDir}`);
@@ -19,23 +28,7 @@ export async function scaffoldProject({ templateDir, targetDir, projectName }: P
   await fse.copy(templateDir, targetDir, {
     filter: (src) => {
       const base = path.basename(src);
-      // Safety: never copy node_modules if someone accidentally had it in template
-      if (base === 'node_modules') {
-        return false;
-      }
-      if (base === 'dist') {
-        return false;
-      }
-      if (base === '.DS_Store') {
-        return false;
-      }
-      if (base === '.git') {
-        return false;
-      }
-      if (base === '.idea') {
-        return false;
-      }
-      return true;
+      return !EXCLUDED_COPY_NAMES.has(base);
     },
   });
 

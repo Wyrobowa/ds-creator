@@ -61,7 +61,7 @@ npm install
 - `npm run lint`: Run ESLint across the project.
 - `npm run format:fix`: Format the codebase with Prettier.
 - `npm test`: Run the test suite using Vitest.
-- `npm run design-system-storybook`: Run Storybook within the design system directory for testing component changes.
+- `npm run ds-storybook`: Run Storybook within the design system directory for testing component changes.
 
 When running the CLI from this repo root, generated projects are created in `output/`.
 
@@ -89,7 +89,7 @@ To publish a new version:
 The workflow will automatically build and publish the package to GitHub Packages under the `@wyrobowa` scope.
 
 ### Using the Template as a Package
-You can install the default design system directly if it's published:
+You can install the design system directly if it's published:
 ```bash
 npm install @wyrobowa/design-system
 ```

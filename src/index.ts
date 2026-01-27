@@ -14,7 +14,8 @@ import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const repoRoot = path.resolve(__dirname, '..');
+const repoRoot = fs.realpathSync(path.resolve(__dirname, '..'));
+const cwd = fs.realpathSync(process.cwd());
 
 async function main() {
   const args = process.argv.slice(2);
@@ -36,7 +37,7 @@ async function main() {
   }
 
   const templateDir = path.resolve(__dirname, '..', 'design-system');
-  const isRepoRoot = path.resolve(process.cwd()) === repoRoot;
+  const isRepoRoot = cwd === repoRoot;
   const baseDir = isRepoRoot ? path.join(repoRoot, 'output') : process.cwd();
 
   if (isRepoRoot) {
