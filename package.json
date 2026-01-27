@@ -10,7 +10,7 @@
   },
   "type": "module",
   "bin": {
-    "ds-creator": "./dist/index.js"
+    "ds-creator": "dist/index.js"
   },
   "files": [
     "dist",
