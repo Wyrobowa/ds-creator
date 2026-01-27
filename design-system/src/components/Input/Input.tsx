@@ -13,23 +13,28 @@ export const Input = ({
   id,
   ...props
 }: InputProps) => {
-  const generatedId = useId();
-  const inputId = id || generatedId;
+  const baseId = useId();
+  const componentId = id ?? `ds-input-${baseId}`;
+  const helperId = helperText ? `${componentId}-help` : undefined;
 
   return (
     <div className={clsx(styles.wrapper, className)}>
       {label && (
-        <label htmlFor={inputId} className={styles.label}>
+        <label htmlFor={componentId} className={styles.label}>
           {label}
         </label>
       )}
       <input
-        id={inputId}
+        id={componentId}
         className={clsx(styles.inputRoot, styles[size], error && styles.error)}
+        aria-describedby={helperId}
+        aria-invalid={error || undefined}
         {...props}
       />
       {helperText && (
-        <span className={clsx(styles.helperText, error && styles.errorText)}>{helperText}</span>
+        <span id={helperId} className={clsx(styles.helperText, error && styles.errorText)}>
+          {helperText}
+        </span>
       )}
     </div>
   );

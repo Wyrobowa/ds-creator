@@ -2,6 +2,42 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.6-alpha.6](https://github.com/aniawyroba/ds-creator/compare/design-system-v0.1.6-alpha.5...design-system-v0.1.6-alpha.6) (2026-01-27)
+
+### Features
+
+- add Pagination component ([ad58899](https://github.com/aniawyroba/ds-creator/commit/ad58899fa57ba97dca71abcf4032c20b9af7bc96))
+
+### [0.1.6-alpha.5](https://github.com/aniawyroba/ds-creator/compare/design-system-v0.1.6-alpha.4...design-system-v0.1.6-alpha.5) (2026-01-27)
+
+### Features
+
+- update accessibility ([5887be6](https://github.com/aniawyroba/ds-creator/commit/5887be6207eb945ffc1b2e85a26880eb550e410c))
+- update colors to make components more accessible ([bbb4be4](https://github.com/aniawyroba/ds-creator/commit/bbb4be4f05a362a291ed5c820cab6459eacc0609))
+- update id props ([552bfe8](https://github.com/aniawyroba/ds-creator/commit/552bfe8925fd9dcb6a61dc28945d63dd0ecb740b))
+
+### 0.1.6-alpha.3 (2026-01-27)
+
+### Features
+
+- add NavBar component and AppLayout ([05e8948](https://github.com/aniawyroba/ds-creator/commit/05e89482cbe216712cf83c5c7d9aadf97d59098c))
+- create Accordion component ([366e08c](https://github.com/aniawyroba/ds-creator/commit/366e08cac3114c0bf173ab67c2fd650947c22da0))
+- create Tooltip component ([d46775d](https://github.com/aniawyroba/ds-creator/commit/d46775da60148e9a6a79cbf45b89a6216dcfb46f))
+- update Accordion component ([9290737](https://github.com/aniawyroba/ds-creator/commit/9290737bd76a2c25761b723a0d399f3c9832a648))
+- update components stories ([8a7b539](https://github.com/aniawyroba/ds-creator/commit/8a7b5391ab4d1ac7525b4b4d9430e15deccc185a))
+- update css tokens ([d0b5356](https://github.com/aniawyroba/ds-creator/commit/d0b5356d8d2bce218081ac228d716931acfc04a1))
+- update default ds dir and scripts ([e2ed3b7](https://github.com/aniawyroba/ds-creator/commit/e2ed3b70f280e093196406b9a5a6fb9ef06e7f1d))
+- update dirs and scripts ([26855f5](https://github.com/aniawyroba/ds-creator/commit/26855f51dea64a096ebcd34af98772be13cedd4f))
+- update px units to rem ([eed0f61](https://github.com/aniawyroba/ds-creator/commit/eed0f6136e05551dc0ec02019d02b99cc052753c))
+- update Tooltip component ([6240584](https://github.com/aniawyroba/ds-creator/commit/6240584188edf6c09f271a7df502d2b0f8b0bcfa))
+
+### Bug Fixes
+
+- remove peek props and adjust styles in Accordion ([62455f2](https://github.com/aniawyroba/ds-creator/commit/62455f2ac773b8164ef8b3643ba4f0455aab1875))
+- update font styles ([7fb3e2a](https://github.com/aniawyroba/ds-creator/commit/7fb3e2a75541941514ea03f0f02126bd0369a042))
+- update packages names ([20b7b7b](https://github.com/aniawyroba/ds-creator/commit/20b7b7b4922cac00165cac77c5330a3d3ac06597))
+- update release process ([0b73c08](https://github.com/aniawyroba/ds-creator/commit/0b73c08432e5eb48585d6cdd341b1bd573b0edd3))
+
 ### 0.1.6-alpha.1 (2026-01-27)
 
 ### Features

@@ -8,6 +8,7 @@ export interface NavBarItem {
 }
 
 export interface NavBarProps {
+  id?: string;
   /**
    * The list of navigation items
    */

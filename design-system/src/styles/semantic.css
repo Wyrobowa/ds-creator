@@ -49,4 +49,8 @@
   /* Convenience defaults */
   --ds-border-default: var(--ds-border-1);
   --ds-surface-disabled: var(--ds-ref-surface-disabled);
+
+  /* Skeleton */
+  --ds-skeleton: var(--ds-ref-skeleton);
+  --ds-skeleton-highlight: var(--ds-ref-skeleton-highlight);
 }

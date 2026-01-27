@@ -13,17 +13,20 @@ export const RadioButton = ({
   id,
   ...props
 }: RadioButtonProps) => {
-  const generatedId = useId();
-  const inputId = id || generatedId;
+  const baseId = useId();
+  const componentId = id ?? `ds-radio-${baseId}`;
+  const helperId = helperText ? `${componentId}-help` : undefined;
 
   return (
     <div className={clsx(styles.wrapper, className)}>
-      <label htmlFor={inputId} className={clsx(styles.label, styles[size])}>
+      <label htmlFor={componentId} className={clsx(styles.label, styles[size])}>
         <div className={styles.inputWrapper}>
           <input
             type="radio"
-            id={inputId}
+            id={componentId}
             className={clsx(styles.radioRoot, styles[size], error && styles.error)}
+            aria-describedby={helperId}
+            aria-invalid={error || undefined}
             {...props}
           />
           <span className={styles.checkmark} />
@@ -31,7 +34,9 @@ export const RadioButton = ({
         {label && <span className={styles.labelText}>{label}</span>}
       </label>
       {helperText && (
-        <span className={clsx(styles.helperText, error && styles.errorText)}>{helperText}</span>
+        <span id={helperId} className={clsx(styles.helperText, error && styles.errorText)}>
+          {helperText}
+        </span>
       )}
     </div>
   );

@@ -56,6 +56,11 @@ export { Modal } from './components/Modal/Modal.tsx';
 export type { ModalProps } from './components/Modal/Modal.types.ts';
 export { Notification } from './components/Notification/Notification.tsx';
 export type { NotificationProps } from './components/Notification/Notification.types.ts';
+export { Pagination } from './components/Pagination/Pagination.tsx';
+export type {
+  PaginationProps,
+  PaginationLabels,
+} from './components/Pagination/Pagination.types.ts';
 export { ProgressBar } from './components/ProgressBar/ProgressBar.tsx';
 export type {
   ProgressBarProps,

@@ -81,6 +81,14 @@
   background-color: var(--ds-surface-1);
 }
 
+.header:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 2px var(--ds-ring-offset),
+    inset 0 0 0 4px var(--ds-ring);
+  z-index: 1;
+}
+
 .header:disabled {
   cursor: not-allowed;
   opacity: 0.5;
@@ -97,9 +105,8 @@
 
 .contentWrapper {
   display: grid;
-  /* Use a length fallback to ensure fully-collapsed content is truly hidden */
-  grid-template-rows: var(--ds-accordion-peek-height, 0);
-  transition: grid-template-rows 0.3s ease-out;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
   overflow: hidden;
 }
 
@@ -109,32 +116,43 @@
 
 .content {
   min-height: 0;
+}
+
+.contentBody {
   background-color: var(--ds-surface-0);
   border-top: 1px solid var(--ds-border-2);
   color: var(--ds-text-2);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.35s ease 0.05s,
+    transform 0.45s ease 0.05s;
+  will-change: opacity, transform;
 }
 
-.peek .content {
-  border-top: none;
+.contentBodyExpanded {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.sm .content {
+.sm .contentBody {
   padding: var(--ds-space-2) var(--ds-space-3);
   font-size: var(--ds-font-size-xs);
 }
 
-.md .content {
+.md .contentBody {
   padding: var(--ds-space-4) var(--ds-space-5);
   font-size: var(--ds-font-size-sm);
 }
 
-.lg .content {
+.lg .contentBody {
   padding: var(--ds-space-5) var(--ds-space-6);
   font-size: var(--ds-font-size-base);
 }
 
-.separated .content,
-.ghost .content {
+.separated .contentBody,
+.ghost .contentBody {
   background-color: transparent;
   border-top: none;
 }

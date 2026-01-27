@@ -5,6 +5,9 @@ import '../src/styles/ds.css';
 
 const preview: Preview = {
   parameters: {
+    a11y: {
+      disable: false,
+    },
     controls: {
       matchers: {
         color: /(background|color)$/i,

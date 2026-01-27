@@ -8,6 +8,7 @@ export interface TabItem {
 }
 
 export interface TabsProps {
+  id?: string;
   items: TabItem[];
   defaultActiveId?: string;
   activeId?: string;

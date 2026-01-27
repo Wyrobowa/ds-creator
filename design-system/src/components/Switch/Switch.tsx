@@ -5,18 +5,20 @@ import styles from './Switch.module.css';
 import type { SwitchProps } from './Switch.types.ts';
 
 export const Switch = ({ label, helperText, className, disabled, id, ...props }: SwitchProps) => {
-  const generatedId = useId();
-  const inputId = id || generatedId;
+  const baseId = useId();
+  const componentId = id ?? `ds-switch-${baseId}`;
+  const helperId = helperText ? `${componentId}-help` : undefined;
 
   return (
     <div className={clsx(styles.wrapper, className)}>
-      <label htmlFor={inputId} className={clsx(styles.container, disabled && styles.disabled)}>
+      <label htmlFor={componentId} className={clsx(styles.container, disabled && styles.disabled)}>
         <input
           type="checkbox"
-          id={inputId}
+          id={componentId}
           role="switch"
           disabled={disabled}
           className={styles.input}
+          aria-describedby={helperId}
           {...props}
         />
         <span className={styles.track}>
@@ -24,7 +26,11 @@ export const Switch = ({ label, helperText, className, disabled, id, ...props }:
         </span>
         {label && <span className={styles.label}>{label}</span>}
       </label>
-      {helperText && <span className={styles.helperText}>{helperText}</span>}
+      {helperText && (
+        <span id={helperId} className={styles.helperText}>
+          {helperText}
+        </span>
+      )}
     </div>
   );
 };

@@ -7,9 +7,17 @@ import type { NavBarProps } from './NavBar.types.ts';
  * NavBar is a navigation component typically used for application-wide navigation.
  * It differs from Header as it focuses on navigational links rather than just branding and user actions.
  */
-export const NavBar = ({ items, activeId, logo, actions, onItemClick, className }: NavBarProps) => {
+export const NavBar = ({
+  id,
+  items,
+  activeId,
+  logo,
+  actions,
+  onItemClick,
+  className,
+}: NavBarProps) => {
   return (
-    <nav className={clsx(styles.root, className)}>
+    <nav id={id} className={clsx(styles.root, className)}>
       <div className={styles.container}>
         {logo && <div className={styles.leftSection}>{logo}</div>}
 
@@ -26,6 +34,7 @@ export const NavBar = ({ items, activeId, logo, actions, onItemClick, className 
                   )}
                   onClick={() => !item.disabled && onItemClick?.(item.id)}
                   disabled={item.disabled}
+                  aria-current={activeId === item.id ? 'page' : undefined}
                 >
                   {item.label}
                 </button>

@@ -14,24 +14,29 @@ export const Textarea = ({
   rows = 4,
   ...props
 }: TextareaProps) => {
-  const generatedId = useId();
-  const textareaId = id || generatedId;
+  const baseId = useId();
+  const componentId = id ?? `ds-textarea-${baseId}`;
+  const helperId = helperText ? `${componentId}-help` : undefined;
 
   return (
     <div className={clsx(styles.wrapper, className)}>
       {label && (
-        <label htmlFor={textareaId} className={styles.label}>
+        <label htmlFor={componentId} className={styles.label}>
           {label}
         </label>
       )}
       <textarea
-        id={textareaId}
+        id={componentId}
         rows={rows}
         className={clsx(styles.textareaRoot, styles[size], error && styles.error)}
+        aria-describedby={helperId}
+        aria-invalid={error || undefined}
         {...props}
       />
       {helperText && (
-        <span className={clsx(styles.helperText, error && styles.errorText)}>{helperText}</span>
+        <span id={helperId} className={clsx(styles.helperText, error && styles.errorText)}>
+          {helperText}
+        </span>
       )}
     </div>
   );

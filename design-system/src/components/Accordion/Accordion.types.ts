@@ -16,7 +16,6 @@ export interface AccordionProps {
   defaultExpanded?: string[];
   variant?: AccordionVariant;
   size?: AccordionSize;
-  showPeek?: boolean;
-  peekHeight?: string | number;
   className?: string;
+  id?: string;
 }

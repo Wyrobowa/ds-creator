@@ -29,6 +29,7 @@ export const Table = ({
           hoverable && styles.hoverable,
           dense && styles.dense
         )}
+        aria-busy={isLoading || undefined}
         {...props}
       >
         {children}

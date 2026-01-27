@@ -51,4 +51,8 @@
   --ds-ref-text-disabled: var(--neutral-500);
   --ds-ref-surface-disabled: var(--neutral-900);
   --ds-ref-border-disabled: var(--neutral-800);
+
+  /* Skeleton */
+  --ds-ref-skeleton: var(--neutral-800);
+  --ds-ref-skeleton-highlight: rgba(255, 255, 255, 0.08);
 }
