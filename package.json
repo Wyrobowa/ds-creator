@@ -34,9 +34,20 @@
     "release": "standard-version",
     "release:cli": "standard-version",
     "release:ds": "standard-version --tag-prefix design-system-v --infile design-system/CHANGELOG.md --config design-system/.versionrc.json --path design-system",
-    "release:all": "standard-version --bumpFiles package.json --bumpFiles design-system/package.json"
+    "release:all": "standard-version --bumpFiles package.json --bumpFiles design-system/package.json",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{js,ts,tsx,json,css,md}": [
+      "prettier --write"
+    ],
+    "*.{js,ts,tsx}": [
+      "eslint --fix"
+    ]
   },
   "devDependencies": {
+    "@commitlint/cli": "^20.3.1",
+    "@commitlint/config-conventional": "^20.3.1",
     "@eslint/js": "^9.39.2",
     "@types/fs-extra": "^11.0.4",
     "@types/prompts": "^2.4.9",
@@ -45,6 +56,8 @@
     "eslint-plugin-import": "^2.32.0",
     "execa": "^9.6.1",
     "globals": "^17.0.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7",
     "prettier": "^3.8.0",
     "standard-version": "^9.5.0",
     "tsx": "^4.21.0",

@@ -63,6 +63,13 @@ npm install
 - `npm test`: Run the test suite using Vitest.
 - `npm run ds-storybook`: Run Storybook within the design system directory for testing component changes.
 
+### Quality Checks
+
+This project uses **Husky**, **lint-staged**, and **commitlint** to ensure code quality:
+
+- **Pre-commit Hook**: Automatically runs `lint-staged` (Prettier and ESLint) and `npm test` before every commit.
+- **Commit Message Hook**: Ensures all commit messages follow the [Conventional Commits](https://www.conventionalcommits.org/) specification (required for automated versioning).
+
 When running the CLI from this repo root, generated projects are created in `output/`.
 
 ## 📦 GitHub Actions & Package Publishing
@@ -70,19 +77,25 @@ When running the CLI from this repo root, generated projects are created in `out
 This project includes GitHub Actions workflows to automate CI/CD:
 
 ### CI Workflow
+
 Runs on every push and pull request to `main` or `master`. It performs:
+
 - Dependency installation
 - Linting (root and design system)
 - Building (root and design system)
 - Testing (root)
 
 ### Release CLI Workflow
+
 Allows publishing the CLI tool (`ds-creator`) to GitHub Packages.
 To publish a new version:
+
 1. Run the release command:
+
    ```bash
    npm run release:cli
    ```
+
    By default, this tool uses [Conventional Commits](https://www.conventionalcommits.org/) to automatically determine the next version (patch, minor, or major) based on the commit history since the last release:
    - `fix:` commits trigger a **patch** bump.
    - `feat:` commits trigger a **minor** bump.
@@ -90,6 +103,7 @@ To publish a new version:
 
    **Manual Override:**
    If you want to force a specific version bump, you can pass arguments to the underlying `standard-version`:
+
    ```bash
    npm run release:cli -- --release-as major
    # or
@@ -102,15 +116,20 @@ To publish a new version:
    ```
 
 ### Release Design System Workflow
+
 Allows publishing the design system template as an independent package to GitHub Packages.
 To publish a new version of the template only:
+
 1. Run the design system release command:
+
    ```bash
    npm run release:ds
    ```
+
    Like the CLI release, this also uses Conventional Commits, but it only considers changes within the `design-system/` directory.
 
    **Manual Override:**
+
    ```bash
    npm run release:ds -- --release-as minor
    ```
@@ -121,21 +140,28 @@ To publish a new version of the template only:
    ```
 
 ### Synchronized Release (Optional)
+
 If you want to release both the CLI and the template with the same version:
+
 ```bash
 npm run release:all
 ```
+
 This will bump versions in both `package.json` and `design-system/package.json` and create a single `v*` tag.
 The workflow will automatically build and publish the package to GitHub Packages under the `@wyrobowa` scope.
 
 ### 🔐 Prerequisites for Publishing
+
 To ensure the GitHub Actions can publish to GitHub Packages:
+
 - The repository must be hosted on GitHub.
 - The `publishConfig` and `repository` fields in `package.json` must be correct (they have been pre-configured).
 - The `GITHUB_TOKEN` (automatically provided by GitHub Actions) must have `packages: write` permissions, which is already configured in the workflow files.
 
 ### Using the Template as a Package
+
 You can install the design system directly if it's published:
+
 ```bash
 npm install @wyrobowa/design-system
 ```
