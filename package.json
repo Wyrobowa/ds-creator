@@ -1,6 +1,13 @@
 {
   "name": "ds-creator-template",
   "version": "0.1.0",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aniawyroba/ds-creator.git"
+  },
   "type": "module",
   "bin": {
     "ds-creator": "./dist/index.js"
@@ -23,7 +30,11 @@
     "format:ds": "cd design-system && prettier . --write",
     "clear-output": "bash scripts/clear-output.sh",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "release": "standard-version",
+    "release:cli": "standard-version",
+    "release:ds": "standard-version --tag-prefix design-system-v --infile design-system/CHANGELOG.md --config design-system/.versionrc.json --path design-system",
+    "release:all": "standard-version --bumpFiles package.json --bumpFiles design-system/package.json"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",
@@ -35,6 +46,7 @@
     "execa": "^9.6.1",
     "globals": "^17.0.0",
     "prettier": "^3.8.0",
+    "standard-version": "^9.5.0",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.53.1",

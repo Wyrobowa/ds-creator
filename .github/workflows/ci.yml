@@ -3,6 +3,9 @@ name: CI
 on:
   push:
     branches: [ main, master ]
+    tags:
+      - 'v*'
+      - 'design-system-v*'
   pull_request:
     branches: [ main, master ]
 

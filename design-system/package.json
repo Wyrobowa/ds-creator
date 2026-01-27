@@ -1,8 +1,13 @@
 {
   "name": "@wyrobowa/design-system",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aniawyroba/ds-creator.git",
+    "directory": "design-system"
   },
   "type": "module",
   "main": "./dist/ds.js",

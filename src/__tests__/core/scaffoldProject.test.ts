@@ -30,7 +30,7 @@ describe('scaffoldProject', () => {
     fs.mkdirSync(path.join(templateDir, '.storybook'), { recursive: true });
 
     // required file
-    writeJson(path.join(templateDir, 'package.json'), { name: '__PACKAGE__', version: '0.0.0' });
+    writeJson(path.join(templateDir, 'package.json'), { name: '__PACKAGE__', version: '0.1.0' });
 
     await scaffoldProject({
       templateDir,

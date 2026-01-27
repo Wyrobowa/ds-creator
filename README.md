@@ -76,17 +76,63 @@ Runs on every push and pull request to `main` or `master`. It performs:
 - Building (root and design system)
 - Testing (root)
 
-### Release Design System Workflow
-Allows publishing the design system in the `design-system` folder as an independent package to GitHub Packages.
-
+### Release CLI Workflow
+Allows publishing the CLI tool (`ds-creator`) to GitHub Packages.
 To publish a new version:
-1. Update the version in `design-system/package.json`.
-2. Create and push a tag:
+1. Run the release command:
    ```bash
-   git tag design-system-v0.0.1
-   git push origin design-system-v0.0.1
+   npm run release:cli
    ```
+   By default, this tool uses [Conventional Commits](https://www.conventionalcommits.org/) to automatically determine the next version (patch, minor, or major) based on the commit history since the last release:
+   - `fix:` commits trigger a **patch** bump.
+   - `feat:` commits trigger a **minor** bump.
+   - Commits with `BREAKING CHANGE` or `!` trigger a **major** bump.
+
+   **Manual Override:**
+   If you want to force a specific version bump, you can pass arguments to the underlying `standard-version`:
+   ```bash
+   npm run release:cli -- --release-as major
+   # or
+   npm run release:cli -- --release-as 1.2.3
+   ```
+
+2. Push the changes and the tag:
+   ```bash
+   git push --follow-tags
+   ```
+
+### Release Design System Workflow
+Allows publishing the design system template as an independent package to GitHub Packages.
+To publish a new version of the template only:
+1. Run the design system release command:
+   ```bash
+   npm run release:ds
+   ```
+   Like the CLI release, this also uses Conventional Commits, but it only considers changes within the `design-system/` directory.
+
+   **Manual Override:**
+   ```bash
+   npm run release:ds -- --release-as minor
+   ```
+
+2. Push the changes and the tag:
+   ```bash
+   git push --follow-tags
+   ```
+
+### Synchronized Release (Optional)
+If you want to release both the CLI and the template with the same version:
+```bash
+npm run release:all
+```
+This will bump versions in both `package.json` and `design-system/package.json` and create a single `v*` tag.
 The workflow will automatically build and publish the package to GitHub Packages under the `@wyrobowa` scope.
+
+### 🔐 Prerequisites for Publishing
+To ensure the GitHub Actions can publish to GitHub Packages:
+- The repository must be hosted on GitHub.
+- The `publishConfig` and `repository` fields in `package.json` must be correct (they have been pre-configured).
+- The `GITHUB_TOKEN` (automatically provided by GitHub Actions) must have `packages: write` permissions, which is already configured in the workflow files.
 
 ### Using the Template as a Package
 You can install the design system directly if it's published:

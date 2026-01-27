@@ -48,8 +48,23 @@ export async function scaffoldProject({ templateDir, targetDir, projectName }: P
 
   console.log(`\n📦 Your new DS package name: ${normalizedPkgName}`);
 
+  // Get a version from design-system/package.json if possible, otherwise default
+  const dsPkgPath = path.resolve(templateDir, 'package.json');
+  let initialVersion = '0.1.0';
+
+  if (fs.existsSync(dsPkgPath)) {
+    try {
+      const dsPkg = JSON.parse(fs.readFileSync(dsPkgPath, 'utf8'));
+      if (dsPkg.version) {
+        initialVersion = dsPkg.version;
+      }
+    } catch {
+      // ignore
+    }
+  }
+
   pkg.name = normalizedPkgName;
-  pkg.version = '0.1.0';
+  pkg.version = initialVersion;
   delete pkg.author;
 
   await fs.promises.writeFile(pkgPath, JSON.stringify(pkg, null, 2) + '\n', 'utf8');

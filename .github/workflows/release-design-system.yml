@@ -31,3 +31,6 @@ jobs:
         run: cd design-system && npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Optional: ensure CI passes before release if triggered by push
+  # But since this is triggered by tag, it's better to rely on CI status check on the commit
