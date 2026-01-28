@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.10-alpha.0](https://github.com/aniawyroba/ds-creator/compare/v0.1.9...v0.1.10-alpha.0) (2026-01-28)
+
 ### [0.1.9](https://github.com/aniawyroba/ds-creator/compare/v0.1.6...v0.1.9) (2026-01-28)
 
 ### Features
