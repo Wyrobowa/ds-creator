@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.9](https://github.com/aniawyroba/ds-creator/compare/v0.1.6...v0.1.9) (2026-01-28)
+
+### Features
+
+- add Pagination component ([ad58899](https://github.com/aniawyroba/ds-creator/commit/ad58899fa57ba97dca71abcf4032c20b9af7bc96))
+- update accessibility ([5887be6](https://github.com/aniawyroba/ds-creator/commit/5887be6207eb945ffc1b2e85a26880eb550e410c))
+- update colors to make components more accessible ([bbb4be4](https://github.com/aniawyroba/ds-creator/commit/bbb4be4f05a362a291ed5c820cab6459eacc0609))
+- update id props ([552bfe8](https://github.com/aniawyroba/ds-creator/commit/552bfe8925fd9dcb6a61dc28945d63dd0ecb740b))
+
+### Bug Fixes
+
+- remove peek props and adjust styles in Accordion ([62455f2](https://github.com/aniawyroba/ds-creator/commit/62455f2ac773b8164ef8b3643ba4f0455aab1875))
+
 ### [0.1.6](https://github.com/aniawyroba/ds-creator/compare/v0.1.1...v0.1.6) (2026-01-27)
 
 ### Features
