@@ -8,6 +8,7 @@ import * as path from 'node:path';
 
 type Params = {
   templateDir: string;
+  templatePackageJsonPath: string;
   targetDir: string;
   projectName: string;
   tokenUnit: TokenUnit;
@@ -22,14 +23,81 @@ const EXCLUDED_COPY_NAMES = new Set([
   '.idea',
 ]);
 
-export async function scaffoldProject({ templateDir, targetDir, projectName, tokenUnit }: Params) {
+type TemplateConfig = {
+  include?: string[];
+};
+
+function normalizeIncludeList(raw: unknown): string[] {
+  if (!Array.isArray(raw)) {
+    return [];
+  }
+
+  return raw
+    .filter((entry): entry is string => typeof entry === 'string')
+    .map((entry) => entry.trim())
+    .filter((entry) => entry !== '' && !path.isAbsolute(entry))
+    .map((entry) => {
+      const normalized = path.normalize(entry);
+      return normalized.startsWith(`.${path.sep}`)
+        ? normalized.slice(2)
+        : normalized.replace(/^[\\/]+/, '');
+    })
+    .filter((entry) => entry !== '' && entry !== '.' && entry !== '..');
+}
+
+function isIncludedPath(relativePath: string, includeList: string[]) {
+  if (includeList.length === 0) {
+    return true;
+  }
+
+  return includeList.some((entry) => {
+    if (relativePath === entry) {
+      return true;
+    }
+    return relativePath.startsWith(`${entry}${path.sep}`);
+  });
+}
+
+function readTemplateConfig(templatePackageJsonPath: string): TemplateConfig {
+  try {
+    const raw = fs.readFileSync(templatePackageJsonPath, 'utf8');
+    const pkg = JSON.parse(raw) as { dsCreator?: TemplateConfig };
+    return pkg.dsCreator ?? {};
+  } catch {
+    return {};
+  }
+}
+
+export async function scaffoldProject({
+  templateDir,
+  templatePackageJsonPath,
+  targetDir,
+  projectName,
+  tokenUnit,
+}: Params) {
   if (!fs.existsSync(templateDir)) {
     throw new Error(`Template folder not found: ${templateDir}`);
   }
 
+  const templateConfig = readTemplateConfig(templatePackageJsonPath);
+  const includeList = normalizeIncludeList(templateConfig.include);
+
   // Copy everything from template/
   await fse.copy(templateDir, targetDir, {
     filter: (src) => {
+      const relativePath = path.relative(templateDir, src);
+      if (relativePath === '') {
+        return true;
+      }
+
+      if (relativePath.startsWith('..')) {
+        return false;
+      }
+
+      if (includeList.length > 0) {
+        return isIncludedPath(relativePath, includeList);
+      }
+
       const base = path.basename(src);
       return !EXCLUDED_COPY_NAMES.has(base);
     },
@@ -51,19 +119,15 @@ export async function scaffoldProject({ templateDir, targetDir, projectName, tok
 
   console.log(`\n📦 Your new DS package name: ${normalizedPkgName}`);
 
-  // Get a version from design-system/package.json if possible, otherwise default
-  const dsPkgPath = path.resolve(templateDir, 'package.json');
+  // Get a version from the template's package.json if possible, otherwise default
   let initialVersion = '0.1.0';
-
-  if (fs.existsSync(dsPkgPath)) {
-    try {
-      const dsPkg = JSON.parse(fs.readFileSync(dsPkgPath, 'utf8'));
-      if (dsPkg.version) {
-        initialVersion = dsPkg.version;
-      }
-    } catch {
-      // ignore
+  try {
+    const templatePkg = JSON.parse(fs.readFileSync(templatePackageJsonPath, 'utf8'));
+    if (templatePkg.version) {
+      initialVersion = templatePkg.version;
     }
+  } catch {
+    // ignore
   }
 
   pkg.name = normalizedPkgName;

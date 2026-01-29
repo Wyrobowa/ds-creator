@@ -13,34 +13,21 @@
     "ds-creator": "dist/index.js"
   },
   "files": [
-    "dist",
-    "design-system"
+    "dist"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "build:ds": "cd design-system && npm run build",
-    "build:all": "npm run build && npm run build:ds",
     "dev": "tsx src/index.ts",
     "start": "node dist/index.js",
-    "ds-storybook": "cd design-system && npm run storybook",
-    "install:ds": "cd design-system && npm ci",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "lint:ds": "cd design-system && npm run lint",
-    "lint:all": "npm run lint && npm run lint:ds",
     "format": "prettier . --check",
     "format:fix": "prettier . --write",
-    "format:ds": "cd design-system && npm run format:fix",
-    "format:all": "npm run format:fix && npm run format:ds",
     "clear-output": "bash scripts/clear-output.sh",
     "test": "vitest run",
     "test:watch": "vitest",
-    "release:cli": "npm run lint:all && npm run build:all && npm test && node scripts/release-wrapper.js cli",
-    "release:ds": "npm run lint:all && npm run build:all && npm test && node scripts/release-wrapper.js ds",
-    "release:all": "npm run lint:all && npm run build:all && npm test && node scripts/release-wrapper.js all",
-    "release:cli:internal": "standard-version --skip.tag",
-    "release:ds:internal": "standard-version --tag-prefix design-system-v --infile design-system/CHANGELOG.md --path design-system --bumpFiles design-system/package.json --skip.tag",
-    "release:all:internal": "standard-version --bumpFiles package.json --bumpFiles design-system/package.json --skip.tag",
+    "release": "npm run lint && npm run build && npm test && npm run release:internal",
+    "release:internal": "standard-version",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -65,7 +52,6 @@
     "husky": "^9.1.7",
     "lint-staged": "^16.2.7",
     "prettier": "^3.8.0",
-    "semver": "^7.7.3",
     "standard-version": "^9.5.0",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
@@ -73,6 +59,7 @@
     "vitest": "^4.0.17"
   },
   "dependencies": {
+    "@wyrobowa/thales": "^0.0.1",
     "fs-extra": "^11.3.3",
     "prompts": "^2.4.2"
   }

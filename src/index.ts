@@ -7,6 +7,7 @@ import { promptTokenUnit } from './cli/promptTokenUnit.js';
 import { resolveProjectName } from './cli/resolveProjectName.js';
 import { promptViewStorybook, printNextSteps, runCommand } from './cli/ui.js';
 import { MESSAGES } from './consts.js';
+import { resolveTemplateInfo } from './core/resolveTemplateInfo.js';
 import { scaffoldProject } from './core/scaffoldProject.js';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
@@ -39,7 +40,7 @@ async function main() {
 
   const tokenUnit = await promptTokenUnit();
 
-  const templateDir = path.resolve(__dirname, '..', 'design-system');
+  const templateInfo = resolveTemplateInfo();
   const isRepoRoot = cwd === repoRoot;
   const baseDir = isRepoRoot ? path.join(repoRoot, 'output') : process.cwd();
 
@@ -80,7 +81,13 @@ async function main() {
     }
 
     // status === 'ok'
-    await scaffoldProject({ templateDir, targetDir, projectName, tokenUnit });
+    await scaffoldProject({
+      templateDir: templateInfo.templateDir,
+      templatePackageJsonPath: templateInfo.packageJsonPath,
+      targetDir,
+      projectName,
+      tokenUnit,
+    });
 
     const viewStorybookNow = await promptViewStorybook();
 

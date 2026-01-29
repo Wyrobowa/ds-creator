@@ -5,7 +5,6 @@ on:
     branches: [ main, master, dev ]
     tags:
       - 'v*'
-      - 'design-system-v*'
   pull_request:
     branches: [ main, master, dev ]
 
@@ -23,15 +22,13 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: |
-          npm ci
-          npm run install:ds
+        run: npm ci
 
       - name: Lint
-        run: npm run lint:all
+        run: npm run lint
 
       - name: Build
-        run: npm run build:all
+        run: npm run build
 
       - name: Test
         run: npm run test
@@ -56,9 +53,7 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: |
-          npm ci
-          npm run install:ds
+        run: npm ci
 
       - name: Configure Git
         run: |
@@ -73,34 +68,7 @@ jobs:
             echo "Branch is 'dev'. Triggering ALPHA pre-release."
             RELEASE_FLAGS="--prerelease alpha"
           fi
-
-          # Get the range of commits to check for changes
-          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
-            DIFF_RANGE="${{ github.event.before }}..HEAD"
-            echo "Push detected. Checking changes in range: $DIFF_RANGE"
-          else
-            DIFF_RANGE="HEAD^..HEAD"
-            echo "Checking changes in single commit: $DIFF_RANGE"
-          fi
-
-          # Detect changes in design-system directory
-          DS_CHANGED=$(git diff --name-only $DIFF_RANGE | grep "^design-system/" || true)
-          
-          # Detect changes outside design-system directory (CLI changes)
-          CLI_CHANGED=$(git diff --name-only $DIFF_RANGE | grep -v "^design-system/" || true)
-
-          if [ -n "$DS_CHANGED" ] && [ -n "$CLI_CHANGED" ]; then
-            echo "Both CLI and Design System changed."
-            node scripts/release-wrapper.js all $RELEASE_FLAGS
-          elif [ -n "$DS_CHANGED" ]; then
-            echo "Design System changed."
-            node scripts/release-wrapper.js ds $RELEASE_FLAGS
-          elif [ -n "$CLI_CHANGED" ]; then
-            echo "CLI changed."
-            node scripts/release-wrapper.js cli $RELEASE_FLAGS
-          else
-            echo "No relevant changes detected for release."
-          fi
+          npm run release -- $RELEASE_FLAGS
 
       - name: Push changes
         run: git push --follow-tags

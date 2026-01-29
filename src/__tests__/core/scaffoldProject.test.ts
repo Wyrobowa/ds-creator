@@ -34,6 +34,7 @@ describe('scaffoldProject', () => {
 
     await scaffoldProject({
       templateDir,
+      templatePackageJsonPath: path.join(templateDir, 'package.json'),
       targetDir,
       projectName: 'My DS!',
       tokenUnit: 'rem',
@@ -59,6 +60,7 @@ describe('scaffoldProject', () => {
 
     await scaffoldProject({
       templateDir,
+      templatePackageJsonPath: path.join(templateDir, 'package.json'),
       targetDir,
       projectName: 'New DS',
       tokenUnit: 'rem',
@@ -74,7 +76,13 @@ describe('scaffoldProject', () => {
     const targetDir = path.join(tmp, 'out');
 
     await expect(
-      scaffoldProject({ templateDir, targetDir, projectName: 'my-ds', tokenUnit: 'rem' })
+      scaffoldProject({
+        templateDir,
+        templatePackageJsonPath: path.join(templateDir, 'package.json'),
+        targetDir,
+        projectName: 'my-ds',
+        tokenUnit: 'rem',
+      })
     ).rejects.toThrow(/Template folder not found/i);
   });
 
@@ -85,7 +93,13 @@ describe('scaffoldProject', () => {
     fs.mkdirSync(templateDir, { recursive: true });
 
     await expect(
-      scaffoldProject({ templateDir, targetDir, projectName: 'my-ds', tokenUnit: 'rem' })
+      scaffoldProject({
+        templateDir,
+        templatePackageJsonPath: path.join(templateDir, 'package.json'),
+        targetDir,
+        projectName: 'my-ds',
+        tokenUnit: 'rem',
+      })
     ).rejects.toThrow(/missing package\.json/i);
   });
 
@@ -106,6 +120,7 @@ describe('scaffoldProject', () => {
 
     await scaffoldProject({
       templateDir,
+      templatePackageJsonPath: path.join(templateDir, 'package.json'),
       targetDir,
       projectName: 'my-ds',
       tokenUnit: 'rem',
@@ -125,10 +140,39 @@ describe('scaffoldProject', () => {
     await expect(
       scaffoldProject({
         templateDir,
+        templatePackageJsonPath: path.join(templateDir, 'package.json'),
         targetDir,
         projectName: '😺😺😺', // should normalize to empty
         tokenUnit: 'rem',
       })
     ).rejects.toThrow(/empty package name/i);
+  });
+
+  it('respects include list from template package.json', async () => {
+    const templateDir = path.join(tmp, 'template');
+    const targetDir = path.join(tmp, 'out');
+
+    fs.mkdirSync(path.join(templateDir, 'src'), { recursive: true });
+    fs.mkdirSync(path.join(templateDir, 'extras'), { recursive: true });
+
+    writeJson(path.join(templateDir, 'package.json'), {
+      name: '__PACKAGE__',
+      version: '0.0.0',
+      dsCreator: {
+        include: ['package.json', 'src'],
+      },
+    });
+    fs.writeFileSync(path.join(templateDir, 'extras', 'secret.txt'), 'nope', 'utf8');
+
+    await scaffoldProject({
+      templateDir,
+      templatePackageJsonPath: path.join(templateDir, 'package.json'),
+      targetDir,
+      projectName: 'my-ds',
+      tokenUnit: 'rem',
+    });
+
+    expect(fs.existsSync(path.join(targetDir, 'src'))).toBe(true);
+    expect(fs.existsSync(path.join(targetDir, 'extras'))).toBe(false);
   });
 });

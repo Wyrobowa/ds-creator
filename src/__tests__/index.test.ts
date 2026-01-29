@@ -12,6 +12,23 @@ function mkTempDir(prefix = 'ds-creator-') {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
 }
 
+function createTemplateDir(baseDir: string, version = '1.2.3') {
+  const templateDir = path.join(baseDir, 'template');
+  fs.mkdirSync(path.join(templateDir, 'src'), { recursive: true });
+  fs.mkdirSync(path.join(templateDir, '.storybook'), { recursive: true });
+  fs.mkdirSync(path.join(templateDir, 'src', 'styles'), { recursive: true });
+
+  fs.writeFileSync(
+    path.join(templateDir, 'package.json'),
+    JSON.stringify({ name: 'thales-template', version }, null, 2) + '\n',
+    'utf8'
+  );
+  fs.writeFileSync(path.join(templateDir, 'README.md'), '# Template\n', 'utf8');
+  fs.writeFileSync(path.join(templateDir, 'src', 'styles', 'tokens.css'), ':root {}', 'utf8');
+
+  return templateDir;
+}
+
 function readJson(filePath: string) {
   return JSON.parse(fs.readFileSync(filePath, 'utf8'));
 }
@@ -28,10 +45,12 @@ beforeAll(async () => {
 describe('ds-creator CLI', () => {
   it('prints help', async () => {
     const tmp = mkTempDir();
+    const templateDir = createTemplateDir(tmp);
 
     const result = await execa('node', [distEntry, '--help'], {
       cwd: tmp,
       reject: false,
+      env: { ...process.env, DS_TEMPLATE_DIR: templateDir },
     });
 
     expect(result.exitCode).toBe(0);
@@ -40,12 +59,14 @@ describe('ds-creator CLI', () => {
 
   it('generates a new project and patches package.json name', async () => {
     const tmp = mkTempDir();
+    const templateDir = createTemplateDir(tmp, '2.3.4');
     const projectName = 'my-ds-test';
     const targetDir = path.join(tmp, projectName);
 
     const result = await execa('node', [distEntry, projectName], {
       cwd: tmp,
       reject: false,
+      env: { ...process.env, DS_TEMPLATE_DIR: templateDir },
     });
 
     expect(result.exitCode).toBe(0);
@@ -56,10 +77,9 @@ describe('ds-creator CLI', () => {
     expect(fs.existsSync(path.join(targetDir, '.storybook'))).toBe(true);
 
     // package.json patched
-    const dsPkg = readJson(path.join(repoRoot, 'design-system', 'package.json'));
     const pkg = readJson(path.join(targetDir, 'package.json'));
     expect(pkg.name).toBe(projectName);
-    expect(pkg.version).toBe(dsPkg.version);
+    expect(pkg.version).toBe('2.3.4');
     expect(pkg.author).toBeUndefined();
 
     // README patched
@@ -68,7 +88,8 @@ describe('ds-creator CLI', () => {
   });
 
   it('does not copy node_modules/dist from template', async () => {
-    const templateDir = path.join(repoRoot, 'design-system');
+    const tmp = mkTempDir();
+    const templateDir = createTemplateDir(tmp);
     const junkNodeModules = path.join(templateDir, 'node_modules', '.junk-test-marker');
     const junkDist = path.join(templateDir, 'dist', '.junk-test-marker');
 
@@ -78,7 +99,6 @@ describe('ds-creator CLI', () => {
     fs.writeFileSync(junkNodeModules, 'junk', 'utf8');
     fs.writeFileSync(junkDist, 'junk', 'utf8');
 
-    const tmp = mkTempDir();
     const projectName = 'my-ds-no-junk';
     const targetDir = path.join(tmp, projectName);
 
@@ -86,6 +106,7 @@ describe('ds-creator CLI', () => {
       const result = await execa('node', [distEntry, projectName], {
         cwd: tmp,
         reject: false,
+        env: { ...process.env, DS_TEMPLATE_DIR: templateDir },
       });
 
       expect(result.exitCode).toBe(0);
@@ -107,12 +128,14 @@ describe('ds-creator CLI', () => {
 
   it('sanitizes package.json name for npm', async () => {
     const tmp = mkTempDir();
+    const templateDir = createTemplateDir(tmp);
     const projectName = 'My DS! 😺';
     const targetDir = path.join(tmp, projectName);
 
     const result = await execa('node', [distEntry, projectName], {
       cwd: tmp,
       reject: false,
+      env: { ...process.env, DS_TEMPLATE_DIR: templateDir },
     });
 
     expect(result.exitCode).toBe(0);
