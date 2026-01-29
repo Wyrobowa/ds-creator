@@ -2,16 +2,19 @@ name: Main Workflow
 
 on:
   push:
-    branches: [ main, master, dev ]
+    branches: [ main, master ]
     tags:
       - 'v*'
   pull_request:
-    branches: [ main, master, dev ]
+    branches: [ main, master ]
 
 jobs:
   # 1. Verification Job: Runs on every push and PR
   verify:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
     steps:
       - uses: actions/checkout@v6
 
@@ -19,10 +22,13 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: '20'
+          registry-url: 'https://npm.pkg.github.com'
           cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Lint
         run: npm run lint
@@ -33,13 +39,14 @@ jobs:
       - name: Test
         run: npm run test
 
-  # 2. Automated Release Job: Only runs on push to main/master/dev, and only if verify passes
+  # 2. Automated Release Job: Only runs on push to main/master, and only if verify passes
   release:
     needs: verify
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' || github.ref == 'refs/heads/dev') && !contains(github.event.head_commit.message, 'chore(release)')
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && !contains(github.event.head_commit.message, 'chore(release)')
     permissions:
       contents: write
+      packages: read
     steps:
       - uses: actions/checkout@v6
         with:
@@ -50,10 +57,13 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: '20'
+          registry-url: 'https://npm.pkg.github.com'
           cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Configure Git
         run: |
@@ -62,13 +72,7 @@ jobs:
 
       - name: Detect Changes and Release
         run: |
-          # Determine if this is a pre-release (alpha) based on branch
-          RELEASE_FLAGS=""
-          if [ "${{ github.ref }}" = "refs/heads/dev" ]; then
-            echo "Branch is 'dev'. Triggering ALPHA pre-release."
-            RELEASE_FLAGS="--prerelease alpha"
-          fi
-          npm run release -- $RELEASE_FLAGS
+          npm run release
 
       - name: Push changes
         run: git push --follow-tags
