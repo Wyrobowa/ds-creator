@@ -9,8 +9,10 @@
     "url": "git+https://github.com/aniawyroba/ds-creator.git"
   },
   "type": "module",
-  "bin": {
-    "ds-creator": "dist/index.js"
+  "main": "dist/index.js",
+  "bin": "dist/index.js",
+  "engines": {
+    "node": ">=18.0.0"
   },
   "files": [
     "dist",

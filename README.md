@@ -12,13 +12,26 @@ directory, so you can focus on building components instead of setting up tooling
 
 ## 🚀 Quick Start
 
-Run with `npx` (no install needed):
+You can run `ds-creator` directly from any directory without installing it, using `npx`.
+
+### 1. Configure Registry (One-time)
+
+Since this is a private package on GitHub Packages, ensure you have a [Personal Access Token](https://github.com/settings/tokens) with `read:packages` scope and add it to your `~/.npmrc`:
+
+```text
+@wyrobowa:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=YOUR_GITHUB_PAT
+```
+
+### 2. Run with `npx`
 
 ```bash
-npx ds-creator my-design-system
+npx @wyrobowa/ds-creator my-design-system
 ```
 
 If you omit the project name, the CLI will prompt you. It will create the project in your current directory.
+
+> **Note:** `npx` will download the package to a temporary folder. It does **not** install it permanently in your project or globally.
 
 ### Options
 
@@ -53,6 +66,6 @@ When `include` is provided, only those paths are copied into the generated proje
 
 ## 📚 Documentation
 
-- CLI usage: `docs/cli.md`
-- Contributing & local dev: `docs/contributing.md`
-- Releases & automation: `docs/releases.md`
+- CLI usage: `docs/CLI.md`
+- Contributing & local dev: `docs/CONTRIBUTING.md`
+- Releases & automation: `docs/RELEASES.md`

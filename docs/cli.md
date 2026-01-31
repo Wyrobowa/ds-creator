@@ -2,13 +2,30 @@
 
 ## Quick Start
 
-Run with `npx` (no install needed):
+The fastest way to use `ds-creator` is with `npx`. This allows you to run the tool from any directory without installing it as a dependency in your project or globally.
 
-```bash
-npx ds-creator my-design-system
+### 📋 Prerequisites for `npx`
+
+Since this package is hosted on **GitHub Packages**, you must tell `npm` how to authenticate. Create or update your `~/.npmrc` (global) or `.npmrc` (project-local) with:
+
+```text
+@wyrobowa:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=YOUR_GITHUB_PAT
 ```
 
-If you omit the project name, the CLI will prompt you. It will create the project in your current directory.
+Replace `YOUR_GITHUB_PAT` with a [Personal Access Token](https://github.com/settings/tokens) that has `read:packages` scope.
+
+### Running the Command
+
+```bash
+# Run and be prompted for a name
+npx @wyrobowa/ds-creator
+
+# Run with a specific name
+npx @wyrobowa/ds-creator my-design-system
+```
+
+> **Important:** `npx` will download the latest version of `@wyrobowa/ds-creator` and its dependencies to a temporary cache. It does not "install" it into your current project's `package.json`.
 
 ### Options
 
