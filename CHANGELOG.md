@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.7](https://github.com/aniawyroba/ds-creator/compare/v0.0.6...v0.0.7) (2026-01-31)
+
+### Features
+
+- update scopes and publishing to npm ([b6f4bbe](https://github.com/aniawyroba/ds-creator/commit/b6f4bbed5ed449c62d0dce23658f745a54bf534a))
+
 ### [0.0.6](https://github.com/aniawyroba/ds-creator/compare/v0.0.5...v0.0.6) (2026-01-31)
 
 ### Bug Fixes
