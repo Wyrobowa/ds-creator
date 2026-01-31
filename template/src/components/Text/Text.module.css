@@ -1,0 +1,126 @@
+.root {
+  margin: 0;
+  font-family: var(--ds-font-family-base);
+  line-height: var(--ds-line-height-base);
+  color: inherit;
+}
+
+/* Variants */
+.h1 {
+  font-size: var(--ds-font-size-2xl);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-line-height-tight);
+}
+
+.h2 {
+  font-size: var(--ds-font-size-xl);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-line-height-tight);
+}
+
+.h3 {
+  font-size: var(--ds-font-size-lg);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-line-height-tight);
+}
+
+.h4 {
+  font-size: var(--ds-font-size-base);
+  font-weight: var(--ds-font-weight-bold);
+}
+
+.h5 {
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-bold);
+}
+
+.h6 {
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-bold);
+}
+
+.body-lg {
+  font-size: var(--ds-font-size-lg);
+}
+
+.body-md {
+  font-size: var(--ds-font-size-base);
+}
+
+.body-sm {
+  font-size: var(--ds-font-size-sm);
+}
+
+.label {
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.code {
+  font-family: var(--ds-font-family-mono);
+  font-size: 0.9em;
+  background-color: var(--ds-surface-1);
+  padding: 0.2em 0.4em;
+  border-radius: var(--ds-radius-sm);
+}
+
+/* Alignments */
+.left {
+  text-align: left;
+}
+.center {
+  text-align: center;
+}
+.right {
+  text-align: right;
+}
+.justify {
+  text-align: justify;
+}
+
+/* Weights */
+.regular {
+  font-weight: var(--ds-font-weight-regular);
+}
+.medium {
+  font-weight: var(--ds-font-weight-medium);
+}
+.bold {
+  font-weight: var(--ds-font-weight-bold);
+}
+
+/* Colors */
+.color-main {
+  color: var(--ds-text-1);
+}
+.color-subtle {
+  color: var(--ds-text-2);
+}
+.color-subtle {
+  color: var(--ds-text-2);
+}
+.color-on-brand {
+  color: var(--ds-text-on-brand);
+}
+.color-danger {
+  color: var(--ds-danger);
+}
+.color-success {
+  color: var(--ds-success);
+}
+.color-warning {
+  color: var(--ds-warning);
+}
+.color-info {
+  color: var(--ds-info);
+}
+
+/* Utils */
+.noWrap {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}

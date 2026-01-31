@@ -12,11 +12,7 @@ import { scaffoldProject } from './core/scaffoldProject.js';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as process from 'node:process';
-import { fileURLToPath } from 'node:url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const repoRoot = fs.realpathSync(path.resolve(__dirname, '..'));
 const cwd = fs.realpathSync(process.cwd());
 
 async function main() {
@@ -40,18 +36,15 @@ async function main() {
 
   const tokenUnit = await promptTokenUnit();
 
+  console.log(`\n🔍 Resolving template...`);
   const templateInfo = resolveTemplateInfo();
-  const isRepoRoot = cwd === repoRoot;
-  const baseDir = isRepoRoot ? path.join(repoRoot, 'output') : process.cwd();
-
-  if (isRepoRoot) {
-    fs.mkdirSync(baseDir, { recursive: true });
-  }
+  console.log(`   Using template from: ${templateInfo.templateDir}`);
+  const baseDir = cwd;
 
   // Loop until we have a usable target dir or user cancels
   while (true) {
     const targetDir = path.resolve(baseDir, projectName);
-    const displayPath = isRepoRoot ? path.join('output', projectName) : projectName;
+    const displayPath = projectName;
 
     // Headless safety: require --force
     if (fs.existsSync(targetDir) && !process.stdin.isTTY && !force) {

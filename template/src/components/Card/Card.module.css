@@ -1,0 +1,112 @@
+.root {
+  background-color: var(--ds-surface-0);
+  border-radius: var(--ds-radius-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.bordered {
+  border: 1px solid var(--ds-border-1);
+}
+
+/* Shadows */
+.shadowNone {
+  box-shadow: none;
+}
+.shadowSm {
+  box-shadow: var(--ds-shadow-sm);
+}
+.shadowMd {
+  box-shadow: var(--ds-shadow-md);
+}
+
+/* Border Colors */
+.borderColor-main {
+  border-color: var(--ds-border-1);
+}
+.borderColor-subtle {
+  border-color: var(--ds-border-2);
+}
+.borderColor-danger {
+  border-color: var(--ds-danger);
+}
+.borderColor-success {
+  border-color: var(--ds-success);
+}
+.borderColor-info {
+  border-color: var(--ds-info);
+}
+.borderColor-warning {
+  border-color: var(--ds-warning);
+}
+
+/* Background Color */
+.backgroundColor-none {
+  background-color: transparent;
+}
+.backgroundColor-subtle {
+  background-color: var(--ds-surface-1);
+}
+.backgroundColor-danger-subtle {
+  background-color: var(--ds-danger-subtle);
+}
+.backgroundColor-success-subtle {
+  background-color: var(--ds-success-subtle);
+}
+.backgroundColor-warning-subtle {
+  background-color: var(--ds-warning-subtle);
+}
+.backgroundColor-info-subtle {
+  background-color: var(--ds-info-subtle);
+}
+
+/* Paddings */
+.pNone {
+  padding: 0;
+}
+.pSm {
+  padding: var(--ds-space-4);
+}
+.pMd {
+  padding: var(--ds-space-6);
+}
+.pLg {
+  padding: var(--ds-space-8);
+}
+
+/* Subcomponents */
+.header {
+  padding-bottom: var(--ds-space-4);
+  border-bottom: 1px solid var(--ds-border-2);
+  margin-bottom: var(--ds-space-4);
+}
+
+.title {
+  font-family: var(--ds-font-family-base);
+  font-size: var(--ds-font-size-lg);
+  font-weight: var(--ds-font-weight-bold);
+  color: var(--ds-text-1);
+  margin: 0;
+}
+
+.subtitle {
+  font-family: var(--ds-font-family-base);
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-text-2);
+  margin: var(--ds-space-1) 0 0 0;
+}
+
+.content {
+  flex: 1;
+}
+
+.footer {
+  padding-top: var(--ds-space-4);
+  border-top: 1px solid var(--ds-border-2);
+  margin-top: var(--ds-space-4);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ds-space-3);
+}

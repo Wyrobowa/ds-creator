@@ -1,0 +1,38 @@
+.root {
+  background-color: var(--ds-surface-0);
+  border-bottom: 1px solid var(--ds-border-1);
+  padding: var(--ds-space-3) 0;
+  width: 100%;
+}
+
+.container {
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 0 var(--ds-space-4);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sideContainer {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+
+svg {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.title {
+  display: inline-block;
+  vertical-align: top;
+  font-weight: var(--ds-font-weight-bold);
+  font-size: var(--ds-font-size-lg);
+  line-height: var(--ds-line-height-tight);
+}
+
+.welcome {
+  font-size: var(--ds-font-size-sm);
+}

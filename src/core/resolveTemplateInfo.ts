@@ -1,7 +1,8 @@
-import { DEFAULT_TEMPLATE_PACKAGE, TEMPLATE_DIR_ENV, TEMPLATE_PACKAGE_ENV } from '../consts.js';
+import { DEFAULT_TEMPLATE_PACKAGE, TEMPLATE_PACKAGE_ENV } from '../consts.js';
 import * as fs from 'node:fs';
 import { createRequire } from 'node:module';
 import * as path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 type TemplateInfo = {
   templateDir: string;
@@ -19,15 +20,25 @@ function ensureTemplateHasPackageJson(templateDir: string) {
   return pkgPath;
 }
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const repoRoot = path.resolve(__dirname, '..', '..');
+
 export function resolveTemplateInfo(): TemplateInfo {
-  const envTemplateDir = process.env[TEMPLATE_DIR_ENV];
-  if (envTemplateDir) {
-    const resolvedDir = fs.realpathSync(envTemplateDir);
-    const packageJsonPath = ensureTemplateHasPackageJson(resolvedDir);
+  const isDev =
+    fs.existsSync(path.join(repoRoot, 'src')) && fs.existsSync(path.join(repoRoot, 'package.json'));
+
+  // Check for bundled template directory
+  const bundledTemplateDir = path.resolve(repoRoot, 'template');
+  if (
+    fs.existsSync(bundledTemplateDir) &&
+    fs.existsSync(path.join(bundledTemplateDir, 'package.json'))
+  ) {
+    const packageJsonPath = ensureTemplateHasPackageJson(bundledTemplateDir);
     return {
-      templateDir: resolvedDir,
+      templateDir: bundledTemplateDir,
       packageJsonPath,
-      packageRoot: resolvedDir,
+      packageRoot: bundledTemplateDir,
       packageName: null,
       resolvedFrom: 'dir',
     };
@@ -38,12 +49,19 @@ export function resolveTemplateInfo(): TemplateInfo {
 
   let packageJsonPath: string;
   try {
-    packageJsonPath = require.resolve(`${packageName}/package.json`);
+    packageJsonPath = require.resolve(`${packageName}/package.json`, {
+      paths: [repoRoot],
+    });
   } catch {
-    throw new Error(
-      `Template package "${packageName}" not found. Install it (e.g., npm install ${packageName}) ` +
-        `or set ${TEMPLATE_DIR_ENV} to a local template directory.`
-    );
+    let message = `Template source not found.`;
+
+    if (isDev) {
+      message += `\n\nIt looks like you are running in development mode. Please run:\n  npm run bundle-template\n\nto bundle the template into the "template/" directory.`;
+    } else {
+      message += `\n\nThe bundled "template/" directory is missing and the fallback package "${packageName}" is not installed.\n\nIf you are a user of "ds-creator", this might be a packaging error. Please report it.\nIf you are a contributor, please run "npm run bundle-template".`;
+    }
+
+    throw new Error(message);
   }
 
   const packageRoot = path.dirname(packageJsonPath);

@@ -1,0 +1,247 @@
+.root {
+  /* 1. Base Reset & Layout */
+  all: unset; /* Remove default browser styling */
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  gap: var(--ds-space-2);
+
+  /* 2. Typography & Shape */
+  font-family: var(--ds-font-family-base);
+  font-weight: var(--ds-font-weight-medium);
+  border-radius: var(--ds-radius-md);
+  text-align: center;
+  white-space: nowrap;
+
+  /* 3. Global Transitions */
+  transition:
+    background-color var(--ds-transition-fast),
+    color var(--ds-transition-fast),
+    border-color var(--ds-transition-fast),
+    box-shadow var(--ds-transition-fast),
+    transform var(--ds-transition-fast);
+}
+
+/* Size Mapping - 5 Size Scale */
+
+/* Extra Small: For tight UI like compact headers or tables */
+.xs {
+  height: var(--ds-space-6); /* 24px */
+  padding: 0 var(--ds-space-2);
+  font-size: var(--ds-font-size-xs);
+  gap: var(--ds-space-1);
+}
+
+/* Small: Standard secondary action size */
+.sm {
+  height: var(--ds-space-8); /* 32px */
+  padding: 0 var(--ds-space-3);
+  font-size: var(--ds-font-size-xs);
+}
+
+/* Medium: The default size for most UI */
+.md {
+  height: calc(var(--ds-space-4) * 2.5); /* 40px */
+  padding: 0 var(--ds-space-4);
+  font-size: var(--ds-font-size-sm);
+}
+
+/* Large: Primary page actions */
+.lg {
+  height: var(--ds-space-12); /* 48px */
+  padding: 0 var(--ds-space-6);
+  font-size: var(--ds-font-size-base);
+}
+
+/* Extra Large: Large hero sections or mobile-first primary buttons */
+.xl {
+  height: var(--ds-space-14); /* 56px */
+  padding: 0 var(--ds-space-8);
+  font-size: var(--ds-font-size-lg);
+  font-weight: var(--ds-font-weight-bold);
+}
+
+/* Variant Mapping ... */
+
+/* Solid: The main call to action */
+.solid {
+  background-color: var(--ds-neutral);
+  color: var(--ds-text-on-brand);
+}
+.solid:hover:not(:disabled) {
+  background-color: var(--ds-neutral-hover);
+}
+.solid:active:not(:disabled) {
+  background-color: var(--ds-neutral-active);
+  transform: translateY(0.0625rem);
+}
+
+.solid.success {
+  background-color: var(--ds-success);
+}
+.solid.success:hover:not(:disabled) {
+  background-color: var(--ds-success-hover);
+}
+.solid.success:active:not(:disabled) {
+  background-color: var(--ds-success-active);
+}
+
+.solid.warning {
+  background-color: var(--ds-warning);
+}
+.solid.warning:hover:not(:disabled) {
+  background-color: var(--ds-warning-hover);
+}
+.solid.warning:active:not(:disabled) {
+  background-color: var(--ds-warning-active);
+}
+
+.solid.danger {
+  background-color: var(--ds-danger);
+}
+.solid.danger:hover:not(:disabled) {
+  background-color: var(--ds-danger-hover);
+}
+.solid.danger:active:not(:disabled) {
+  background-color: var(--ds-danger-active);
+}
+
+.solid.info {
+  background-color: var(--ds-info);
+}
+.solid.info:hover:not(:disabled) {
+  background-color: var(--ds-info-hover);
+}
+.solid.info:active:not(:disabled) {
+  background-color: var(--ds-info-active);
+}
+
+/* Outline: Outline or subtle background */
+.outline {
+  background-color: transparent;
+  color: var(--ds-neutral);
+  border: 1px solid var(--ds-neutral);
+}
+.outline:hover:not(:disabled) {
+  background-color: var(--ds-neutral-hover);
+  color: var(--ds-text-on-brand);
+  border-color: var(--ds-neutral-hover);
+}
+.outline:active:not(:disabled) {
+  background-color: var(--ds-neutral-active);
+  color: var(--ds-text-on-brand);
+  border-color: var(--ds-neutral-active);
+}
+
+.outline.success {
+  color: var(--ds-success);
+  border-color: var(--ds-success);
+}
+.outline.success:hover:not(:disabled) {
+  background-color: var(--ds-success-hover);
+  border-color: var(--ds-success-hover);
+}
+.outline.success:active:not(:disabled) {
+  background-color: var(--ds-success-active);
+  border-color: var(--ds-success-active);
+}
+
+.outline.warning {
+  color: var(--ds-warning);
+  border-color: var(--ds-warning);
+}
+.outline.warning:hover:not(:disabled) {
+  background-color: var(--ds-warning-hover);
+  border-color: var(--ds-warning-hover);
+}
+.outline.warning:active:not(:disabled) {
+  background-color: var(--ds-warning-active);
+  border-color: var(--ds-warning-active);
+}
+
+.outline.danger {
+  color: var(--ds-danger);
+  border-color: var(--ds-danger);
+}
+.outline.danger:hover:not(:disabled) {
+  background-color: var(--ds-danger-hover);
+  border-color: var(--ds-danger-hover);
+}
+.outline.danger:active:not(:disabled) {
+  background-color: var(--ds-danger-active);
+  border-color: var(--ds-danger-active);
+}
+
+.outline.info {
+  color: var(--ds-info);
+  border-color: var(--ds-info);
+}
+.outline.info:hover:not(:disabled) {
+  background-color: var(--ds-info-hover);
+  border-color: var(--ds-info-hover);
+}
+.outline.info:active:not(:disabled) {
+  background-color: var(--ds-info-active);
+  border-color: var(--ds-info-active);
+}
+
+/* Subtle: Minimalist, used in toolbars */
+.subtle {
+  background-color: transparent;
+  color: var(--ds-neutral);
+}
+.subtle:hover:not(:disabled) {
+  background-color: var(--ds-surface-1);
+}
+.subtle:active:not(:disabled) {
+  background-color: var(--ds-surface-1);
+}
+
+.subtle.success {
+  color: var(--ds-success);
+}
+.subtle.success:hover:not(:disabled) {
+  background-color: var(--ds-success-subtle);
+}
+
+.subtle.warning {
+  color: var(--ds-warning);
+}
+.subtle.warning:hover:not(:disabled) {
+  background-color: var(--ds-warning-subtle);
+}
+
+.subtle.danger {
+  color: var(--ds-danger);
+}
+.subtle.danger:hover:not(:disabled) {
+  background-color: var(--ds-danger-subtle);
+}
+
+.subtle.info {
+  color: var(--ds-info);
+}
+.subtle.info:hover:not(:disabled) {
+  background-color: var(--ds-info-subtle);
+}
+
+/* --- Global States --- */
+.root:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--ds-ring-offset),
+    0 0 0 4px var(--ds-ring);
+}
+
+.root:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.8);
+}
+
+.fullWidth {
+  width: 100%;
+}

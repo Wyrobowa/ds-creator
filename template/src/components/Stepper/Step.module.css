@@ -1,0 +1,162 @@
+.step {
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-width: 0;
+}
+
+[data-orientation='horizontal'] .step {
+  flex: 1;
+}
+
+[data-orientation='vertical'] .step {
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.stepRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--stepper-gap);
+}
+
+[data-orientation='horizontal'] .stepRow {
+  min-width: 0;
+}
+
+.interactive {
+  all: unset;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--stepper-gap);
+}
+
+.interactive:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--ds-ring-offset),
+    0 0 0 4px var(--ds-ring);
+  border-radius: var(--ds-radius-md);
+}
+
+.interactive:disabled {
+  cursor: not-allowed;
+}
+
+.marker {
+  width: var(--stepper-marker-size);
+  height: var(--stepper-marker-size);
+  border-radius: var(--ds-radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--stepper-font-size);
+  font-weight: var(--ds-font-weight-medium);
+  border: 1px solid var(--ds-border-1);
+  background-color: var(--ds-surface-0);
+  color: var(--ds-text-2);
+  flex-shrink: 0;
+  transition:
+    background-color var(--ds-transition-fast),
+    color var(--ds-transition-fast),
+    border-color var(--ds-transition-fast);
+}
+
+.text {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--stepper-font-size);
+  font-weight: var(--ds-font-weight-medium);
+  color: var(--ds-text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.description {
+  font-size: var(--stepper-description-size);
+  color: var(--ds-text-2);
+  line-height: var(--ds-line-height-tight);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.connector {
+  background-color: var(--ds-border-1);
+  border-radius: var(--ds-radius-full);
+}
+
+[data-orientation='horizontal'] .connector {
+  height: 2px;
+  flex: 1;
+  margin-left: var(--ds-space-3);
+}
+
+[data-orientation='vertical'] .connector {
+  width: 2px;
+  height: var(--ds-space-8);
+  margin-left: calc(var(--stepper-marker-size) / 2 - 1px);
+  margin-top: var(--ds-space-2);
+}
+
+.completed .marker {
+  background-color: var(--ds-success);
+  border-color: var(--ds-success);
+  color: var(--ds-text-on-brand);
+}
+
+.completed .label {
+  color: var(--ds-text-1);
+}
+
+.connector-completed {
+  background-color: var(--ds-success);
+}
+
+.current .marker {
+  background-color: var(--ds-info-subtle);
+  border-color: var(--ds-info);
+  color: var(--ds-info);
+}
+
+.current .label {
+  color: var(--ds-text-1);
+}
+
+.connector-current {
+  background-color: var(--ds-info);
+}
+
+.error .marker {
+  background-color: var(--ds-danger);
+  border-color: var(--ds-danger);
+  color: var(--ds-text-on-brand);
+}
+
+.error .label {
+  color: var(--ds-danger);
+}
+
+.connector-error {
+  background-color: var(--ds-danger);
+}
+
+.upcoming .label {
+  color: var(--ds-text-2);
+}
+
+.disabled {
+  opacity: 0.5;
+}
+
+.disabled .interactive {
+  cursor: not-allowed;
+}

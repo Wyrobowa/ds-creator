@@ -1,0 +1,67 @@
+.wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+}
+
+.labelWrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.label {
+  font-family: var(--ds-font-family-base);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  color: var(--ds-text-1);
+}
+
+.percentage {
+  font-family: var(--ds-font-family-base);
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-text-2);
+}
+
+.progressRoot {
+  width: 100%;
+  background-color: var(--ds-surface-1);
+  border-radius: var(--ds-radius-full);
+  overflow: hidden;
+}
+
+.indicator {
+  height: 100%;
+  transition: width var(--ds-transition-base);
+}
+
+/* Sizes */
+.sm .progressRoot {
+  height: var(--ds-space-1);
+}
+
+.md .progressRoot {
+  height: var(--ds-space-2);
+}
+
+.lg .progressRoot {
+  height: var(--ds-space-3);
+}
+
+/* Intents */
+.info .indicator {
+  background-color: var(--ds-info);
+}
+
+.success .indicator {
+  background-color: var(--ds-success);
+}
+
+.warning .indicator {
+  background-color: var(--ds-warning);
+}
+
+.danger .indicator {
+  background-color: var(--ds-danger);
+}

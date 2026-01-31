@@ -1,0 +1,72 @@
+.root {
+  display: flex;
+  position: relative;
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border-radius: var(--ds-radius-md);
+  border-left: 0.25rem solid;
+  font-family: var(--ds-font-family-base);
+  gap: var(--ds-space-3);
+  box-shadow: var(--ds-shadow-sm);
+  max-width: 25rem;
+}
+
+.content {
+  flex: 1;
+}
+
+.title {
+  font-weight: var(--ds-font-weight-bold);
+  font-size: var(--ds-font-size-sm);
+  margin-bottom: var(--ds-space-1);
+}
+
+.message {
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-base);
+}
+
+.closeButton {
+  flex-shrink: 0;
+  margin-top: calc(var(--ds-space-1) * -1);
+  margin-right: calc(var(--ds-space-2) * -1);
+  padding: 0 !important;
+  width: var(--ds-space-6) !important;
+  height: var(--ds-space-6) !important;
+  min-width: unset !important;
+  opacity: 0.6;
+}
+
+.closeButton:hover {
+  opacity: 1;
+}
+
+/* Intents */
+.neutral {
+  background-color: var(--ds-surface-1);
+  border-color: var(--ds-neutral);
+  color: var(--ds-text-1);
+}
+
+.info {
+  background-color: var(--ds-info-subtle);
+  border-color: var(--ds-info);
+  color: var(--ds-info-active);
+}
+
+.success {
+  background-color: var(--ds-success-subtle);
+  border-color: var(--ds-success);
+  color: var(--ds-success-active);
+}
+
+.warning {
+  background-color: var(--ds-warning-subtle);
+  border-color: var(--ds-warning);
+  color: var(--ds-warning-active);
+}
+
+.danger {
+  background-color: var(--ds-danger-subtle);
+  border-color: var(--ds-danger);
+  color: var(--ds-danger-active);
+}

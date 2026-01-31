@@ -83,6 +83,7 @@ export async function scaffoldProject({
   const includeList = normalizeIncludeList(templateConfig.include);
 
   // Copy everything from template/
+  console.log(`\n⏳ Scaffolding project from template...`);
   await fse.copy(templateDir, targetDir, {
     filter: (src) => {
       const relativePath = path.relative(templateDir, src);
@@ -135,6 +136,8 @@ export async function scaffoldProject({
   delete pkg.author;
 
   await fs.promises.writeFile(pkgPath, JSON.stringify(pkg, null, 2) + '\n', 'utf8');
+
+  console.log(`✅ Project created at ${targetDir}`);
 
   // Patch README.md if it exists
   const readmePath = path.join(targetDir, 'README.md');

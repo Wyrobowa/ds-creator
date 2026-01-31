@@ -11,7 +11,6 @@ export function printHelp() {
     
     Environment:
       DS_TEMPLATE_PACKAGE    Template package to use (default: @wyrobowa/thales)
-      DS_TEMPLATE_DIR        Local template directory (overrides package)
 
     Examples:
       npx ds-creator

@@ -1,12 +1,11 @@
 export const DEFAULT_PROJECT_NAME = 'my-design-system';
 export const DEFAULT_TEMPLATE_PACKAGE = '@wyrobowa/thales';
 export const TEMPLATE_PACKAGE_ENV = 'DS_TEMPLATE_PACKAGE';
-export const TEMPLATE_DIR_ENV = 'DS_TEMPLATE_DIR';
 export const STORYBOOK_URL = 'http://localhost:6006';
 
 export const MESSAGES = {
   CANCELLED: '\nCancelled.',
-  SUCCESS: '\n✅ Done! \n You can find your design system in the "output" directory.',
+  SUCCESS: '\n✅ Done! \n Your design system is ready.',
   INSTALLING: 'Installing dependencies',
   STARTING_STORYBOOK: 'Starting Storybook',
   STORYBOOK_PROMPT:

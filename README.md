@@ -18,7 +18,7 @@ Run with `npx` (no install needed):
 npx ds-creator my-design-system
 ```
 
-If you omit the project name, the CLI will prompt you.
+If you omit the project name, the CLI will prompt you. It will create the project in your current directory.
 
 ### Options
 
@@ -29,19 +29,15 @@ If you omit the project name, the CLI will prompt you.
 ## 📦 What's Included?
 
 The generated design system matches whatever your template provides (components, tooling,
-tokens, docs, etc.).
+tokens, docs, etc.). By default it uses the `@wyrobowa/thales` template.
 
 ## 🔧 Template Sources
 
-By default, `ds-creator` uses the `@wyrobowa/thales` package as the template.
+By default, `ds-creator` comes with a bundled version of the `@wyrobowa/thales` template, allowing it to work out-of-the-box without extra downloads.
 
-You can override this with:
+You can override the template source with environment variables:
 
 - `DS_TEMPLATE_PACKAGE`: Use a different installed template package.
-- `DS_TEMPLATE_DIR`: Use a local template directory.
-
-Make sure the template package is installed in the environment where you run the CLI
-(e.g., `npm install @wyrobowa/thales`).
 
 Template packages can define an allowlist in `package.json`:
 
@@ -60,7 +56,3 @@ When `include` is provided, only those paths are copied into the generated proje
 - CLI usage: `docs/cli.md`
 - Contributing & local dev: `docs/contributing.md`
 - Releases & automation: `docs/releases.md`
-
-## 📄 License
-
-MIT

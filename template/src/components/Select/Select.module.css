@@ -1,0 +1,88 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+  width: 100%;
+}
+
+.label {
+  font-family: var(--ds-font-family-base);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  color: var(--ds-text-1);
+}
+
+.selectRoot {
+  box-sizing: border-box;
+  width: 100%;
+  font-family: var(--ds-font-family-base);
+  border: 1px solid var(--ds-border-1);
+  border-radius: var(--ds-radius-md);
+  background-color: var(--ds-surface-0);
+  color: var(--ds-text-1);
+  transition:
+    border-color var(--ds-transition-fast),
+    box-shadow var(--ds-transition-fast);
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--ds-space-3) center;
+  background-size: 1.25rem;
+}
+
+.selectRoot:focus {
+  outline: none;
+  border-color: var(--ds-ring);
+  box-shadow:
+    0 0 0 2px var(--ds-ring-offset),
+    0 0 0 4px var(--ds-ring);
+}
+
+.selectRoot:disabled {
+  background-color: var(--ds-surface-1);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Sizes */
+.sm {
+  height: var(--ds-space-8);
+  padding: 0 var(--ds-space-8) 0 var(--ds-space-3);
+  font-size: var(--ds-font-size-xs);
+  background-position: right var(--ds-space-2) center;
+}
+
+.md {
+  height: calc(var(--ds-space-4) * 2.5);
+  padding: 0 var(--ds-space-10) 0 var(--ds-space-4);
+  font-size: var(--ds-font-size-sm);
+  background-position: right var(--ds-space-3) center;
+}
+
+.lg {
+  height: var(--ds-space-12);
+  padding: 0 var(--ds-space-12) 0 var(--ds-space-5);
+  font-size: var(--ds-font-size-base);
+  background-position: right var(--ds-space-4) center;
+}
+
+/* Error state */
+.error {
+  border-color: var(--ds-danger);
+}
+
+.error:focus {
+  border-color: var(--ds-danger);
+  box-shadow: 0 0 0 0.125rem var(--ds-danger-subtle);
+}
+
+.helperText {
+  font-family: var(--ds-font-family-base);
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-text-2);
+}
+
+.helperText.errorText {
+  color: var(--ds-danger);
+}

@@ -1,0 +1,140 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+  font-family: var(--ds-font-family-base);
+  width: fit-content;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.label {
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  color: var(--ds-text-1);
+}
+
+.container {
+  position: relative;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  background-color: var(--ds-surface-0);
+  border: 1px solid var(--ds-border-1);
+  border-radius: var(--ds-radius-md);
+  font-size: var(--ds-font-size-base);
+  color: var(--ds-text-1);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.trigger:focus-visible {
+  outline: none;
+  border-color: var(--ds-info);
+  box-shadow: 
+    0 0 0 2px var(--ds-ring-offset),
+    0 0 0 4px var(--ds-ring);
+}
+
+.trigger:disabled {
+  background-color: var(--ds-surface-disabled);
+  color: var(--ds-text-disabled);
+  border-color: var(--ds-border-disabled);
+  cursor: not-allowed;
+}
+
+.error .trigger {
+  border-color: var(--ds-danger);
+}
+
+.sm .trigger {
+  padding: var(--ds-space-1) var(--ds-space-2);
+  font-size: var(--ds-font-size-xs);
+}
+
+.lg .trigger {
+  padding: var(--ds-space-3) var(--ds-space-4);
+  font-size: var(--ds-font-size-lg);
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.isOpen .icon {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  margin-top: var(--ds-space-1);
+  background-color: var(--ds-surface-0);
+  border: 1px solid var(--ds-border-1);
+  border-radius: var(--ds-radius-md);
+  box-shadow: var(--ds-shadow-lg);
+  max-height: 300px;
+  overflow-y: auto;
+  padding: var(--ds-space-1) 0;
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  padding: var(--ds-space-2) var(--ds-space-3);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  outline: none;
+}
+
+.optionFocused {
+  background-color: var(--ds-neutral-subtle);
+}
+
+.optionSelected {
+  background-color: var(--ds-info-subtle);
+  color: var(--ds-info);
+}
+
+.optionSelected.optionFocused {
+  background-color: var(--ds-info-subtle);
+  box-shadow: inset 0 0 0 1px var(--ds-info);
+}
+
+.optionDisabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.optionLabel {
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.optionDescription {
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-text-2);
+}
+
+.helperText {
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-text-2);
+}
+
+.errorText {
+  color: var(--ds-danger);
+}

@@ -6,8 +6,26 @@ import tseslint from 'typescript-eslint';
 import prettierConfig from 'eslint-config-prettier';
 
 export default defineConfig([
-  globalIgnores(['dist/**', 'node_modules/**', 'output/**', 'my-ds/**', '**/my-ds/**']),
+  globalIgnores([
+    'dist/**',
+    'node_modules/**',
+    'template/**',
+    'output/**',
+    '*.log',
+    '**/*.md',
+    '**/*.json',
+    '**/*.sh',
+  ]),
   prettierConfig,
+
+  {
+    files: ['**/*.{js,ts,mjs,cjs}'],
+    languageOptions: {
+      ecmaVersion: 2023,
+      sourceType: 'module',
+      globals: globals.node,
+    },
+  },
 
   {
     files: ['src/**/*.ts'],
@@ -37,7 +55,6 @@ export default defineConfig([
       'no-console': 'off',
     },
   },
-
   {
     files: ['src/**/*.{test,spec}.ts', 'src/tests/**/*.ts'],
     languageOptions: {

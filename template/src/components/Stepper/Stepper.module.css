@@ -1,0 +1,39 @@
+.root {
+  --stepper-marker-size: var(--ds-space-8);
+  --stepper-font-size: var(--ds-font-size-sm);
+  --stepper-description-size: var(--ds-font-size-xs);
+  --stepper-gap: var(--ds-space-3);
+
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: var(--ds-font-family-base);
+  color: var(--ds-text-1);
+}
+
+.sm {
+  --stepper-marker-size: var(--ds-space-6);
+  --stepper-font-size: var(--ds-font-size-xs);
+  --stepper-description-size: var(--ds-font-size-xs);
+  --stepper-gap: var(--ds-space-2);
+}
+
+.lg {
+  --stepper-marker-size: var(--ds-space-10);
+  --stepper-font-size: var(--ds-font-size-base);
+  --stepper-description-size: var(--ds-font-size-sm);
+  --stepper-gap: var(--ds-space-4);
+}
+
+.horizontal {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--ds-space-3);
+}
+
+.vertical {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-space-4);
+}

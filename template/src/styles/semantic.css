@@ -1,0 +1,56 @@
+:root {
+  /* Surfaces */
+  --ds-surface-0: var(--ds-ref-surface-0);
+  --ds-surface-1: var(--ds-ref-surface-1);
+  --ds-surface-2: var(--ds-ref-surface-2);
+
+  /* Text */
+  --ds-text-1: var(--ds-ref-text-1);
+  --ds-text-2: var(--ds-ref-text-2);
+  --ds-text-on-brand: var(--ds-ref-text-on-brand);
+  --ds-text-disabled: var(--ds-ref-text-disabled);
+
+  /* Borders */
+  --ds-border-1: var(--ds-ref-border-1);
+  --ds-border-2: var(--ds-ref-border-2);
+  --ds-border-disabled: var(--ds-ref-border-disabled);
+
+  /* Focus */
+  --ds-ring: var(--ds-ref-ring);
+  --ds-ring-offset: var(--ds-ref-ring-offset);
+
+  /* Intents */
+  --ds-info: var(--ds-ref-info);
+  --ds-success: var(--ds-ref-success);
+  --ds-warning: var(--ds-ref-warning);
+  --ds-danger: var(--ds-ref-danger);
+  --ds-neutral: var(--ds-ref-neutral);
+
+  --ds-info-hover: var(--ds-ref-info-hover);
+  --ds-info-active: var(--ds-ref-info-active);
+  --ds-info-subtle: var(--ds-ref-info-subtle);
+
+  --ds-success-hover: var(--ds-ref-success-hover);
+  --ds-success-active: var(--ds-ref-success-active);
+  --ds-success-subtle: var(--ds-ref-success-subtle);
+
+  --ds-warning-hover: var(--ds-ref-warning-hover);
+  --ds-warning-active: var(--ds-ref-warning-active);
+  --ds-warning-subtle: var(--ds-ref-warning-subtle);
+
+  --ds-danger-hover: var(--ds-ref-danger-hover);
+  --ds-danger-active: var(--ds-ref-danger-active);
+  --ds-danger-subtle: var(--ds-ref-danger-subtle);
+
+  --ds-neutral-hover: var(--ds-ref-neutral-hover);
+  --ds-neutral-active: var(--ds-ref-neutral-active);
+  --ds-neutral-subtle: var(--ds-ref-neutral-subtle);
+
+  /* Convenience defaults */
+  --ds-border-default: var(--ds-border-1);
+  --ds-surface-disabled: var(--ds-ref-surface-disabled);
+
+  /* Skeleton */
+  --ds-skeleton: var(--ds-ref-skeleton);
+  --ds-skeleton-highlight: var(--ds-ref-skeleton-highlight);
+}
