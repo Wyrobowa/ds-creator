@@ -17,7 +17,7 @@ The project uses a single **Main Workflow** that handles verification for the CL
     - You push the tag, then GitHub Actions creates a GitHub Release.
 3.  **Publish to npm**: Publish the package to the public npm registry:
     - Ensure you're logged in: `npm login`
-    - `npm publish --access public`
+    - `npm publish --access public --registry https://registry.npmjs.org`
 
 ### Manual Releases (for overrides or pre-releases)
 
@@ -29,10 +29,10 @@ Use these to specify a version bump (e.g., `major`) or create pre-releases (alph
 # Standard patch/minor/major
 npm run release
 git push --follow-tags
-npm publish --access public
+npm publish --access public --registry https://registry.npmjs.org
 
 # Pre-release (alpha/beta)
 npm run release -- --prerelease alpha
 git push --follow-tags
-npm publish --access public --tag alpha
+npm publish --access public --tag alpha --registry https://registry.npmjs.org
 ```
