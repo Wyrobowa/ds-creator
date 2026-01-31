@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### [0.0.4](https://github.com/aniawyroba/ds-creator/compare/v0.0.3...v0.0.4) (2026-01-31)
 
+### Bug Fixes
+
+- release process ([dc1887f](https://github.com/aniawyroba/ds-creator/commit/dc1887fb968ee39c71f75ca5ccf993defa2d7c44))
+
 ### [0.0.3](https://github.com/aniawyroba/ds-creator/compare/v0.0.2...v0.0.3) (2026-01-31)
 
 ### 0.0.2 (2026-01-31)

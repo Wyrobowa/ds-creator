@@ -11,7 +11,9 @@
   },
   "type": "module",
   "main": "dist/index.js",
-  "bin": "dist/index.js",
+  "bin": {
+    "ds-creator": "dist/index.js"
+  },
   "engines": {
     "node": ">=18.0.0"
   },
