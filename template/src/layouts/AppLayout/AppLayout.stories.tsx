@@ -14,7 +14,7 @@ const meta = {
     layout: 'fullscreen',
   },
   args: {
-    headerTitle: 'Thales',
+    headerTitle: 'Tharaday',
     onLogin: fn(),
     onLogout: fn(),
     onCreateAccount: fn(),

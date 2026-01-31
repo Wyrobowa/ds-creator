@@ -1,6 +1,6 @@
-# Thales Design System
+# Tharaday Design System
 
-Welcome to the Thales design system! This project was created to help you build and maintain a consistent UI library.
+Welcome to the Tharaday design system! This project was created to help you build and maintain a consistent UI library.
 
 ## Quick Start
 
@@ -16,9 +16,9 @@ Storybook is available at http://localhost:6006.
 Import the styles once at your app root and use the components.
 
 ```tsx
-import '@wyrobowa/thales/styles.css';
+import 'tharaday/styles.css';
 
-import { Button } from '@wyrobowa/thales';
+import { Button } from 'tharaday';
 
 export function Example() {
   return <Button>Click me</Button>;
@@ -48,11 +48,11 @@ export function Example() {
 
 ## Styling
 
-The Thales design system uses CSS Modules and CSS Variables for styling.
+The Tharaday design system uses CSS Modules and CSS Variables for styling.
 
 ## Available Scripts
 
-- `npm run build` - Build the Thales design system for production (outputs to `dist/`)
+- `npm run build` - Build the Tharaday design system for production (outputs to `dist/`)
 - `npm run build-storybook` - Build static Storybook site
 - `npm run storybook` - Start Storybook
 - `npm run lint` - Run ESLint
@@ -65,3 +65,9 @@ The Thales design system uses CSS Modules and CSS Variables for styling.
 - `npm run release:patch` - Release a patch version
 - `npm run release:minor` - Release a minor version
 - `npm run release:major` - Release a major version
+- `npm run publish:npm` - Publish to npmjs (bypasses local .npmrc)
+
+## Git Hooks
+
+Husky runs on install and enforces a pre-commit hook that runs `npm run lint` and
+`npm run format`. Use `npm run format:fix` to resolve formatting issues locally.

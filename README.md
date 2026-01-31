@@ -1,7 +1,7 @@
 # Design System Creator (ds-creator)
 
 `ds-creator` is a CLI tool for creating a modern, production-ready Design System in seconds.
-It scaffolds a new project from a template package (default: `@wyrobowa/thales`) or a local template
+It scaffolds a new project from a template package (default: `tharaday`) or a local template
 directory, so you can focus on building components instead of setting up tooling.
 
 ## 🌟 Features
@@ -42,11 +42,11 @@ If you omit the project name, the CLI will prompt you. It will create the projec
 ## 📦 What's Included?
 
 The generated design system matches whatever your template provides (components, tooling,
-tokens, docs, etc.). By default it uses the `@wyrobowa/thales` template.
+tokens, docs, etc.). By default it uses the `tharaday` template.
 
 ## 🔧 Template Sources
 
-By default, `ds-creator` comes with a bundled version of the `@wyrobowa/thales` template, allowing it to work out-of-the-box without extra downloads.
+By default, `ds-creator` comes with a bundled version of the `tharaday` template, allowing it to work out-of-the-box without extra downloads.
 
 You can override the template source with environment variables:
 

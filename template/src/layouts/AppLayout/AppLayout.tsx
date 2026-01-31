@@ -11,7 +11,7 @@ import { NavBar } from '../../components/NavBar/NavBar.tsx';
  */
 export const AppLayout = ({
   headerLogo,
-  headerTitle = 'Thales',
+  headerTitle = 'Tharaday',
   user,
   navItems,
   activeNavId,

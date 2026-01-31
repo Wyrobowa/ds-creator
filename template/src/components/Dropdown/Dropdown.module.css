@@ -39,7 +39,7 @@
 .trigger:focus-visible {
   outline: none;
   border-color: var(--ds-info);
-  box-shadow: 
+  box-shadow:
     0 0 0 2px var(--ds-ring-offset),
     0 0 0 4px var(--ds-ring);
 }

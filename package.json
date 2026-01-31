@@ -34,6 +34,7 @@
     "test:watch": "vitest",
     "release": "npm run lint && npm run build && npm test && npm run release:internal",
     "release:internal": "standard-version",
+    "publish:npm": "npm publish --access public --registry https://registry.npmjs.org --userconfig /dev/null",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -51,7 +52,6 @@
     "@types/fs-extra": "^11.0.4",
     "@types/prompts": "^2.4.9",
     "@types/react": "^19.2.10",
-    "@wyrobowa/thales": "latest",
     "eslint": "^9.39.2",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-import": "^2.32.0",
@@ -61,6 +61,7 @@
     "prettier": "^3.8.0",
     "standard-version": "^9.5.0",
     "tsx": "^4.21.0",
+    "tharaday": "latest",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.54.0",
     "vitest": "^4.0.17"

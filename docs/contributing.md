@@ -11,7 +11,7 @@
 npm install
 ```
 
-Note: `@wyrobowa/thales` is only required if you want to bundle the default template from GitHub Packages. This repo includes a `.npmrc` that maps the `@wyrobowa` scope to GitHub Packages, so you'll need a valid GitHub Packages token to install it.
+Note: `tharaday` is only required if you want to bundle the default template from npmjs.
 
 ## Scripts
 
@@ -31,7 +31,7 @@ By default, the project uses the template bundled in the `template/` directory.
 
 To ensure your local `template/` directory is up to date:
 
-1. Ensure a template source is available by installing `@wyrobowa/thales` manually: `npm install @wyrobowa/thales --no-save`.
+1. Ensure a template source is available by installing `tharaday` manually: `npm install tharaday --no-save`.
 2. Run `npm run bundle-template`.
 3. Run `npm run dev -- your-project-name`.
 

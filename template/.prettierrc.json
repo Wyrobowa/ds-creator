@@ -6,6 +6,5 @@
   "trailingComma": "es5",
   "printWidth": 100,
   "arrowParens": "always",
-  "endOfLine": "lf",
-  "newline-before-return": "error"
+  "endOfLine": "lf"
 }

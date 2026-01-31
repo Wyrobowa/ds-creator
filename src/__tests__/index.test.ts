@@ -18,8 +18,8 @@ function readJson(filePath: string) {
 
 beforeAll(async () => {
   // Ensure template/ exists and is valid so build doesn't fail
-  // Also mock the source package in node_modules since it's private
-  const mockPkgDir = path.join(repoRoot, 'node_modules', '@wyrobowa', 'thales');
+  // Also mock the source package in node_modules
+  const mockPkgDir = path.join(repoRoot, 'node_modules', 'tharaday');
   const createdMock = !fs.existsSync(mockPkgDir);
 
   if (createdMock) {
@@ -27,7 +27,7 @@ beforeAll(async () => {
     fs.writeFileSync(
       path.join(mockPkgDir, 'package.json'),
       JSON.stringify({
-        name: '@wyrobowa/thales',
+        name: 'tharaday',
         version: '1.0.0',
         main: 'index.js',
         dsCreator: { include: ['package.json'] },
@@ -77,7 +77,7 @@ describe('ds-creator CLI', () => {
     // Use fse to copy if needed, but here we can just create a minimal package.json
     fs.writeFileSync(
       path.join(repoTemplateDir, 'package.json'),
-      JSON.stringify({ name: 'thales-template', version: '2.3.4' })
+      JSON.stringify({ name: 'tharaday-template', version: '2.3.4' })
     );
 
     try {
@@ -113,7 +113,7 @@ describe('ds-creator CLI', () => {
     fs.mkdirSync(repoTemplateDir, { recursive: true });
     fs.writeFileSync(
       path.join(repoTemplateDir, 'package.json'),
-      JSON.stringify({ name: 'thales-template', version: '1.0.0' })
+      JSON.stringify({ name: 'tharaday-template', version: '1.0.0' })
     );
 
     const junkNodeModules = path.join(repoTemplateDir, 'node_modules', '.junk-test-marker');
@@ -155,7 +155,7 @@ describe('ds-creator CLI', () => {
     fs.mkdirSync(repoTemplateDir, { recursive: true });
     fs.writeFileSync(
       path.join(repoTemplateDir, 'package.json'),
-      JSON.stringify({ name: 'thales-template', version: '1.0.0' })
+      JSON.stringify({ name: 'tharaday-template', version: '1.0.0' })
     );
 
     try {

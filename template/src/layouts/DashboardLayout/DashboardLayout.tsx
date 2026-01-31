@@ -4,7 +4,7 @@ import { Header } from '../../components/Header/Header.tsx';
 
 export const DashboardLayout = ({
   headerLogo,
-  headerTitle = 'Thales',
+  headerTitle = 'Tharaday',
   breadcrumbs,
   actions,
   stats,

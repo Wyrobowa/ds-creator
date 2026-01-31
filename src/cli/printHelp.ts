@@ -10,7 +10,7 @@ export function printHelp() {
       -h, --help             Show help
     
     Environment:
-      DS_TEMPLATE_PACKAGE    Template package to use (default: @wyrobowa/thales)
+      DS_TEMPLATE_PACKAGE    Template package to use (default: tharaday)
 
     Examples:
       npx @wyrobowa/ds-creator

@@ -28,7 +28,7 @@ By default, the CLI creates the new design system in your current working direct
 
 ## Template Sources
 
-By default, the CLI uses the bundled `@wyrobowa/thales` template. This means it works offline and without needing to authenticate with private registries for basic usage.
+By default, the CLI uses the bundled `tharaday` template. This means it works offline and without needing to authenticate with private registries for basic usage.
 
 You can override the source using environment variables:
 

@@ -72,8 +72,8 @@ function getTemplateSource() {
     return envSource;
   }
 
-  // Fallback to @wyrobowa/thales
-  return resolveTemplateSourceFromPackage('@wyrobowa/thales');
+  // Fallback to tharaday
+  return resolveTemplateSourceFromPackage('tharaday');
 }
 
 function bundle() {
