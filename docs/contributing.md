@@ -11,7 +11,7 @@
 npm install
 ```
 
-Note: `@wyrobowa/thales` is only required if you want to bundle the default template from GitHub Packages.
+Note: `@wyrobowa/thales` is only required if you want to bundle the default template from GitHub Packages. This repo includes a `.npmrc` that maps the `@wyrobowa` scope to GitHub Packages, so you'll need a valid GitHub Packages token to install it.
 
 ## Scripts
 

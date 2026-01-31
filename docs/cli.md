@@ -4,17 +4,6 @@
 
 The fastest way to use `ds-creator` is with `npx`. This allows you to run the tool from any directory without installing it as a dependency in your project or globally.
 
-### 📋 Prerequisites for `npx`
-
-Since this package is hosted on **GitHub Packages**, you must tell `npm` how to authenticate. Create or update your `~/.npmrc` (global) or `.npmrc` (project-local) with:
-
-```text
-@wyrobowa:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=YOUR_GITHUB_PAT
-```
-
-Replace `YOUR_GITHUB_PAT` with a [Personal Access Token](https://github.com/settings/tokens) that has `read:packages` scope.
-
 ### Running the Command
 
 ```bash
