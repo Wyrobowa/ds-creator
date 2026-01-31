@@ -1,0 +1,9 @@
+# Changelog
+
+All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
+
+### 0.0.2 (2026-01-31)
+
+### Features
+
+- update cli usage and handling template ([f4a9278](https://github.com/aniawyroba/ds-creator/commit/f4a92788f2be7943d59bfa6fd44ad4a8097ddb38))
