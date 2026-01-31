@@ -2,32 +2,32 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
-### [0.0.7](https://github.com/aniawyroba/ds-creator/compare/v0.0.6...v0.0.7) (2026-01-31)
+### [0.0.7](https://github.com/wyrobowa/ds-creator/compare/v0.0.6...v0.0.7) (2026-01-31)
 
 ### Features
 
-- update scopes and publishing to npm ([b6f4bbe](https://github.com/aniawyroba/ds-creator/commit/b6f4bbed5ed449c62d0dce23658f745a54bf534a))
+- update scopes and publishing to npm ([b6f4bbe](https://github.com/wyrobowa/ds-creator/commit/b6f4bbed5ed449c62d0dce23658f745a54bf534a))
 
-### [0.0.6](https://github.com/aniawyroba/ds-creator/compare/v0.0.5...v0.0.6) (2026-01-31)
-
-### Bug Fixes
-
-- npm publishing process with setting npm registry ([6d77a2e](https://github.com/aniawyroba/ds-creator/commit/6d77a2ea5137f7ef50406fe0be5bc424d7244175))
-
-### [0.0.5](https://github.com/aniawyroba/ds-creator/compare/v0.0.3...v0.0.5) (2026-01-31)
+### [0.0.6](https://github.com/wyrobowa/ds-creator/compare/v0.0.5...v0.0.6) (2026-01-31)
 
 ### Bug Fixes
 
-- npm publishing process ([9e90bdd](https://github.com/aniawyroba/ds-creator/commit/9e90bdd1cf824169f07590f41ed715c41d489144))
-- release process ([2334d95](https://github.com/aniawyroba/ds-creator/commit/2334d9561fccf5e526faff806bc2166354a990a9))
+- npm publishing process with setting npm registry ([6d77a2e](https://github.com/wyrobowa/ds-creator/commit/6d77a2ea5137f7ef50406fe0be5bc424d7244175))
 
-## [0.0.4](https://github.com/aniawyroba/ds-creator/compare/v0.0.3...v0.0.4) (2026-01-31)
+### [0.0.5](https://github.com/wyrobowa/ds-creator/compare/v0.0.3...v0.0.5) (2026-01-31)
 
 ### Bug Fixes
 
-- release process ([dc1887f](https://github.com/aniawyroba/ds-creator/commit/dc1887fb968ee39c71f75ca5ccf993defa2d7c44))
+- npm publishing process ([9e90bdd](https://github.com/wyrobowa/ds-creator/commit/9e90bdd1cf824169f07590f41ed715c41d489144))
+- release process ([2334d95](https://github.com/wyrobowa/ds-creator/commit/2334d9561fccf5e526faff806bc2166354a990a9))
 
-## [0.0.3](https://github.com/aniawyroba/ds-creator/compare/v0.0.2...v0.0.3) (2026-01-31)
+## [0.0.4](https://github.com/wyrobowa/ds-creator/compare/v0.0.3...v0.0.4) (2026-01-31)
+
+### Bug Fixes
+
+- release process ([dc1887f](https://github.com/wyrobowa/ds-creator/commit/dc1887fb968ee39c71f75ca5ccf993defa2d7c44))
+
+## [0.0.3](https://github.com/wyrobowa/ds-creator/compare/v0.0.2...v0.0.3) (2026-01-31)
 
 ### Chores
 
@@ -37,4 +37,4 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### Features
 
-- update cli usage and handling template ([f4a9278](https://github.com/aniawyroba/ds-creator/commit/f4a92788f2be7943d59bfa6fd44ad4a8097ddb38))
+- update cli usage and handling template ([f4a9278](https://github.com/wyrobowa/ds-creator/commit/f4a92788f2be7943d59bfa6fd44ad4a8097ddb38))
