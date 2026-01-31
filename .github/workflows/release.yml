@@ -52,10 +52,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Publish to npmjs
+      - name: Configure npmjs registry for publish
         if: steps.npm_version.outputs.exists != 'true'
         run: |
           npm config set registry https://registry.npmjs.org
-          npm publish --access public --registry https://registry.npmjs.org
+          npm config set @wyrobowa:registry https://registry.npmjs.org
+
+      - name: Publish to npmjs
+        if: steps.npm_version.outputs.exists != 'true'
+        run: npm publish --access public --registry https://registry.npmjs.org
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
