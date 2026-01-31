@@ -11,6 +11,6 @@ describe('printHelp', () => {
     printHelp();
     expect(console.log).toHaveBeenCalledWith(expect.stringContaining('Usage:'));
     expect(console.log).toHaveBeenCalledWith(expect.stringContaining('Options:'));
-    expect(console.log).toHaveBeenCalledWith(expect.stringContaining('npx @wyrobowa/ds-creator'));
+    expect(console.log).toHaveBeenCalledWith(expect.stringContaining('npx ds-creator'));
   });
 });

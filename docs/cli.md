@@ -8,13 +8,20 @@ The fastest way to use `ds-creator` is with `npx`. This allows you to run the to
 
 ```bash
 # Run and be prompted for a name
-npx @wyrobowa/ds-creator
+npx ds-creator
 
 # Run with a specific name
-npx @wyrobowa/ds-creator my-design-system
+npx ds-creator my-design-system
 ```
 
-> **Important:** `npx` will download the latest version of `@wyrobowa/ds-creator` and its dependencies to a temporary cache. It does not "install" it into your current project's `package.json`.
+> **Important:** `npx` will download the latest version of `ds-creator` and its dependencies to a temporary cache. It does not "install" it into your current project's `package.json`.
+
+### Install Globally
+
+```bash
+npm install -g ds-creator
+ds-creator my-design-system
+```
 
 ### Options
 
@@ -32,7 +39,7 @@ By default, the CLI uses the bundled `tharaday` template. This means it works of
 
 You can override the source using environment variables:
 
-- `DS_TEMPLATE_PACKAGE`: Use a different installed template package.
+- `DS_TEMPLATE_PACKAGE`: Use a different installed template package. (Default: `tharaday`)
 
 ## Template Allowlist
 

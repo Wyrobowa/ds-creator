@@ -3,7 +3,7 @@ import { DEFAULT_PROJECT_NAME } from '../consts.js';
 export function printHelp() {
   console.log(`
     Usage:
-      npx @wyrobowa/ds-creator [project-name] [options]
+      npx ds-creator [project-name] [options]
 
     Options:
       --force                Overwrite existing directory
@@ -13,8 +13,8 @@ export function printHelp() {
       DS_TEMPLATE_PACKAGE    Template package to use (default: tharaday)
 
     Examples:
-      npx @wyrobowa/ds-creator
-      npx @wyrobowa/ds-creator my-ds
-      npx @wyrobowa/ds-creator ${DEFAULT_PROJECT_NAME} --force
+      npx ds-creator
+      npx ds-creator my-ds
+      npx ds-creator ${DEFAULT_PROJECT_NAME} --force
   `);
 }
