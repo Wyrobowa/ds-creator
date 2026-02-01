@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.9](https://github.com/wyrobowa/ds-creator/compare/v0.0.8...v0.0.9) (2026-02-01)
+
+### Features
+
+- remove changing template source ([38d8664](https://github.com/wyrobowa/ds-creator/commit/38d8664c0271f992974c7b344e4c620b0b857603))
+
 ### [0.0.8](https://github.com/wyrobowa/ds-creator/compare/v0.0.7...v0.0.8) (2026-02-01)
 
 ### [0.0.7](https://github.com/wyrobowa/ds-creator/compare/v0.0.6...v0.0.7) (2026-01-31)
