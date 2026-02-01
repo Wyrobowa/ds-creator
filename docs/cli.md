@@ -31,7 +31,11 @@ ds-creator my-design-system
 
 ## Output Location
 
-By default, the CLI creates the new design system in your current working directory.
+The CLI creates the new design system in your current working directory.
+
+## Public Access
+
+The `ds-creator` package is published to the public npm registry. You do not need any special authentication or registry configuration to run the tool via `npx`.
 
 ## Template Sources
 
