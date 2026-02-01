@@ -9,15 +9,6 @@ const root = path.resolve(__dirname, '..');
 
 const templateDest = path.join(root, 'template');
 
-function resolveTemplateSourceFromEnv() {
-  const envPackage = process.env.DS_TEMPLATE_PACKAGE;
-  if (envPackage) {
-    return resolveTemplateSourceFromPackage(envPackage);
-  }
-
-  return null;
-}
-
 function resolveTemplateSourceFromPackage(packageName) {
   // 1. Try a direct path guess if it's in the immediate node_modules
   const directPath = path.join(root, 'node_modules', packageName);
@@ -67,11 +58,6 @@ function resolveTemplateSourceFromPackage(packageName) {
 }
 
 function getTemplateSource() {
-  const envSource = resolveTemplateSourceFromEnv();
-  if (envSource) {
-    return envSource;
-  }
-
   // Fallback to tharaday
   return resolveTemplateSourceFromPackage('tharaday');
 }

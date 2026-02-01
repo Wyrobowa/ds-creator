@@ -1,6 +1,5 @@
 export const DEFAULT_PROJECT_NAME = 'my-design-system';
 export const DEFAULT_TEMPLATE_PACKAGE = 'tharaday';
-export const TEMPLATE_PACKAGE_ENV = 'DS_TEMPLATE_PACKAGE';
 export const STORYBOOK_URL = 'http://localhost:6006';
 
 export const MESSAGES = {

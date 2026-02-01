@@ -46,10 +46,6 @@ tokens, docs, etc.). By default it uses the `tharaday` template.
 
 By default, `ds-creator` comes with a bundled version of the `tharaday` template, allowing it to work out-of-the-box without extra downloads.
 
-You can override the template source with environment variables:
-
-- `DS_TEMPLATE_PACKAGE`: Use a different installed template package.
-
 Template packages can define an allowlist in `package.json`:
 
 ```json

@@ -10,7 +10,6 @@ export function printHelp() {
       -h, --help             Show help
     
     Environment:
-      DS_TEMPLATE_PACKAGE    Template package to use (default: tharaday)
 
     Examples:
       npx ds-creator

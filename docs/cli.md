@@ -41,10 +41,6 @@ The `ds-creator` package is published to the public npm registry. You do not nee
 
 By default, the CLI uses the bundled `tharaday` template. This means it works offline and without needing to authenticate with private registries for basic usage.
 
-You can override the source using environment variables:
-
-- `DS_TEMPLATE_PACKAGE`: Use a different installed template package. (Default: `tharaday`)
-
 ## Template Allowlist
 
 Template packages can define an allowlist in their `package.json`:

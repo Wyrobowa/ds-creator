@@ -1,4 +1,4 @@
-import { DEFAULT_TEMPLATE_PACKAGE, TEMPLATE_PACKAGE_ENV } from '../consts.js';
+import { DEFAULT_TEMPLATE_PACKAGE } from '../consts.js';
 import * as fs from 'node:fs';
 import { createRequire } from 'node:module';
 import * as path from 'node:path';
@@ -44,7 +44,7 @@ export function resolveTemplateInfo(): TemplateInfo {
     };
   }
 
-  const packageName = process.env[TEMPLATE_PACKAGE_ENV] ?? DEFAULT_TEMPLATE_PACKAGE;
+  const packageName = DEFAULT_TEMPLATE_PACKAGE;
   const require = createRequire(import.meta.url);
 
   let packageJsonPath: string;
