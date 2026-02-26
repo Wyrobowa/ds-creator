@@ -8,6 +8,89 @@ const __dirname = path.dirname(__filename);
 const root = path.resolve(__dirname, '..');
 
 const templateDest = path.join(root, 'template');
+const bundledReadmeSource = path.join(root, 'scripts', 'template-readme.md');
+const ALLOWED_THEME_FILES = new Set(['light.css', 'dark.css']);
+const RELEASE_SCRIPT_PATTERN = /^release(?::|$)/;
+const PUBLISH_SCRIPT_PATTERN = /^publish(?::|$)/;
+
+function stripReleaseMetadata(pkg) {
+  if (pkg && typeof pkg === 'object') {
+    if (pkg.scripts && typeof pkg.scripts === 'object') {
+      const nextScripts = Object.fromEntries(
+        Object.entries(pkg.scripts).filter(
+          ([key]) => !RELEASE_SCRIPT_PATTERN.test(key) && !PUBLISH_SCRIPT_PATTERN.test(key)
+        )
+      );
+      pkg.scripts = nextScripts;
+    }
+
+    if (pkg.publishConfig) {
+      delete pkg.publishConfig;
+    }
+
+    if (pkg.devDependencies && typeof pkg.devDependencies === 'object') {
+      const { ['standard-version']: _removed, ...rest } = pkg.devDependencies;
+      pkg.devDependencies = rest;
+    }
+
+    if (Array.isArray(pkg.files)) {
+      pkg.files = pkg.files.filter((entry) => entry !== '.versionrc.json');
+    }
+  }
+}
+
+function pruneThemesAndTokens(templateRoot) {
+  const stylesDir = path.join(templateRoot, 'src', 'styles');
+  const themesDir = path.join(stylesDir, 'themes');
+
+  if (fs.existsSync(themesDir)) {
+    const entries = fs.readdirSync(themesDir);
+    for (const entry of entries) {
+      if (!ALLOWED_THEME_FILES.has(entry)) {
+        fs.rmSync(path.join(themesDir, entry), { force: true });
+      }
+    }
+  }
+
+  const dsPath = path.join(stylesDir, 'ds.css');
+  if (fs.existsSync(dsPath)) {
+    const raw = fs.readFileSync(dsPath, 'utf8');
+    const next = raw
+      .split('\n')
+      .filter((line) => {
+        const match = line.match(/^@import\s+['"]themes\/(.+?)['"];\s*$/);
+        if (!match) {
+          return true;
+        }
+        return ALLOWED_THEME_FILES.has(match[1]);
+      })
+      .join('\n');
+    if (next !== raw) {
+      fs.writeFileSync(dsPath, next, 'utf8');
+    }
+  }
+
+  const tokensPath = path.join(stylesDir, 'tokens.css');
+  if (fs.existsSync(tokensPath)) {
+    const raw = fs.readFileSync(tokensPath, 'utf8');
+    const next = raw
+      .split('\n')
+      .filter((line) => {
+        if (/--retro-|--sanzo-/i.test(line)) {
+          return false;
+        }
+        if (/retro|sanzo-152/i.test(line) && /\/\*/.test(line)) {
+          return false;
+        }
+        return true;
+      })
+      .join('\n')
+      .replace(/\n{3,}/g, '\n\n');
+    if (next !== raw) {
+      fs.writeFileSync(tokensPath, next, 'utf8');
+    }
+  }
+}
 
 function resolveTemplateSourceFromPackage(packageName) {
   // 1. Try a direct path guess if it's in the immediate node_modules
@@ -123,6 +206,21 @@ function bundle() {
       console.warn(`  Warning: ${item} not found in source, skipping.`);
     }
   }
+
+  if (fs.existsSync(bundledReadmeSource)) {
+    const readmeDest = path.join(templateDest, 'README.md');
+    fs.copyFileSync(bundledReadmeSource, readmeDest);
+    console.log('  Replaced README.md with ds-creator template README');
+  }
+
+  const bundledPkgPath = path.join(templateDest, 'package.json');
+  if (fs.existsSync(bundledPkgPath)) {
+    const bundledPkg = JSON.parse(fs.readFileSync(bundledPkgPath, 'utf8'));
+    stripReleaseMetadata(bundledPkg);
+    fs.writeFileSync(bundledPkgPath, JSON.stringify(bundledPkg, null, 2) + '\n', 'utf8');
+  }
+
+  pruneThemesAndTokens(templateDest);
 
   console.log('✅ Template bundled successfully!');
 }

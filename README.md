@@ -40,7 +40,7 @@ ds-creator my-design-system
 ## 📦 What's Included?
 
 The generated design system matches whatever your template provides (components, tooling,
-tokens, docs, etc.). By default it uses the `tharaday` template.
+tokens, etc.). By default it uses the `tharaday` template.
 
 ## 🔧 Template Sources
 

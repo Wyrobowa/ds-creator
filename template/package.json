@@ -1,11 +1,7 @@
 {
   "name": "tharaday",
-  "version": "0.1.1",
+  "version": "0.3.1",
   "author": "Ania Wyroba",
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/wyrobowa/tharaday.git"
@@ -47,7 +43,6 @@
     "vite.config.ts",
     "eslint.config.js",
     ".prettierrc.json",
-    ".versionrc.json",
     ".gitignore"
   ],
   "scripts": {
@@ -58,43 +53,46 @@
     "build-storybook": "storybook build",
     "format": "prettier . --check",
     "format:fix": "prettier . --write",
-    "release": "standard-version",
-    "release:alpha": "standard-version --prerelease alpha",
-    "release:beta": "standard-version --prerelease beta",
-    "release:major": "standard-version --release-as major",
-    "release:minor": "standard-version --release-as minor",
-    "release:patch": "standard-version --release-as patch",
-    "publish:npm": "npm publish --access public --registry https://registry.npmjs.org --userconfig /dev/null",
     "prepare": "husky"
   },
   "dependencies": {
     "clsx": "^2.1.1",
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3"
+    "react": "^19",
+    "react-dom": "^19"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.2",
-    "@storybook/addon-a11y": "^10.2.1",
-    "@storybook/react-vite": "^10.2.1",
-    "@types/node": "^25.1.0",
-    "@types/react": "^19.2.10",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^5.1.2",
-    "eslint": "^9.39.2",
+    "@eslint/js": "^10.0.1",
+    "@storybook/addon-a11y": "^10",
+    "@storybook/react-vite": "^10",
+    "@types/node": "^25.3.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5.1.4",
+    "eslint": "^10.0.2",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.0.1",
-    "eslint-plugin-react-refresh": "^0.4.26",
-    "eslint-plugin-storybook": "^10.2.1",
-    "globals": "^17.2.0",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "eslint-plugin-storybook": "^10",
+    "globals": "^17.3.0",
     "husky": "^9.1.7",
     "prettier": "^3.8.1",
-    "standard-version": "^9.5.0",
-    "storybook": "^10.2.1",
+    "storybook": "^10",
     "typescript": "~5.9.3",
-    "typescript-eslint": "^8.54.0",
+    "typescript-eslint": "^8.56.1",
     "vite": "^7.3.1",
     "vite-plugin-dts": "^4.5.4"
+  },
+  "overrides": {
+    "eslint-plugin-import": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-react": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-react-hooks": {
+      "eslint": "$eslint"
+    }
   }
 }

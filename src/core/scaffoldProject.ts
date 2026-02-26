@@ -23,6 +23,11 @@ const EXCLUDED_COPY_NAMES = new Set([
   '.idea',
 ]);
 
+const THARADAY_REGEX = /tharaday/i;
+const ALLOWED_THEME_FILES = new Set(['light.css', 'dark.css']);
+const RELEASE_SCRIPT_PATTERN = /^release(?::|$)/;
+const PUBLISH_SCRIPT_PATTERN = /^publish(?::|$)/;
+
 type TemplateConfig = {
   include?: string[];
 };
@@ -65,6 +70,104 @@ function readTemplateConfig(templatePackageJsonPath: string): TemplateConfig {
     return pkg.dsCreator ?? {};
   } catch {
     return {};
+  }
+}
+
+function valueContainsTharaday(value: unknown): boolean {
+  if (typeof value === 'string') {
+    return THARADAY_REGEX.test(value);
+  }
+
+  if (Array.isArray(value)) {
+    return value.some((entry) => valueContainsTharaday(entry));
+  }
+
+  if (value && typeof value === 'object') {
+    return Object.values(value).some((entry) => valueContainsTharaday(entry));
+  }
+
+  return false;
+}
+
+function stripReleaseMetadata(pkg: Record<string, unknown>) {
+  const scripts = pkg.scripts;
+  if (scripts && typeof scripts === 'object' && !Array.isArray(scripts)) {
+    const nextScripts = Object.fromEntries(
+      Object.entries(scripts).filter(
+        ([key]) => !RELEASE_SCRIPT_PATTERN.test(key) && !PUBLISH_SCRIPT_PATTERN.test(key)
+      )
+    );
+    pkg.scripts = nextScripts;
+  }
+
+  if ('publishConfig' in pkg) {
+    delete pkg.publishConfig;
+  }
+
+  const devDependencies = pkg.devDependencies;
+  if (devDependencies && typeof devDependencies === 'object' && !Array.isArray(devDependencies)) {
+    const { ['standard-version']: _removed, ...rest } = devDependencies as Record<string, unknown>;
+    pkg.devDependencies = rest;
+  }
+
+  const files = pkg.files;
+  if (Array.isArray(files)) {
+    pkg.files = files.filter((entry) => entry !== '.versionrc.json');
+  }
+}
+
+async function pruneThemesAndTokens(targetDir: string) {
+  const stylesDir = path.join(targetDir, 'src', 'styles');
+  const themesDir = path.join(stylesDir, 'themes');
+
+  if (fs.existsSync(themesDir)) {
+    const entries = await fs.promises.readdir(themesDir);
+    await Promise.all(
+      entries.map(async (entry) => {
+        if (!ALLOWED_THEME_FILES.has(entry)) {
+          await fs.promises.rm(path.join(themesDir, entry), { force: true });
+        }
+      })
+    );
+  }
+
+  const dsPath = path.join(stylesDir, 'ds.css');
+  if (fs.existsSync(dsPath)) {
+    const raw = await fs.promises.readFile(dsPath, 'utf8');
+    const next = raw
+      .split('\n')
+      .filter((line) => {
+        const match = line.match(/^@import\s+['"]themes\/(.+?)['"];\s*$/);
+        if (!match) {
+          return true;
+        }
+        return ALLOWED_THEME_FILES.has(match[1]);
+      })
+      .join('\n');
+    if (next !== raw) {
+      await fs.promises.writeFile(dsPath, next, 'utf8');
+    }
+  }
+
+  const tokensPath = path.join(stylesDir, 'tokens.css');
+  if (fs.existsSync(tokensPath)) {
+    const raw = await fs.promises.readFile(tokensPath, 'utf8');
+    const next = raw
+      .split('\n')
+      .filter((line) => {
+        if (/--retro-|--sanzo-/i.test(line)) {
+          return false;
+        }
+        if (/retro|sanzo-152/i.test(line) && /\/\*/.test(line)) {
+          return false;
+        }
+        return true;
+      })
+      .join('\n')
+      .replace(/\n{3,}/g, '\n\n');
+    if (next !== raw) {
+      await fs.promises.writeFile(tokensPath, next, 'utf8');
+    }
   }
 }
 
@@ -135,6 +238,20 @@ export async function scaffoldProject({
   pkg.version = initialVersion;
   delete pkg.author;
 
+  if (valueContainsTharaday(pkg.repository)) {
+    delete pkg.repository;
+  }
+
+  if (valueContainsTharaday(pkg.bugs)) {
+    delete pkg.bugs;
+  }
+
+  if (valueContainsTharaday(pkg.homepage)) {
+    delete pkg.homepage;
+  }
+
+  stripReleaseMetadata(pkg);
+
   await fs.promises.writeFile(pkgPath, JSON.stringify(pkg, null, 2) + '\n', 'utf8');
 
   console.log(`✅ Project created at ${targetDir}`);
@@ -146,6 +263,8 @@ export async function scaffoldProject({
     readme = readme.replace(/^# .*$/m, `# ${projectName}`);
     await fs.promises.writeFile(readmePath, readme, 'utf8');
   }
+
+  await pruneThemesAndTokens(targetDir);
 
   // Apply chosen unit to design tokens in the generated project
   await applyTokensUnit({ targetDir, unit: tokenUnit });

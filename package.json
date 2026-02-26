@@ -42,7 +42,7 @@
       "prettier --write"
     ],
     "*.{js,ts,tsx}": [
-      "eslint --fix"
+      "eslint --fix --no-config-lookup --config eslint.config.js"
     ]
   },
   "devDependencies": {

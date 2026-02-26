@@ -13,11 +13,11 @@ const meta = {
     },
     padding: {
       control: 'select',
-      options: [0, 1, 2, 3, 4, 6, 8, 12, 14],
+      options: [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14],
     },
     gap: {
       control: 'select',
-      options: [0, 1, 2, 3, 4, 6, 8, 12, 14],
+      options: [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14],
     },
     flexDirection: {
       control: 'select',

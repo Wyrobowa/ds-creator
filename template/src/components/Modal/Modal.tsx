@@ -19,14 +19,19 @@ export const Modal = ({
 }: ModalProps) => {
   const modalRef = useRef<HTMLDivElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
   const baseId = useId();
   const componentId = id ?? `ds-modal-${baseId}`;
   const titleId = `${componentId}-title`;
 
   useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && !isLoading) {
-        onClose();
+        onCloseRef.current();
         return;
       }
 
@@ -72,7 +77,7 @@ export const Modal = ({
       window.removeEventListener('keydown', handleKeyDown);
       previousFocus.current?.focus();
     };
-  }, [isOpen, onClose, isLoading]);
+  }, [isOpen, isLoading]);
 
   if (!isOpen) {
     return null;
