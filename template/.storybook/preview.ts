@@ -25,10 +25,6 @@ const preview: Preview = {
         items: [
           { value: 'light', title: 'Light' },
           { value: 'dark', title: 'Dark' },
-          { value: 'retro-light', title: 'Retro Light' },
-          { value: 'retro-dark', title: 'Retro Dark' },
-          { value: 'sanzo-152-light', title: 'Sanzo-152 Light' },
-          { value: 'sanzo-152-dark', title: 'Sanzo-152 Dark' },
         ],
       },
     },
@@ -39,10 +35,6 @@ const preview: Preview = {
       const theme = context.globals.theme as
         | 'light'
         | 'dark'
-        | 'retro-light'
-        | 'retro-dark'
-        | 'sanzo-152-light'
-        | 'sanzo-152-dark';
       const root = document.documentElement;
 
       if (theme === 'light') {
