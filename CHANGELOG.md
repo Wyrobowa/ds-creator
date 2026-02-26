@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.10](https://github.com/wyrobowa/ds-creator/compare/v0.0.9...v0.0.10) (2026-02-26)
+
+### Features
+
+- remove template files ([dda25de](https://github.com/wyrobowa/ds-creator/commit/dda25de209f2ba0fb0ecd025cb606382be7a9ee2))
+- update copied template files ([0ff5eec](https://github.com/wyrobowa/ds-creator/commit/0ff5eec320eaff0adbb8d056e39abdf58fe37e5e))
+- update processing copied files ([c644abb](https://github.com/wyrobowa/ds-creator/commit/c644abb1c756e0e31a204ecf582811f01f334d3f))
+- update tharaday ds pkg ([9266980](https://github.com/wyrobowa/ds-creator/commit/9266980562a4538c3bbb305171e036aa370cc120))
+
 ### [0.0.9](https://github.com/wyrobowa/ds-creator/compare/v0.0.8...v0.0.9) (2026-02-01)
 
 ### Features
