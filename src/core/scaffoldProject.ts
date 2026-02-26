@@ -27,6 +27,12 @@ const THARADAY_REGEX = /tharaday/i;
 const ALLOWED_THEME_FILES = new Set(['light.css', 'dark.css']);
 const RELEASE_SCRIPT_PATTERN = /^release(?::|$)/;
 const PUBLISH_SCRIPT_PATTERN = /^publish(?::|$)/;
+const STORYBOOK_PREVIEW_FILES = [
+  path.join('.storybook', 'preview.ts'),
+  path.join('.storybook', 'preview.tsx'),
+  path.join('.storybook', 'preview.js'),
+  path.join('.storybook', 'preview.jsx'),
+];
 
 type TemplateConfig = {
   include?: string[];
@@ -171,6 +177,26 @@ async function pruneThemesAndTokens(targetDir: string) {
   }
 }
 
+async function pruneStorybookThemes(targetDir: string) {
+  for (const relativePath of STORYBOOK_PREVIEW_FILES) {
+    const previewPath = path.join(targetDir, relativePath);
+    if (!fs.existsSync(previewPath)) {
+      continue;
+    }
+
+    const raw = await fs.promises.readFile(previewPath, 'utf8');
+    const next = raw
+      .split('\n')
+      .filter((line) => !/retro|sanzo-152/i.test(line))
+      .join('\n')
+      .replace(/\n{3,}/g, '\n\n');
+
+    if (next !== raw) {
+      await fs.promises.writeFile(previewPath, next, 'utf8');
+    }
+  }
+}
+
 export async function scaffoldProject({
   templateDir,
   templatePackageJsonPath,
@@ -265,6 +291,7 @@ export async function scaffoldProject({
   }
 
   await pruneThemesAndTokens(targetDir);
+  await pruneStorybookThemes(targetDir);
 
   // Apply chosen unit to design tokens in the generated project
   await applyTokensUnit({ targetDir, unit: tokenUnit });

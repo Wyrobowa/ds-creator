@@ -12,6 +12,12 @@ const bundledReadmeSource = path.join(root, 'scripts', 'template-readme.md');
 const ALLOWED_THEME_FILES = new Set(['light.css', 'dark.css']);
 const RELEASE_SCRIPT_PATTERN = /^release(?::|$)/;
 const PUBLISH_SCRIPT_PATTERN = /^publish(?::|$)/;
+const STORYBOOK_PREVIEW_FILES = [
+  path.join('.storybook', 'preview.ts'),
+  path.join('.storybook', 'preview.tsx'),
+  path.join('.storybook', 'preview.js'),
+  path.join('.storybook', 'preview.jsx'),
+];
 
 function stripReleaseMetadata(pkg) {
   if (pkg && typeof pkg === 'object') {
@@ -88,6 +94,26 @@ function pruneThemesAndTokens(templateRoot) {
       .replace(/\n{3,}/g, '\n\n');
     if (next !== raw) {
       fs.writeFileSync(tokensPath, next, 'utf8');
+    }
+  }
+}
+
+function pruneStorybookThemes(templateRoot) {
+  for (const relativePath of STORYBOOK_PREVIEW_FILES) {
+    const previewPath = path.join(templateRoot, relativePath);
+    if (!fs.existsSync(previewPath)) {
+      continue;
+    }
+
+    const raw = fs.readFileSync(previewPath, 'utf8');
+    const next = raw
+      .split('\n')
+      .filter((line) => !/retro|sanzo-152/i.test(line))
+      .join('\n')
+      .replace(/\n{3,}/g, '\n\n');
+
+    if (next !== raw) {
+      fs.writeFileSync(previewPath, next, 'utf8');
     }
   }
 }
@@ -221,6 +247,7 @@ function bundle() {
   }
 
   pruneThemesAndTokens(templateDest);
+  pruneStorybookThemes(templateDest);
 
   console.log('✅ Template bundled successfully!');
 }

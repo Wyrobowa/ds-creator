@@ -24,9 +24,9 @@ export async function promptTokenUnit(): Promise<TokenUnit> {
       message: MESSAGES.UNIT_PROMPT,
       initial: 0,
       choices: [
-        { title: 'rem (recommended, accessible scaling)', value: 'rem' },
-        { title: 'em (component-local scaling)', value: 'em' },
         { title: 'px (pixel-locked)', value: 'px' },
+        { title: 'em (component-local scaling)', value: 'em' },
+        { title: 'rem (recommended, accessible scaling)', value: 'rem' },
       ],
     },
     { onCancel: () => ({ unit: 'rem' }) }
