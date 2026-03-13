@@ -4,6 +4,14 @@ import type { NavBarItem } from '../../components/NavBar/NavBar.types.ts';
 
 export interface AppLayoutProps {
   /**
+   * Additional class name for the layout root
+   */
+  className?: string;
+  /**
+   * Max width for header and navbar containers
+   */
+  maxWidth?: string | number;
+  /**
    * Header logo element
    */
   headerLogo?: ReactNode;

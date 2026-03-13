@@ -33,4 +33,8 @@ export interface NavBarProps {
    * Additional class names
    */
   className?: string;
+  /**
+   * Optional max width for the container
+   */
+  maxWidth?: string | number;
 }

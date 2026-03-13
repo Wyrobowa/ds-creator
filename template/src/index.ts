@@ -50,6 +50,8 @@ export type {
   DropdownOption,
   DropdownSize,
 } from './components/Dropdown/Dropdown.types.ts';
+export { Divider } from './components/Divider/Divider.tsx';
+export type { DividerProps, DividerOrientation } from './components/Divider/Divider.types.ts';
 export { Header } from './components/Header/Header.tsx';
 export type { HeaderProps } from './components/Header/Header.types.ts';
 export { NavBar } from './components/NavBar/NavBar.tsx';
@@ -73,6 +75,8 @@ export type {
   ProgressBarSize,
   ProgressBarIntent,
 } from './components/ProgressBar/ProgressBar.types.ts';
+export { Slider } from './components/Slider/Slider.tsx';
+export type { SliderProps, SliderSize, SliderValue } from './components/Slider/Slider.types.ts';
 export { RadioButton } from './components/RadioButton/RadioButton.tsx';
 export type { RadioButtonProps } from './components/RadioButton/RadioButton.types.ts';
 export { Skeleton } from './components/Skeleton/Skeleton.tsx';

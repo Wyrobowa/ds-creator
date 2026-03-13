@@ -6,6 +6,7 @@ export type StepperOrientation = 'horizontal' | 'vertical';
 export type StepperSize = 'sm' | 'md' | 'lg';
 
 export interface StepperProps extends HTMLAttributes<HTMLOListElement> {
+  className?: string;
   steps: StepOptions[];
   currentStep?: number | string;
   orientation?: StepperOrientation;

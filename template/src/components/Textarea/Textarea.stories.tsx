@@ -21,6 +21,9 @@ const meta = {
     disabled: {
       control: 'boolean',
     },
+    fullWidth: {
+      control: 'boolean',
+    },
   },
 } satisfies Meta<typeof Textarea>;
 
@@ -74,7 +77,7 @@ export const Gallery: Story = {
     <Box display="flex" flexDirection="column" gap={8} width="400px">
       {(['sm', 'md', 'lg'] as const).map((size) => (
         <Box key={size} display="flex" flexDirection="column" gap={4}>
-          <Box as="h3" m={0} style={{ textTransform: 'capitalize' }}>
+          <Box as="h3" margin={0} style={{ textTransform: 'capitalize' }}>
             Size: {size}
           </Box>
           <Textarea size={size} label="Default" placeholder="Default placeholder" />

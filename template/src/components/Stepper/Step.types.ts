@@ -9,6 +9,7 @@ export interface StepOptions {
 }
 
 export interface StepProps {
+  className?: string;
   step: StepOptions;
   index: number;
   status: StepperStatus;

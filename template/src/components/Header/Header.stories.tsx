@@ -51,3 +51,23 @@ export const LoggedOut: Story = {
     title,
   },
 };
+
+export const LoggedOutWithoutActions: Story = {
+  args: {
+    logo,
+    title,
+    onLogin: undefined,
+    onCreateAccount: undefined,
+  },
+};
+
+export const LongContent: Story = {
+  args: {
+    logo,
+    title: 'Tharaday Design System Platform',
+    user: {
+      name: 'Alexandria Catherine Montgomery',
+    },
+    maxWidth: '48rem',
+  },
+};

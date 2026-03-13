@@ -72,7 +72,7 @@ export const All: Story = {
     <Box display="flex" flexDirection="column" gap={8}>
       {(['solid', 'subtle', 'outline'] as const).map((variant) => (
         <Box key={variant} display="flex" flexDirection="column" gap={4}>
-          <Box as="h3" m={0} style={{ textTransform: 'capitalize' }}>
+          <Box as="h3" margin={0} style={{ textTransform: 'capitalize' }}>
             {variant}
           </Box>
           <Box display="flex" flexWrap="wrap" gap={4}>

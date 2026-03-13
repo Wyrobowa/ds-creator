@@ -1,7 +1,6 @@
 // For more info, see https://github.com/storybookjs/eslint-plugin-storybook#configuration-flat-config-format
 import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
-import importPlugin from 'eslint-plugin-import';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
@@ -22,7 +21,6 @@ export default defineConfig([
       reactRefresh.configs.vite,
     ],
     plugins: {
-      import: importPlugin,
       react,
       storybook,
     },
@@ -32,14 +30,6 @@ export default defineConfig([
     },
     rules: {
       curly: ['error', 'all'],
-      'import/order': [
-        'error',
-        {
-          groups: ['external', 'internal'],
-          'newlines-between': 'always',
-          alphabetize: { order: 'asc', caseInsensitive: true },
-        },
-      ],
     },
   },
 ]);

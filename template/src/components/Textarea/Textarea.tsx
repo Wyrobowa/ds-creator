@@ -9,6 +9,7 @@ export const Textarea = ({
   error,
   label,
   helperText,
+  fullWidth = false,
   className,
   id,
   rows = 4,
@@ -19,7 +20,7 @@ export const Textarea = ({
   const helperId = helperText ? `${componentId}-help` : undefined;
 
   return (
-    <div className={clsx(styles.wrapper, className)}>
+    <div className={clsx(styles.wrapper, fullWidth && styles.fullWidth, className)}>
       {label && (
         <label htmlFor={componentId} className={styles.label}>
           {label}

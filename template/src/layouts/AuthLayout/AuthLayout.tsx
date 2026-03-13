@@ -1,11 +1,13 @@
+import clsx from 'clsx';
+
 import styles from './AuthLayout.module.css';
 import type { AuthLayoutProps } from './AuthLayout.types.tsx';
 import { Box } from '../../components/Box/Box.tsx';
 import { Text } from '../../components/Text/Text.tsx';
 
-export const AuthLayout = ({ logo, title, description, children }: AuthLayoutProps) => {
+export const AuthLayout = ({ logo, title, description, children, className }: AuthLayoutProps) => {
   return (
-    <Box className={styles.root}>
+    <Box className={clsx(styles.root, className)}>
       <Box className={styles.card}>
         <Box className={styles.header}>
           {logo && <Box className={styles.logo}>{logo}</Box>}

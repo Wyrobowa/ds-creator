@@ -1,8 +1,13 @@
 .wrapper {
-  display: flex;
+  display: inline-flex;
   flex-direction: column;
   gap: var(--ds-space-1);
+  width: fit-content;
+}
+
+.fullWidth {
   width: 100%;
+  display: flex;
 }
 
 .label {
@@ -14,7 +19,7 @@
 
 .selectRoot {
   box-sizing: border-box;
-  width: 100%;
+  width: auto;
   font-family: var(--ds-font-family-base);
   border: 1px solid var(--ds-border-1);
   border-radius: var(--ds-radius-md);
@@ -29,6 +34,10 @@
   background-repeat: no-repeat;
   background-position: right var(--ds-space-3) center;
   background-size: 1.25rem;
+}
+
+.fullWidth .selectRoot {
+  width: 100%;
 }
 
 .selectRoot:focus {

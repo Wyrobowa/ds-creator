@@ -3,6 +3,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import type { BoxBackgroundColor, BoxBorderColor } from '../Box/Box.types.ts';
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
+  className?: string;
   padding?: 'none' | 'sm' | 'md' | 'lg';
   shadow?: 'none' | 'sm' | 'md';
   bordered?: boolean;

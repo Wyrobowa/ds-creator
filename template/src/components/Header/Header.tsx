@@ -1,4 +1,5 @@
-import './Header.module.css';
+import clsx from 'clsx';
+
 import styles from './Header.module.css';
 import type { HeaderProps } from './Header.types.ts';
 import { Button } from '../Button/Button.tsx';
@@ -12,35 +13,39 @@ export const Header = ({
   onLogin,
   onLogout,
   onCreateAccount,
+  className,
+  maxWidth,
 }: HeaderProps) => {
   const buttonProps = { size: 'sm', intent: 'info' } as ButtonProps;
 
   return (
-    <header id={id} className={styles.root}>
-      <div className={styles.container}>
-        <div className={styles.sideContainer}>
+    <header id={id} className={clsx(styles.root, className)}>
+      <div className={styles.container} style={{ maxWidth }}>
+        <div className={clsx(styles.sideContainer, styles.leftSide)}>
           {logo}
-          <h1 className={styles.title}>{title}</h1>
+          {title ? <h1 className={styles.title}>{title}</h1> : null}
         </div>
-        <div className={styles.sideContainer}>
+        <div className={clsx(styles.sideContainer, styles.rightSide)}>
           {user ? (
-            <>
+            <div className={styles.actions}>
               <span className={styles.welcome}>
-                Welcome, <b>{user.name}</b>!
+                Welcome, <strong>{user.name}</strong>!
               </span>
               <Button {...buttonProps} onClick={onLogout} children="Log out" />
-            </>
+            </div>
           ) : (
-            <>
-              <Button {...buttonProps} onClick={onLogin} children="Log in" />
-              <Button
-                size="sm"
-                intent="info"
-                variant="solid"
-                onClick={onCreateAccount}
-                children="Sign up"
-              />
-            </>
+            <div className={styles.actions}>
+              {onLogin ? <Button {...buttonProps} onClick={onLogin} children="Log in" /> : null}
+              {onCreateAccount ? (
+                <Button
+                  size="sm"
+                  intent="info"
+                  variant="solid"
+                  onClick={onCreateAccount}
+                  children="Sign up"
+                />
+              ) : null}
+            </div>
           )}
         </div>
       </div>

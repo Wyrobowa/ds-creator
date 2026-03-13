@@ -6,6 +6,7 @@ import type {
 } from 'react';
 
 export interface TableProps extends TableHTMLAttributes<HTMLTableElement> {
+  className?: string;
   striped?: boolean;
   hoverable?: boolean;
   dense?: boolean;

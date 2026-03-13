@@ -122,3 +122,20 @@ export const LoggedOut: Story = {
     activeNavId: 'home',
   },
 };
+
+export const LoggedOutWithoutHeaderActions: Story = {
+  args: {
+    ...LoggedOut.args,
+    onLogin: undefined,
+    onCreateAccount: undefined,
+  },
+};
+
+export const LongHeaderContent: Story = {
+  args: {
+    ...Default.args,
+    headerTitle: 'Tharaday Design System Platform',
+    user: { name: 'Alexandria Catherine Montgomery' },
+    maxWidth: '48rem',
+  },
+};

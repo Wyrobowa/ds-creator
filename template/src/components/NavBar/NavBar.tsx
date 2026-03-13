@@ -15,10 +15,11 @@ export const NavBar = ({
   actions,
   onItemClick,
   className,
+  maxWidth,
 }: NavBarProps) => {
   return (
     <nav id={id} className={clsx(styles.root, className)}>
-      <div className={styles.container}>
+      <div className={styles.container} style={{ maxWidth }}>
         {logo && <div className={styles.leftSection}>{logo}</div>}
 
         <div className={styles.nav}>

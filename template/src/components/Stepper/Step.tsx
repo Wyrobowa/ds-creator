@@ -12,6 +12,7 @@ export const Step = ({
   onStepClick,
   isLast,
   id,
+  className,
 }: StepProps) => {
   const isDisabled = Boolean(step.disabled);
   const StepContent: ElementType = isInteractive ? 'button' : 'div';
@@ -31,7 +32,7 @@ export const Step = ({
   };
 
   return (
-    <li className={clsx(styles.step, styles[status], isDisabled && styles.disabled)}>
+    <li className={clsx(styles.step, styles[status], isDisabled && styles.disabled, className)}>
       <StepContent
         id={id}
         type={isInteractive ? 'button' : undefined}

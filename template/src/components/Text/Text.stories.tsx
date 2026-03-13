@@ -39,6 +39,20 @@ const meta = {
     as: {
       control: 'text',
     },
+    margin: { control: 'number' },
+    marginX: { control: 'number' },
+    marginY: { control: 'number' },
+    marginTop: { control: 'number' },
+    marginBottom: { control: 'number' },
+    marginLeft: { control: 'number' },
+    marginRight: { control: 'number' },
+    padding: { control: 'number' },
+    paddingX: { control: 'number' },
+    paddingY: { control: 'number' },
+    paddingTop: { control: 'number' },
+    paddingBottom: { control: 'number' },
+    paddingLeft: { control: 'number' },
+    paddingRight: { control: 'number' },
   },
 } satisfies Meta<typeof Text>;
 
@@ -50,6 +64,26 @@ export const Default: Story = {
     children: 'Tharaday Typography',
     variant: 'body-md',
   },
+};
+
+export const Spacing: Story = {
+  args: {
+    children: '',
+  },
+  render: () => (
+    <Box display="flex" flexDirection="column" gap={4} border padding={4}>
+      <Box border backgroundColor="subtle">
+        <Text padding={4} margin={4}>
+          Text with Padding 4 and Margin 4
+        </Text>
+      </Box>
+      <Box border backgroundColor="subtle">
+        <Text marginTop={8} marginBottom={2} paddingX={6}>
+          Text with marginTop 8, marginBottom 2 and paddingX 6
+        </Text>
+      </Box>
+    </Box>
+  ),
 };
 
 export const Headings: Story = {

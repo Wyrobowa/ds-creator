@@ -61,8 +61,8 @@
 }
 
 .active {
-  color: var(--ds-info-1);
-  border-bottom-color: var(--ds-info-1);
+  color: var(--ds-info);
+  border-bottom-color: var(--ds-info);
 }
 
 .disabled {

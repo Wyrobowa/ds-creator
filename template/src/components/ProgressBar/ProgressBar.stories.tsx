@@ -71,7 +71,7 @@ export const All: Story = {
     <Box display="flex" flexDirection="column" gap={8} width="400px">
       {(['sm', 'md', 'lg'] as const).map((size) => (
         <Box key={size} display="flex" flexDirection="column" gap={4}>
-          <Box as="h3" m={0} style={{ textTransform: 'capitalize' }}>
+          <Box as="h3" margin={0} style={{ textTransform: 'capitalize' }}>
             Size: {size}
           </Box>
           {(['info', 'success', 'warning', 'danger'] as const).map((intent) => (

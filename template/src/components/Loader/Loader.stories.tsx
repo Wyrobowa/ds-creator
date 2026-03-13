@@ -60,7 +60,7 @@ export const All: Story = {
     <Box display="flex" flexDirection="column" gap={8}>
       {(['sm', 'md', 'lg'] as const).map((size) => (
         <Box key={size} display="flex" flexDirection="column" gap={4}>
-          <Box as="h3" m={0} style={{ textTransform: 'capitalize' }}>
+          <Box as="h3" margin={0} style={{ textTransform: 'capitalize' }}>
             Size: {size}
           </Box>
           <Box display="flex" gap={6} alignItems="center">

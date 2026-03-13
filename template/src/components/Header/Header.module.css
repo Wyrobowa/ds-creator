@@ -12,6 +12,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: var(--ds-space-3);
 }
 
 .sideContainer {
@@ -20,9 +21,24 @@
   gap: var(--ds-space-2);
 }
 
-svg {
+.leftSide {
+  min-width: 0;
+}
+
+.rightSide {
+  margin-left: auto;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+}
+
+.root svg {
   display: inline-block;
   vertical-align: top;
+  flex-shrink: 0;
 }
 
 .title {
@@ -35,4 +51,29 @@ svg {
 
 .welcome {
   font-size: var(--ds-font-size-sm);
+  white-space: nowrap;
+}
+
+@media (max-width: 40rem) {
+  .root {
+    padding: var(--ds-space-2) 0;
+  }
+
+  .container {
+    flex-wrap: wrap;
+  }
+
+  .leftSide,
+  .rightSide {
+    width: 100%;
+  }
+
+  .rightSide {
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
 }

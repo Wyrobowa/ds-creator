@@ -9,6 +9,7 @@ export const Input = ({
   error,
   label,
   helperText,
+  fullWidth = false,
   className,
   id,
   ...props
@@ -18,7 +19,7 @@ export const Input = ({
   const helperId = helperText ? `${componentId}-help` : undefined;
 
   return (
-    <div className={clsx(styles.wrapper, className)}>
+    <div className={clsx(styles.wrapper, fullWidth && styles.fullWidth, className)}>
       {label && (
         <label htmlFor={componentId} className={styles.label}>
           {label}
