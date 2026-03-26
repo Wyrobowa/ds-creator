@@ -12,26 +12,28 @@ The project uses a single **Main Workflow** that handles verification for the CL
 
 1.  **Verify**: Run checks locally as needed.
 2.  **Release & Tag**: Run locally when you want to ship:
-    - It runs `standard-version` to bump the version and update the `CHANGELOG.md`.
-    - It creates a new Git tag.
-    - **Push the tag**: Once pushed, GitHub Actions automatically handles the rest.
+    - It runs lint, build, and tests, then calls `standard-version` to bump the version and update `CHANGELOG.md`.
+    - It creates a new Git tag and pushes it automatically.
 3.  **Automatic Release**:
     - The `release` workflow triggers on `v*` tags.
     - It creates a GitHub Release with generated release notes.
     - It automatically publishes the package to the public npm registry.
 
-### Manual Releases (for overrides or pre-releases)
-
-Use these to specify a version bump (e.g., `major`) or create pre-releases (alpha/beta):
-
-#### Release
+### Release scripts
 
 ```bash
-# Standard patch/minor/major
-npm run release
-git push --follow-tags
+# Patch release (0.0.x) — same as npm run release
+npm run release:patch
 
-# Pre-release (alpha/beta)
-npm run release -- --prerelease alpha
-git push --follow-tags
+# Minor release (0.x.0)
+npm run release:minor
+
+# Major release (x.0.0)
+npm run release:major
+
+# Pre-releases
+npm run release:alpha
+npm run release:beta
 ```
+
+Each script runs lint + build + tests before bumping the version and pushing the tag.
