@@ -79,3 +79,22 @@ export const DualValue: Story = {
     showValue: true,
   },
 };
+
+export const WithInputs: Story = {
+  args: {
+    min: 0,
+    max: 500,
+    step: 10,
+    defaultValue: [100, 350],
+    label: 'Budget range',
+    helperText: 'Drag the handles or type exact values.',
+    showValue: true,
+    showInputs: true,
+    fullWidth: true,
+  },
+  render: (args) => (
+    <Box width="420px">
+      <Slider {...args} />
+    </Box>
+  ),
+};

@@ -60,6 +60,10 @@ export { Input } from './components/Input/Input.tsx';
 export type { InputProps } from './components/Input/Input.types.ts';
 export { Loader } from './components/Loader/Loader.tsx';
 export type { LoaderProps, LoaderSize } from './components/Loader/Loader.types.ts';
+export { List } from './components/List/List.tsx';
+export { ListItem } from './components/List/ListItem.tsx';
+export type { ListProps, ListVariant } from './components/List/List.types.ts';
+export type { ListItemProps } from './components/List/ListItem.types.ts';
 export { Modal } from './components/Modal/Modal.tsx';
 export type { ModalProps } from './components/Modal/Modal.types.ts';
 export { Notification } from './components/Notification/Notification.tsx';
@@ -124,6 +128,10 @@ export { Textarea } from './components/Textarea/Textarea.tsx';
 export type { TextareaProps, TextareaSize } from './components/Textarea/Textarea.types.ts';
 export { Tooltip } from './components/Tooltip/Tooltip.tsx';
 export type { TooltipProps, TooltipPosition } from './components/Tooltip/Tooltip.types.ts';
+export { Tree } from './components/Tree/Tree.tsx';
+export { TreeItem } from './components/Tree/TreeItem.tsx';
+export type { TreeProps } from './components/Tree/Tree.types.ts';
+export type { TreeItemProps } from './components/Tree/TreeItem.types.ts';
 
 // layouts
 export { AppLayout } from './layouts/AppLayout/AppLayout.tsx';

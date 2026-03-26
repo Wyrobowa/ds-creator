@@ -175,3 +175,22 @@
   font-size: var(--ds-font-size-xs);
   color: var(--ds-text-2);
 }
+
+.inputsRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ds-space-3);
+  width: 100%;
+}
+
+.singleInputRow {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.separator {
+  font-family: var(--ds-font-family-base);
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-text-2);
+  line-height: 1;
+}

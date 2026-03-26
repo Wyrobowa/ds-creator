@@ -1,0 +1,85 @@
+.root {
+  margin: 0;
+  padding: 0;
+}
+
+.unordered {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.ordered {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+}
+
+.none {
+  list-style-type: none;
+}
+
+/* Spacing */
+.gap-0 {
+  gap: 0;
+}
+.gap-1 {
+  gap: 0.25rem;
+}
+.gap-2 {
+  gap: 0.5rem;
+}
+.gap-3 {
+  gap: 0.75rem;
+}
+.gap-4 {
+  gap: 1rem;
+}
+.gap-5 {
+  gap: 1.25rem;
+}
+.gap-6 {
+  gap: 1.5rem;
+}
+.gap-8 {
+  gap: 2rem;
+}
+.gap-10 {
+  gap: 2.5rem;
+}
+.gap-12 {
+  gap: 3rem;
+}
+.gap-14 {
+  gap: 3.5rem;
+}
+
+/* Margin and Padding Utility classes - simplified for List if needed, 
+   but we'll try to follow Box's pattern if we can or just use gap for spacing between items */
+.flex {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Spacing between items when not using flex gap (for better browser support if needed) 
+   but since this is a modern lib, gap should be fine. 
+   However, traditionally lists might not use flex. 
+   If we use flex, we lose the default list markers unless we are careful. */
+
+.unordered.flex,
+.ordered.flex {
+  display: flex;
+  flex-direction: column;
+}
+
+/* If we want to keep native markers, we shouldn't use display: flex on the list itself 
+   if we want the markers to work normally. 
+   But if we want easy spacing, flex + gap is great. */
+
+.unordered:not(.flex) > li,
+.ordered:not(.flex) > li {
+  margin-bottom: var(--list-spacing, 0);
+}
+
+.unordered:not(.flex) > li:last-child,
+.ordered:not(.flex) > li:last-child {
+  margin-bottom: 0;
+}

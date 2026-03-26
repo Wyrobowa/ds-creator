@@ -13,6 +13,7 @@ export interface SliderProps extends Omit<
   helperText?: string;
   fullWidth?: boolean;
   showValue?: boolean;
+  showInputs?: boolean;
   value?: SliderValue;
   defaultValue?: SliderValue;
   onValueChange?: (value: SliderValue) => void;
