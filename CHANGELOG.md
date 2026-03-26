@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.14](https://github.com/wyrobowa/ds-creator/compare/v0.0.13...v0.0.14) (2026-03-26)
+
+### Features
+
+- add List and Tree components, enhance Slider with inputs and step support ([5e68213](https://github.com/wyrobowa/ds-creator/commit/5e68213e3bef429c0238d4dbb5defcedcf164b7f))
+
 ### [0.0.13](https://github.com/wyrobowa/ds-creator/compare/v0.0.12...v0.0.13) (2026-03-25)
 
 ### [0.0.12](https://github.com/wyrobowa/ds-creator/compare/v0.0.11...v0.0.12) (2026-03-13)
