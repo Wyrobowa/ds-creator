@@ -15,6 +15,43 @@ import * as process from 'node:process';
 
 const cwd = fs.realpathSync(process.cwd());
 
+async function resolveTargetDir(
+  baseDir: string,
+  initialName: string,
+  force: boolean
+): Promise<{ targetDir: string; resolvedName: string }> {
+  let resolvedName = initialName;
+
+  while (true) {
+    const targetDir = path.resolve(baseDir, resolvedName);
+
+    // Headless safety: require --force
+    if (fs.existsSync(targetDir) && !process.stdin.isTTY && !force) {
+      console.error(MESSAGES.DIR_EXISTS_ERROR(resolvedName));
+      process.exit(1);
+    }
+
+    const status = await ensureEmptyTargetDir({ targetDir, displayName: resolvedName, force });
+
+    if (status === 'cancelled') {
+      console.log(MESSAGES.CANCELLED);
+      process.exit(1);
+    }
+
+    if (status === 'ok') {
+      return { targetDir, resolvedName };
+    }
+
+    // status === 'rename'
+    const nextName = await promptProjectName(MESSAGES.RENAME_PROMPT);
+    if (!nextName) {
+      console.log(MESSAGES.CANCELLED);
+      process.exit(1);
+    }
+    resolvedName = nextName;
+  }
+}
+
 async function main() {
   const args = process.argv.slice(2);
 
@@ -39,58 +76,24 @@ async function main() {
   console.log(`\n🔍 Resolving template...`);
   const templateInfo = resolveTemplateInfo();
   console.log(`   Using template from: ${templateInfo.templateDir}`);
-  const baseDir = cwd;
 
-  // Loop until we have a usable target dir or user cancels
-  while (true) {
-    const targetDir = path.resolve(baseDir, projectName);
-    const displayPath = projectName;
+  const { targetDir, resolvedName } = await resolveTargetDir(cwd, projectName, force);
 
-    // Headless safety: require --force
-    if (fs.existsSync(targetDir) && !process.stdin.isTTY && !force) {
-      console.error(MESSAGES.DIR_EXISTS_ERROR(displayPath));
-      process.exit(1);
-    }
+  await scaffoldProject({
+    templateDir: templateInfo.templateDir,
+    templatePackageJsonPath: templateInfo.packageJsonPath,
+    targetDir,
+    projectName: resolvedName,
+    tokenUnit,
+  });
 
-    const status = await ensureEmptyTargetDir({
-      targetDir,
-      displayName: displayPath,
-      force,
-    });
+  const viewStorybookNow = await promptViewStorybook();
 
-    if (status === 'cancelled') {
-      console.log(MESSAGES.CANCELLED);
-      process.exit(1);
-    }
-
-    if (status === 'rename') {
-      const nextName = await promptProjectName(MESSAGES.RENAME_PROMPT);
-      if (!nextName) {
-        console.log(MESSAGES.CANCELLED);
-        process.exit(1);
-      }
-      projectName = nextName;
-      continue;
-    }
-
-    // status === 'ok'
-    await scaffoldProject({
-      templateDir: templateInfo.templateDir,
-      templatePackageJsonPath: templateInfo.packageJsonPath,
-      targetDir,
-      projectName,
-      tokenUnit,
-    });
-
-    const viewStorybookNow = await promptViewStorybook();
-
-    if (viewStorybookNow) {
-      await runCommand('npm', ['install'], targetDir, MESSAGES.INSTALLING);
-      await runCommand('npm', ['run', 'storybook'], targetDir, MESSAGES.STARTING_STORYBOOK);
-    } else {
-      printNextSteps(displayPath);
-    }
-    return;
+  if (viewStorybookNow) {
+    await runCommand('npm', ['install'], targetDir, MESSAGES.INSTALLING);
+    await runCommand('npm', ['run', 'storybook'], targetDir, MESSAGES.STARTING_STORYBOOK);
+  } else {
+    printNextSteps(resolvedName);
   }
 }
 

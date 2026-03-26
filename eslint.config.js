@@ -56,6 +56,23 @@ export default defineConfig([
     },
   },
   {
+    files: ['scripts/**/*.ts'],
+    extends: [js.configs.recommended, ...tseslint.configs.recommended],
+    languageOptions: {
+      ecmaVersion: 2023,
+      sourceType: 'module',
+      globals: globals.node,
+    },
+    rules: {
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
+      ],
+      curly: ['error', 'all'],
+      'no-console': 'off',
+    },
+  },
+  {
     files: ['src/**/*.{test,spec}.ts', 'src/tests/**/*.ts'],
     languageOptions: {
       globals: {

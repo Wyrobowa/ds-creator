@@ -13,6 +13,7 @@ dist-ssr
 *.local
 output/*
 !output/.gitkeep
+my-design-system/
 
 # Editor directories and files
 .vscode/*

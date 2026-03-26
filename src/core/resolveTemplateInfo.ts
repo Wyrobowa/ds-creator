@@ -7,9 +7,6 @@ import { fileURLToPath } from 'node:url';
 type TemplateInfo = {
   templateDir: string;
   packageJsonPath: string;
-  packageRoot: string;
-  packageName: string | null;
-  resolvedFrom: 'dir' | 'package';
 };
 
 function ensureTemplateHasPackageJson(templateDir: string) {
@@ -38,18 +35,14 @@ export function resolveTemplateInfo(): TemplateInfo {
     return {
       templateDir: bundledTemplateDir,
       packageJsonPath,
-      packageRoot: bundledTemplateDir,
-      packageName: null,
-      resolvedFrom: 'dir',
     };
   }
 
-  const packageName = DEFAULT_TEMPLATE_PACKAGE;
   const require = createRequire(import.meta.url);
 
   let packageJsonPath: string;
   try {
-    packageJsonPath = require.resolve(`${packageName}/package.json`, {
+    packageJsonPath = require.resolve(`${DEFAULT_TEMPLATE_PACKAGE}/package.json`, {
       paths: [repoRoot],
     });
   } catch {
@@ -58,7 +51,7 @@ export function resolveTemplateInfo(): TemplateInfo {
     if (isDev) {
       message += `\n\nIt looks like you are running in development mode. Please run:\n  npm run bundle-template\n\nto bundle the template into the "template/" directory.`;
     } else {
-      message += `\n\nThe bundled "template/" directory is missing and the fallback package "${packageName}" is not installed.\n\nIf you are a user of "ds-creator", this might be a packaging error. Please report it.\nIf you are a contributor, please run "npm run bundle-template".`;
+      message += `\n\nThe bundled "template/" directory is missing and the fallback package "${DEFAULT_TEMPLATE_PACKAGE}" is not installed.\n\nIf you are a user of "ds-creator", this might be a packaging error. Please report it.\nIf you are a contributor, please run "npm run bundle-template".`;
     }
 
     throw new Error(message);
@@ -75,8 +68,5 @@ export function resolveTemplateInfo(): TemplateInfo {
   return {
     templateDir,
     packageJsonPath: templatePackageJsonPath,
-    packageRoot,
-    packageName,
-    resolvedFrom: 'package',
   };
 }

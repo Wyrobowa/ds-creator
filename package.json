@@ -29,7 +29,7 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier . --check",
     "format:fix": "prettier . --write",
-    "bundle-template": "node scripts/bundle-template.js",
+    "bundle-template": "tsx scripts/bundle-template.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "release:verify": "npm run lint && npm run build && npm test",
