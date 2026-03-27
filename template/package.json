@@ -1,6 +1,6 @@
 {
   "name": "tharaday",
-  "version": "0.6.3",
+  "version": "0.7.0",
   "author": "Ania Wyroba",
   "repository": {
     "type": "git",
@@ -43,10 +43,13 @@
     "vite.config.ts",
     "eslint.config.js",
     ".prettierrc.json",
+    ".release-it.json",
     ".gitignore"
   ],
   "scripts": {
     "build": "tsc -b && vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "storybook": "storybook dev -p 6006",
@@ -62,8 +65,13 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@release-it/conventional-changelog": "^10.0.6",
     "@storybook/addon-a11y": "^10.3.3",
     "@storybook/react-vite": "^10.3.3",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
     "@types/node": "^25.5.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
@@ -76,12 +84,15 @@
     "eslint-plugin-storybook": "^10.3.3",
     "globals": "^17.4.0",
     "husky": "^9.1.7",
+    "jsdom": "^29.0.1",
     "prettier": "^3.8.1",
+    "release-it": "^19.2.4",
     "storybook": "^10.3.3",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.57.2",
     "vite": "^8.0.3",
-    "vite-plugin-dts": "^4.5.4"
+    "vite-plugin-dts": "^4.5.4",
+    "vitest": "^4.1.2"
   },
   "overrides": {
     "eslint-plugin-import": {
@@ -96,6 +107,12 @@
     "typescript-eslint": {
       "typescript": "$typescript"
     },
-    "minimatch": "^10.2.4"
+    "minimatch": "^10.2.4",
+    "@joshwooding/vite-plugin-react-docgen-typescript": {
+      "vite": "$vite"
+    },
+    "release-it": {
+      "undici": "^6.24.1"
+    }
   }
 }
