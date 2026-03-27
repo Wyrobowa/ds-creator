@@ -8,6 +8,7 @@ import prettierConfig from 'eslint-config-prettier';
 export default defineConfig([
   globalIgnores([
     'dist/**',
+    'coverage/**',
     'node_modules/**',
     'template/**',
     'output/**',
@@ -52,23 +53,6 @@ export default defineConfig([
           alphabetize: { order: 'asc', caseInsensitive: true },
         },
       ],
-      'no-console': 'off',
-    },
-  },
-  {
-    files: ['scripts/**/*.ts'],
-    extends: [js.configs.recommended, ...tseslint.configs.recommended],
-    languageOptions: {
-      ecmaVersion: 2023,
-      sourceType: 'module',
-      globals: globals.node,
-    },
-    rules: {
-      '@typescript-eslint/no-unused-vars': [
-        'error',
-        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
-      ],
-      curly: ['error', 'all'],
       'no-console': 'off',
     },
   },
