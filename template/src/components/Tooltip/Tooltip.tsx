@@ -68,20 +68,18 @@ export const Tooltip = ({
       onKeyDown={handleKeyDown}
     >
       <div className={styles.trigger}>{trigger}</div>
-      {isVisible && (
-        <div
-          className={clsx(
-            styles.tooltip,
-            styles[position],
-            styles[variant],
-            isVisible && styles.visible
-          )}
-          id={tooltipId}
-          role="tooltip"
-        >
-          {content}
-        </div>
-      )}
+      <div
+        className={clsx(
+          styles.tooltip,
+          styles[position],
+          styles[variant],
+          isVisible && styles.visible
+        )}
+        id={tooltipId}
+        role="tooltip"
+      >
+        {content}
+      </div>
     </div>
   );
 };
