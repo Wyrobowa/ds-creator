@@ -261,7 +261,7 @@ describe('scaffoldProject', () => {
 
     fs.writeFileSync(
       path.join(stylesDir, 'ds.css'),
-      "@import 'themes/light.css';\n@import 'themes/dark.css';\n@import 'themes/retro-light.css';\n@import 'themes/sanzo-152-dark.css';\n",
+      "@import 'themes/light.css';\n@import 'themes/dark.css';\n@import 'themes/retro.css';\n@import 'themes/sanzo.css';\n",
       'utf8'
     );
     fs.writeFileSync(
@@ -271,8 +271,8 @@ describe('scaffoldProject', () => {
     );
     fs.writeFileSync(path.join(themesDir, 'light.css'), "[data-theme='light']{}", 'utf8');
     fs.writeFileSync(path.join(themesDir, 'dark.css'), "[data-theme='dark']{}", 'utf8');
-    fs.writeFileSync(path.join(themesDir, 'retro-light.css'), "[data-theme='retro']{}", 'utf8');
-    fs.writeFileSync(path.join(themesDir, 'sanzo-152-dark.css'), "[data-theme='sanzo']{}", 'utf8');
+    fs.writeFileSync(path.join(themesDir, 'retro.css'), "[data-theme='retro']{}", 'utf8');
+    fs.writeFileSync(path.join(themesDir, 'sanzo.css'), "[data-theme='sanzo']{}", 'utf8');
 
     await scaffoldProject({
       templateDir,
@@ -285,14 +285,14 @@ describe('scaffoldProject', () => {
     const targetThemesDir = path.join(targetDir, 'src', 'styles', 'themes');
     expect(fs.existsSync(path.join(targetThemesDir, 'light.css'))).toBe(true);
     expect(fs.existsSync(path.join(targetThemesDir, 'dark.css'))).toBe(true);
-    expect(fs.existsSync(path.join(targetThemesDir, 'retro-light.css'))).toBe(false);
-    expect(fs.existsSync(path.join(targetThemesDir, 'sanzo-152-dark.css'))).toBe(false);
+    expect(fs.existsSync(path.join(targetThemesDir, 'retro.css'))).toBe(false);
+    expect(fs.existsSync(path.join(targetThemesDir, 'sanzo.css'))).toBe(false);
 
     const dsCss = fs.readFileSync(path.join(targetDir, 'src', 'styles', 'ds.css'), 'utf8');
     expect(dsCss).toMatch(/themes\/light\.css/);
     expect(dsCss).toMatch(/themes\/dark\.css/);
-    expect(dsCss).not.toMatch(/themes\/retro-light\.css/);
-    expect(dsCss).not.toMatch(/themes\/sanzo-152-dark\.css/);
+    expect(dsCss).not.toMatch(/themes\/retro\.css/);
+    expect(dsCss).not.toMatch(/themes\/sanzo\.css/);
 
     const tokensCss = fs.readFileSync(path.join(targetDir, 'src', 'styles', 'tokens.css'), 'utf8');
     expect(tokensCss).not.toMatch(/--retro-/);

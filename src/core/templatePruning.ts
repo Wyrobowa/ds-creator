@@ -1,7 +1,6 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 
-export const ALLOWED_THEME_FILES = new Set(['light.css', 'dark.css']);
 export const RELEASE_SCRIPT_PATTERN = /^release(?::|$)/;
 export const PUBLISH_SCRIPT_PATTERN = /^publish(?::|$)/;
 export const STORYBOOK_PREVIEW_FILES = [
@@ -10,6 +9,12 @@ export const STORYBOOK_PREVIEW_FILES = [
   path.join('.storybook', 'preview.js'),
   path.join('.storybook', 'preview.jsx'),
 ];
+
+const DEFAULT_ALLOWED_THEMES = ['light', 'dark'];
+
+function escapeRegex(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 
 export function stripReleaseMetadata(pkg: Record<string, unknown>): void {
   const scripts = pkg.scripts;
@@ -50,15 +55,25 @@ export function stripReleaseMetadata(pkg: Record<string, unknown>): void {
   }
 }
 
-export async function pruneThemesAndTokens(targetDir: string): Promise<void> {
+export async function pruneThemesAndTokens(
+  targetDir: string,
+  allowedThemes: string[] = DEFAULT_ALLOWED_THEMES
+): Promise<string[]> {
+  const allowedThemeFiles = new Set(allowedThemes.map((t) => `${t}.css`));
   const stylesDir = path.join(targetDir, 'src', 'styles');
   const themesDir = path.join(stylesDir, 'themes');
 
+  let prunedThemes: string[] = [];
+
   if (fs.existsSync(themesDir)) {
     const entries = await fs.promises.readdir(themesDir);
+    prunedThemes = entries
+      .filter((e) => e.endsWith('.css') && !allowedThemeFiles.has(e))
+      .map((e) => path.basename(e, '.css'));
+
     await Promise.all(
       entries.map(async (entry) => {
-        if (!ALLOWED_THEME_FILES.has(entry)) {
+        if (!allowedThemeFiles.has(entry)) {
           await fs.promises.rm(path.join(themesDir, entry), { force: true });
         }
       })
@@ -75,7 +90,7 @@ export async function pruneThemesAndTokens(targetDir: string): Promise<void> {
         if (!match) {
           return true;
         }
-        return ALLOWED_THEME_FILES.has(match[1]);
+        return allowedThemeFiles.has(match[1]);
       })
       .join('\n');
     if (next !== raw) {
@@ -83,29 +98,45 @@ export async function pruneThemesAndTokens(targetDir: string): Promise<void> {
     }
   }
 
-  const tokensPath = path.join(stylesDir, 'tokens.css');
-  if (fs.existsSync(tokensPath)) {
-    const raw = await fs.promises.readFile(tokensPath, 'utf8');
-    const next = raw
-      .split('\n')
-      .filter((line) => {
-        if (/--retro-|--sanzo-/i.test(line)) {
-          return false;
-        }
-        if (/retro|sanzo-152/i.test(line) && /\/\*/.test(line)) {
-          return false;
-        }
-        return true;
-      })
-      .join('\n')
-      .replace(/\n{3,}/g, '\n\n');
-    if (next !== raw) {
-      await fs.promises.writeFile(tokensPath, next, 'utf8');
+  if (prunedThemes.length > 0) {
+    const cssVarPattern = new RegExp(prunedThemes.map((t) => `--${escapeRegex(t)}-`).join('|'));
+    const commentPattern = new RegExp(prunedThemes.map(escapeRegex).join('|'), 'i');
+
+    const tokensPath = path.join(stylesDir, 'tokens.css');
+    if (fs.existsSync(tokensPath)) {
+      const raw = await fs.promises.readFile(tokensPath, 'utf8');
+      const next = raw
+        .split('\n')
+        .filter((line) => {
+          if (cssVarPattern.test(line)) {
+            return false;
+          }
+          if (commentPattern.test(line) && /\/\*/.test(line)) {
+            return false;
+          }
+          return true;
+        })
+        .join('\n')
+        .replace(/\n{3,}/g, '\n\n');
+      if (next !== raw) {
+        await fs.promises.writeFile(tokensPath, next, 'utf8');
+      }
     }
   }
+
+  return prunedThemes;
 }
 
-export async function pruneStorybookThemes(targetDir: string): Promise<void> {
+export async function pruneStorybookThemes(
+  targetDir: string,
+  prunedThemes: string[] = []
+): Promise<void> {
+  if (prunedThemes.length === 0) {
+    return;
+  }
+
+  const themePattern = new RegExp(prunedThemes.map(escapeRegex).join('|'), 'i');
+
   for (const relativePath of STORYBOOK_PREVIEW_FILES) {
     const previewPath = path.join(targetDir, relativePath);
     if (!fs.existsSync(previewPath)) {
@@ -115,7 +146,7 @@ export async function pruneStorybookThemes(targetDir: string): Promise<void> {
     const raw = await fs.promises.readFile(previewPath, 'utf8');
     const next = raw
       .split('\n')
-      .filter((line) => !/retro|sanzo-152/i.test(line))
+      .filter((line) => !themePattern.test(line))
       .join('\n')
       .replace(/\n{3,}/g, '\n\n');
 

@@ -32,6 +32,7 @@ const THARADAY_REGEX = /tharaday/i;
 
 type TemplateConfig = {
   include?: string[];
+  themes?: string[];
 };
 
 function normalizeIncludeList(raw: unknown): string[] {
@@ -104,6 +105,9 @@ export async function scaffoldProject({
 
   const templateConfig = readTemplateConfig(templatePackageJsonPath);
   const includeList = normalizeIncludeList(templateConfig.include);
+  const allowedThemes = Array.isArray(templateConfig.themes)
+    ? (templateConfig.themes as string[]).filter((t) => typeof t === 'string' && t.trim() !== '')
+    : undefined;
 
   // Copy everything from template/
   console.log(`\n⏳ Scaffolding project from template...`);
@@ -184,8 +188,11 @@ export async function scaffoldProject({
     await fs.promises.writeFile(readmePath, readme, 'utf8');
   }
 
-  await pruneThemesAndTokens(targetDir);
-  await pruneStorybookThemes(targetDir);
+  const prunedThemes = await pruneThemesAndTokens(
+    targetDir,
+    allowedThemes !== undefined ? allowedThemes : undefined
+  );
+  await pruneStorybookThemes(targetDir, prunedThemes);
 
   // Apply chosen unit to design tokens in the generated project
   await applyTokensUnit({ targetDir, unit: tokenUnit });

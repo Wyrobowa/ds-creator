@@ -91,9 +91,10 @@ async function bundle() {
   }
 
   const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8')) as Record<string, unknown> & {
-    dsCreator?: { include?: string[] };
+    dsCreator?: { include?: string[]; themes?: string[] };
   };
   const includeList = pkg.dsCreator?.include ?? [];
+  const allowedThemes = pkg.dsCreator?.themes;
 
   if (includeList.length === 0) {
     console.error(`Error: No include list found in ${pkgPath}`);
@@ -148,8 +149,8 @@ async function bundle() {
     fs.writeFileSync(bundledPkgPath, JSON.stringify(bundledPkg, null, 2) + '\n', 'utf8');
   }
 
-  await pruneThemesAndTokens(templateDest);
-  await pruneStorybookThemes(templateDest);
+  const prunedThemes = await pruneThemesAndTokens(templateDest, allowedThemes);
+  await pruneStorybookThemes(templateDest, prunedThemes);
 
   console.log('✅ Template bundled successfully!');
 }
