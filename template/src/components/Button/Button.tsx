@@ -6,7 +6,7 @@ import type { ButtonProps } from './Button.types.ts';
 export const Button = ({
   size = 'md',
   variant = 'outline',
-  intent = 'neutral',
+  intent = 'brand',
   fullWidth = false,
   isLoading = false,
   className,

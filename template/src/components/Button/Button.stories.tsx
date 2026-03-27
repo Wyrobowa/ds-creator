@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
 
 import { Button } from './Button.tsx';
-import { Box } from '../Box/Box.tsx';
 
 const meta = {
   title: 'Components/Button',
@@ -66,28 +65,26 @@ export const ExtraLarge: Story = {
   },
 };
 
-export const All: Story = {
+export const Gallery: Story = {
   name: 'Gallery',
   render: () => (
-    <Box display="flex" flexDirection="column" gap={8}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
       {(['solid', 'subtle', 'outline'] as const).map((variant) => (
-        <Box key={variant} display="flex" flexDirection="column" gap={4}>
-          <Box as="h3" margin={0} style={{ textTransform: 'capitalize' }}>
-            {variant}
-          </Box>
-          <Box display="flex" flexWrap="wrap" gap={4}>
-            {(['neutral', 'success', 'warning', 'danger', 'info'] as const).map((intent) => (
-              <Box key={intent} display="flex" gap={2} alignItems="center">
+        <div key={variant} style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+          <h3 style={{ margin: 0, textTransform: 'capitalize' }}>{variant}</h3>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+            {(['brand', 'neutral', 'success', 'warning', 'danger'] as const).map((intent) => (
+              <div key={intent} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
                 {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((size) => (
                   <Button key={size} variant={variant} intent={intent} size={size}>
                     Button
                   </Button>
                 ))}
-              </Box>
+              </div>
             ))}
-          </Box>
-        </Box>
+          </div>
+        </div>
       ))}
-    </Box>
+    </div>
   ),
 };

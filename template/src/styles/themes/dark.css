@@ -2,57 +2,52 @@
   color-scheme: dark;
 
   /* Surfaces */
-  --ds-ref-surface-0: var(--neutral-950);
-  --ds-ref-surface-1: var(--neutral-900);
-  --ds-ref-surface-2: var(--neutral-800);
+  --ds-surface-0: var(--neutral-950);
+  --ds-surface-1: var(--neutral-900);
+  --ds-surface-2: var(--neutral-800);
 
   /* Text */
-  --ds-ref-text-1: var(--neutral-0);
-  --ds-ref-text-2: var(--neutral-300);
-  --ds-ref-text-on-brand: var(--neutral-950);
+  --ds-text-1: var(--neutral-0);
+  --ds-text-2: var(--neutral-300);
+  --ds-text-on-brand: var(--neutral-950);
 
   /* Borders */
-  --ds-ref-border-1: var(--neutral-800);
-  --ds-ref-border-2: var(--neutral-900);
+  --ds-border-1: var(--neutral-800);
+  --ds-border-2: var(--neutral-900);
 
   /* Focus */
-  --ds-ref-ring: var(--blue-400);
-  --ds-ref-ring-offset: var(--ds-ref-surface-0);
+  --ds-ring: var(--brand-400);
+  --ds-ring-offset: var(--ds-surface-0);
 
-  /* Intents (base) */
-  --ds-ref-info: var(--blue-500);
-  --ds-ref-success: var(--green-500);
-  --ds-ref-warning: var(--orange-500);
-  --ds-ref-danger: var(--red-500);
-  --ds-ref-neutral: var(--neutral-500);
+  /* Brand */
+  --ds-brand: var(--brand-500);
+  --ds-brand-hover: var(--brand-400);
+  --ds-brand-active: var(--brand-300);
+  --ds-brand-subtle: var(--brand-950);
 
-  /* Intents (states) */
-  --ds-ref-info-hover: var(--blue-400);
-  --ds-ref-info-active: var(--blue-300);
-  --ds-ref-info-subtle: var(--blue-950);
+  /* Semantic intents */
+  --ds-success: var(--success-500);
+  --ds-success-hover: var(--success-400);
+  --ds-success-active: var(--success-300);
+  --ds-success-subtle: var(--success-950);
 
-  --ds-ref-success-hover: var(--green-400);
-  --ds-ref-success-active: var(--green-300);
-  --ds-ref-success-subtle: var(--green-950);
+  --ds-warning: var(--warning-500);
+  --ds-warning-hover: var(--warning-400);
+  --ds-warning-active: var(--warning-300);
+  --ds-warning-subtle: var(--warning-950);
 
-  --ds-ref-warning-hover: var(--orange-400);
-  --ds-ref-warning-active: var(--orange-300);
-  --ds-ref-warning-subtle: var(--orange-950);
+  --ds-danger: var(--danger-500);
+  --ds-danger-hover: var(--danger-400);
+  --ds-danger-active: var(--danger-300);
+  --ds-danger-subtle: var(--danger-950);
 
-  --ds-ref-danger-hover: var(--red-400);
-  --ds-ref-danger-active: var(--red-300);
-  --ds-ref-danger-subtle: var(--red-950);
-
-  --ds-ref-neutral-hover: var(--neutral-400);
-  --ds-ref-neutral-active: var(--neutral-300);
-  --ds-ref-neutral-subtle: var(--neutral-900);
+  --ds-neutral: var(--neutral-500);
+  --ds-neutral-hover: var(--neutral-400);
+  --ds-neutral-active: var(--neutral-300);
+  --ds-neutral-subtle: var(--neutral-900);
 
   /* Disabled */
-  --ds-ref-text-disabled: var(--neutral-500);
-  --ds-ref-surface-disabled: var(--neutral-900);
-  --ds-ref-border-disabled: var(--neutral-800);
-
-  /* Skeleton */
-  --ds-ref-skeleton: var(--neutral-800);
-  --ds-ref-skeleton-highlight: rgba(255, 255, 255, 0.08);
+  --ds-text-disabled: var(--neutral-500);
+  --ds-surface-disabled: var(--neutral-900);
+  --ds-border-disabled: var(--neutral-800);
 }

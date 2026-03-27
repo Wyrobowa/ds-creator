@@ -1,11 +1,6 @@
 {
-  "name": "tharaday",
-  "version": "0.7.0",
-  "author": "Ania Wyroba",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/wyrobowa/tharaday.git"
-  },
+  "name": "__PACKAGE__",
+  "version": "0.1.0",
   "type": "module",
   "main": "./dist/ds.js",
   "types": "./dist/index.d.ts",
@@ -26,25 +21,12 @@
       "tsconfig.app.json",
       "tsconfig.node.json",
       "vite.config.ts",
+      "vitest.config.ts",
       "eslint.config.js",
       ".prettierrc.json",
       ".gitignore"
     ]
   },
-  "files": [
-    "dist",
-    "src",
-    ".storybook",
-    "package.json",
-    "README.md",
-    "tsconfig.json",
-    "tsconfig.app.json",
-    "tsconfig.node.json",
-    "vite.config.ts",
-    "eslint.config.js",
-    ".prettierrc.json",
-    ".gitignore"
-  ],
   "scripts": {
     "build": "tsc -b && vite build",
     "test": "vitest run",

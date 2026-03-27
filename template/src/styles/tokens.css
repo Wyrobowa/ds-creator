@@ -1,76 +1,78 @@
 :root {
-  /* Primary palette  */
-  --grey: #72727a;
-  --blue: #637ab3;
-  --green: #64af76;
-  --red: #d55a5a;
-  --orange: #bf914f;
+  /* --- NEUTRAL PALETTE --- */
+
   --neutral-0: #ffffff;
   --neutral-50: #fafafa;
   --neutral-100: #f5f5f5;
   --neutral-200: #eeeeee;
   --neutral-300: #e0e0e0;
-  --neutral-400: #a5a5ae; /* Brighter: from #9ca3af */
-  --neutral-500: #7b7b85; /* Brighter: from #6b7280 */
-  --neutral-600: #63636e; /* Brighter: from #4b5563 */
-  --neutral-700: #424249; /* Brighter: from #374151 */
-  --neutral-800: #323237; /* Brighter: from #1f2937 */
-  --neutral-900: #242429; /* Brighter: from #111827 */
-  --neutral-950: #09090b; /* Brighter: from #030712 */
+  --neutral-400: #a5a5ae;
+  --neutral-500: #7b7b85;
+  --neutral-600: #63636e;
+  --neutral-700: #424249;
+  --neutral-800: #323237;
+  --neutral-900: #242429;
+  --neutral-950: #09090b;
 
-  /* Info / Primary (Blue) */
-  --blue-50: color-mix(in srgb, var(--blue) 10%, #ffffff);
-  --blue-100: color-mix(in srgb, var(--blue) 20%, #ffffff);
-  --blue-200: color-mix(in srgb, var(--blue) 35%, #ffffff);
-  --blue-300: color-mix(in srgb, var(--blue) 55%, #ffffff);
-  --blue-400: color-mix(in srgb, var(--blue) 75%, #ffffff);
-  --blue-500: var(--blue);
-  --blue-600: color-mix(in srgb, var(--blue) 85%, #000000);
-  --blue-700: color-mix(in srgb, var(--blue) 70%, #000000);
-  --blue-800: color-mix(in srgb, var(--blue) 55%, #000000);
-  --blue-900: color-mix(in srgb, var(--blue) 40%, #000000);
-  --blue-950: color-mix(in srgb, var(--blue) 25%, #000000);
+  /* --- PRIMARY / BRAND PALETTE --- */
+  /* Replace --brand with your brand color */
 
-  /* Success (Green) */
-  --green-50: color-mix(in srgb, var(--green) 10%, #ffffff);
-  --green-100: color-mix(in srgb, var(--green) 20%, #ffffff);
-  --green-200: color-mix(in srgb, var(--green) 35%, #ffffff);
-  --green-300: color-mix(in srgb, var(--green) 55%, #ffffff);
-  --green-400: color-mix(in srgb, var(--green) 75%, #ffffff);
-  --green-500: var(--green);
-  --green-600: color-mix(in srgb, var(--green) 85%, #000000);
-  --green-700: color-mix(in srgb, var(--green) 70%, #000000);
-  --green-800: color-mix(in srgb, var(--green) 55%, #000000);
-  --green-900: color-mix(in srgb, var(--green) 40%, #000000);
-  --green-950: color-mix(in srgb, var(--green) 25%, #000000);
+  --brand: #637ab3;
 
-  /* Danger (Red) */
-  --red-50: color-mix(in srgb, var(--red) 10%, #ffffff);
-  --red-100: color-mix(in srgb, var(--red) 20%, #ffffff);
-  --red-200: color-mix(in srgb, var(--red) 35%, #ffffff);
-  --red-300: color-mix(in srgb, var(--red) 55%, #ffffff);
-  --red-400: color-mix(in srgb, var(--red) 75%, #ffffff);
-  --red-500: var(--red);
-  --red-600: color-mix(in srgb, var(--red) 85%, #000000);
-  --red-700: color-mix(in srgb, var(--red) 70%, #000000);
-  --red-800: color-mix(in srgb, var(--red) 55%, #000000);
-  --red-900: color-mix(in srgb, var(--red) 40%, #000000);
-  --red-950: color-mix(in srgb, var(--red) 25%, #000000);
+  --brand-50: color-mix(in srgb, var(--brand) 10%, #ffffff);
+  --brand-100: color-mix(in srgb, var(--brand) 20%, #ffffff);
+  --brand-200: color-mix(in srgb, var(--brand) 35%, #ffffff);
+  --brand-300: color-mix(in srgb, var(--brand) 55%, #ffffff);
+  --brand-400: color-mix(in srgb, var(--brand) 75%, #ffffff);
+  --brand-500: var(--brand);
+  --brand-600: color-mix(in srgb, var(--brand) 85%, #000000);
+  --brand-700: color-mix(in srgb, var(--brand) 70%, #000000);
+  --brand-800: color-mix(in srgb, var(--brand) 55%, #000000);
+  --brand-900: color-mix(in srgb, var(--brand) 40%, #000000);
+  --brand-950: color-mix(in srgb, var(--brand) 25%, #000000);
 
-  /* Warning (Amber/Orange) */
-  --orange-50: color-mix(in srgb, var(--orange) 10%, #ffffff);
-  --orange-100: color-mix(in srgb, var(--orange) 20%, #ffffff);
-  --orange-200: color-mix(in srgb, var(--orange) 35%, #ffffff);
-  --orange-300: color-mix(in srgb, var(--orange) 55%, #ffffff);
-  --orange-400: color-mix(in srgb, var(--orange) 75%, #ffffff);
-  --orange-500: var(--orange);
-  --orange-600: color-mix(in srgb, var(--orange) 85%, #000000);
-  --orange-700: color-mix(in srgb, var(--orange) 70%, #000000);
-  --orange-800: color-mix(in srgb, var(--orange) 55%, #000000);
-  --orange-900: color-mix(in srgb, var(--orange) 40%, #000000);
-  --orange-950: color-mix(in srgb, var(--orange) 25%, #000000);
+  /* --- SEMANTIC PALETTES --- */
 
-  /* --- TYPOGRAPHY SCALE --- */
+  --success: #64af76;
+  --success-50: color-mix(in srgb, var(--success) 10%, #ffffff);
+  --success-100: color-mix(in srgb, var(--success) 20%, #ffffff);
+  --success-200: color-mix(in srgb, var(--success) 35%, #ffffff);
+  --success-300: color-mix(in srgb, var(--success) 55%, #ffffff);
+  --success-400: color-mix(in srgb, var(--success) 75%, #ffffff);
+  --success-500: var(--success);
+  --success-600: color-mix(in srgb, var(--success) 85%, #000000);
+  --success-700: color-mix(in srgb, var(--success) 70%, #000000);
+  --success-800: color-mix(in srgb, var(--success) 55%, #000000);
+  --success-900: color-mix(in srgb, var(--success) 40%, #000000);
+  --success-950: color-mix(in srgb, var(--success) 25%, #000000);
+
+  --warning: #bf914f;
+  --warning-50: color-mix(in srgb, var(--warning) 10%, #ffffff);
+  --warning-100: color-mix(in srgb, var(--warning) 20%, #ffffff);
+  --warning-200: color-mix(in srgb, var(--warning) 35%, #ffffff);
+  --warning-300: color-mix(in srgb, var(--warning) 55%, #ffffff);
+  --warning-400: color-mix(in srgb, var(--warning) 75%, #ffffff);
+  --warning-500: var(--warning);
+  --warning-600: color-mix(in srgb, var(--warning) 85%, #000000);
+  --warning-700: color-mix(in srgb, var(--warning) 70%, #000000);
+  --warning-800: color-mix(in srgb, var(--warning) 55%, #000000);
+  --warning-900: color-mix(in srgb, var(--warning) 40%, #000000);
+  --warning-950: color-mix(in srgb, var(--warning) 25%, #000000);
+
+  --danger: #d55a5a;
+  --danger-50: color-mix(in srgb, var(--danger) 10%, #ffffff);
+  --danger-100: color-mix(in srgb, var(--danger) 20%, #ffffff);
+  --danger-200: color-mix(in srgb, var(--danger) 35%, #ffffff);
+  --danger-300: color-mix(in srgb, var(--danger) 55%, #ffffff);
+  --danger-400: color-mix(in srgb, var(--danger) 75%, #ffffff);
+  --danger-500: var(--danger);
+  --danger-600: color-mix(in srgb, var(--danger) 85%, #000000);
+  --danger-700: color-mix(in srgb, var(--danger) 70%, #000000);
+  --danger-800: color-mix(in srgb, var(--danger) 55%, #000000);
+  --danger-900: color-mix(in srgb, var(--danger) 40%, #000000);
+  --danger-950: color-mix(in srgb, var(--danger) 25%, #000000);
+
+  /* --- TYPOGRAPHY --- */
 
   --ds-font-family-base:
     -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif,
@@ -92,7 +94,7 @@
   --ds-line-height-tight: 1.25;
   --ds-line-height-base: 1.5;
 
-  /* --- SPACING SCALE (Factor of 4) --- */
+  /* --- SPACING (4px base) --- */
 
   --ds-space-1: 0.25rem; /* 4px */
   --ds-space-2: 0.5rem; /* 8px */
@@ -106,12 +108,14 @@
   --ds-space-14: 3.5rem; /* 56px */
   --ds-space-16: 4rem; /* 64px */
 
-  /* --- BORDERS & SHADOWS --- */
+  /* --- BORDERS & RADII --- */
 
   --ds-radius-sm: 0.25rem;
   --ds-radius-md: 0.5rem;
   --ds-radius-lg: 1rem;
   --ds-radius-full: 9999px;
+
+  /* --- SHADOWS --- */
 
   --ds-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --ds-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);

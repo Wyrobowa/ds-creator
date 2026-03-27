@@ -17,33 +17,7 @@ function readJson(filePath: string) {
 }
 
 beforeAll(async () => {
-  // Ensure template/ exists and is valid so build doesn't fail
-  // Also mock the source package in node_modules
-  const mockPkgDir = path.join(repoRoot, 'node_modules', 'tharaday');
-  const createdMock = !fs.existsSync(mockPkgDir);
-
-  if (createdMock) {
-    fs.mkdirSync(mockPkgDir, { recursive: true });
-    fs.writeFileSync(
-      path.join(mockPkgDir, 'package.json'),
-      JSON.stringify({
-        name: 'tharaday',
-        version: '1.0.0',
-        main: 'index.js',
-        dsCreator: { include: ['package.json'] },
-      })
-    );
-    fs.writeFileSync(path.join(mockPkgDir, 'index.js'), '');
-  }
-
-  try {
-    // Build CLI once before tests (tests should validate real dist output)
-    await execa('npm', ['run', 'build'], { cwd: repoRoot });
-  } finally {
-    // We keep the mock during tests because bundle-template might be called again or verified
-    // But we should cleanup what we created specifically for this run if needed
-    // Actually, it's safer to leave it for the duration of this test file
-  }
+  await execa('npm', ['run', 'build'], { cwd: repoRoot });
 
   if (!fs.existsSync(distEntry)) {
     throw new Error(`Missing built CLI entry: ${distEntry}`);
@@ -68,16 +42,15 @@ describe('ds-creator CLI', () => {
     const projectName = 'my-ds-test';
     const targetDir = path.join(tmp, projectName);
 
-    // Mock the bundled template by symlinking or copying it into the expected location
     const repoTemplateDir = path.join(repoRoot, 'template');
+    const bakDir = repoTemplateDir + '.bak';
     if (fs.existsSync(repoTemplateDir)) {
-      fs.renameSync(repoTemplateDir, repoTemplateDir + '.bak');
+      fs.renameSync(repoTemplateDir, bakDir);
     }
     fs.mkdirSync(repoTemplateDir, { recursive: true });
-    // Use fse to copy if needed, but here we can just create a minimal package.json
     fs.writeFileSync(
       path.join(repoTemplateDir, 'package.json'),
-      JSON.stringify({ name: 'tharaday-template', version: '2.3.4' })
+      JSON.stringify({ name: 'ds-template', version: '2.3.4' })
     );
 
     try {
@@ -89,14 +62,13 @@ describe('ds-creator CLI', () => {
       expect(result.exitCode).toBe(0);
       expect(fs.existsSync(targetDir)).toBe(true);
 
-      // package.json patched
       const pkg = readJson(path.join(targetDir, 'package.json'));
       expect(pkg.name).toBe(projectName);
       expect(pkg.version).toBe('2.3.4');
     } finally {
       fs.rmSync(repoTemplateDir, { recursive: true, force: true });
-      if (fs.existsSync(repoTemplateDir + '.bak')) {
-        fs.renameSync(repoTemplateDir + '.bak', repoTemplateDir);
+      if (fs.existsSync(bakDir)) {
+        fs.renameSync(bakDir, repoTemplateDir);
       }
     }
   });
@@ -107,13 +79,14 @@ describe('ds-creator CLI', () => {
     const targetDir = path.join(tmp, projectName);
 
     const repoTemplateDir = path.join(repoRoot, 'template');
+    const bakDir = repoTemplateDir + '.bak';
     if (fs.existsSync(repoTemplateDir)) {
-      fs.renameSync(repoTemplateDir, repoTemplateDir + '.bak');
+      fs.renameSync(repoTemplateDir, bakDir);
     }
     fs.mkdirSync(repoTemplateDir, { recursive: true });
     fs.writeFileSync(
       path.join(repoTemplateDir, 'package.json'),
-      JSON.stringify({ name: 'tharaday-template', version: '1.0.0' })
+      JSON.stringify({ name: 'ds-template', version: '1.0.0' })
     );
 
     const junkNodeModules = path.join(repoTemplateDir, 'node_modules', '.junk-test-marker');
@@ -132,13 +105,12 @@ describe('ds-creator CLI', () => {
       expect(result.exitCode).toBe(0);
       expect(fs.existsSync(targetDir)).toBe(true);
 
-      // Ensure junk folders/files were NOT copied to generated project
       expect(fs.existsSync(path.join(targetDir, 'node_modules'))).toBe(false);
       expect(fs.existsSync(path.join(targetDir, 'dist'))).toBe(false);
     } finally {
       fs.rmSync(repoTemplateDir, { recursive: true, force: true });
-      if (fs.existsSync(repoTemplateDir + '.bak')) {
-        fs.renameSync(repoTemplateDir + '.bak', repoTemplateDir);
+      if (fs.existsSync(bakDir)) {
+        fs.renameSync(bakDir, repoTemplateDir);
       }
     }
   });
@@ -149,13 +121,14 @@ describe('ds-creator CLI', () => {
     const targetDir = path.join(tmp, projectName);
 
     const repoTemplateDir = path.join(repoRoot, 'template');
+    const bakDir = repoTemplateDir + '.bak';
     if (fs.existsSync(repoTemplateDir)) {
-      fs.renameSync(repoTemplateDir, repoTemplateDir + '.bak');
+      fs.renameSync(repoTemplateDir, bakDir);
     }
     fs.mkdirSync(repoTemplateDir, { recursive: true });
     fs.writeFileSync(
       path.join(repoTemplateDir, 'package.json'),
-      JSON.stringify({ name: 'tharaday-template', version: '1.0.0' })
+      JSON.stringify({ name: 'ds-template', version: '1.0.0' })
     );
 
     try {
@@ -170,8 +143,8 @@ describe('ds-creator CLI', () => {
       expect(pkg.name).toBe('my-ds');
     } finally {
       fs.rmSync(repoTemplateDir, { recursive: true, force: true });
-      if (fs.existsSync(repoTemplateDir + '.bak')) {
-        fs.renameSync(repoTemplateDir + '.bak', repoTemplateDir);
+      if (fs.existsSync(bakDir)) {
+        fs.renameSync(bakDir, repoTemplateDir);
       }
     }
   });

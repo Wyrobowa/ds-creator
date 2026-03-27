@@ -22,14 +22,13 @@
     "template"
   ],
   "scripts": {
-    "build": "npm run bundle-template && tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json",
     "dev": "tsx src/index.ts",
     "start": "node dist/index.js",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier . --check",
     "format:fix": "prettier . --write",
-    "bundle-template": "tsx scripts/bundle-template.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
@@ -67,7 +66,6 @@
     "lint-staged": "^16.4.0",
     "prettier": "^3.8.1",
     "standard-version": "^9.5.0",
-    "tharaday": "^0.7.0",
     "tsx": "^4.21.0",
     "typescript": "^6.0.2",
     "typescript-eslint": "^8.57.2",

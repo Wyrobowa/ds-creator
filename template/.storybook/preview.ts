@@ -1,7 +1,7 @@
 import type { Preview } from '@storybook/react-vite';
 
-// Design system styles (foundation -> theme refs -> semantics)
-import '../src/styles/ds.css';
+// Design system styles (tokens + themes)
+import '../src/styles/index.css';
 
 const preview: Preview = {
   parameters: {
