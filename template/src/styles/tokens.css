@@ -58,17 +58,17 @@
   --red-950: color-mix(in srgb, var(--red) 25%, #000000);
 
   /* Warning (Amber/Orange) */
-  --orange-50: #fffbeb;
-  --orange-100: #fef3c7;
-  --orange-200: #fde68a;
-  --orange-300: #fcd34d;
-  --orange-400: #fbbf24;
-  --orange-500: #f59e0b;
-  --orange-600: #d97706;
-  --orange-700: #b45309;
-  --orange-800: #92400e;
-  --orange-900: #78350f;
-  --orange-950: #451a03;
+  --orange-50: color-mix(in srgb, var(--orange) 10%, #ffffff);
+  --orange-100: color-mix(in srgb, var(--orange) 20%, #ffffff);
+  --orange-200: color-mix(in srgb, var(--orange) 35%, #ffffff);
+  --orange-300: color-mix(in srgb, var(--orange) 55%, #ffffff);
+  --orange-400: color-mix(in srgb, var(--orange) 75%, #ffffff);
+  --orange-500: var(--orange);
+  --orange-600: color-mix(in srgb, var(--orange) 85%, #000000);
+  --orange-700: color-mix(in srgb, var(--orange) 70%, #000000);
+  --orange-800: color-mix(in srgb, var(--orange) 55%, #000000);
+  --orange-900: color-mix(in srgb, var(--orange) 40%, #000000);
+  --orange-950: color-mix(in srgb, var(--orange) 25%, #000000);
 
   /* --- TYPOGRAPHY SCALE --- */
 
