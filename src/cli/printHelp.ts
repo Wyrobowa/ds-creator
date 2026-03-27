@@ -9,8 +9,6 @@ export function printHelp() {
       --force                Overwrite existing directory
       -h, --help             Show help
     
-    Environment:
-
     Examples:
       npx ds-creator
       npx ds-creator my-ds
