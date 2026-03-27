@@ -21,6 +21,7 @@
       "tsconfig.app.json",
       "tsconfig.node.json",
       "tsconfig.test.json",
+      "tsconfig.storybook.json",
       "vite.config.ts",
       "vitest.config.ts",
       "eslint.config.js",
