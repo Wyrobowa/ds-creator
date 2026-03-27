@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.2.0](https://github.com/wyrobowa/ds-creator/compare/v0.1.0...v0.2.0) (2026-03-27)
+
+### Features
+
+- replace tharaday-based template with minimal generic design system starter ([57bdbb5](https://github.com/wyrobowa/ds-creator/commit/57bdbb5d0f92e3f4f8d51a3431deef433c381e96))
+- **template:** add Button loading state with spinner ([c077522](https://github.com/wyrobowa/ds-creator/commit/c077522b2a9ed1967111fc84991b61fe51bba16a))
+
+### Bug Fixes
+
+- override handlebars to resolve moderate vulnerability, exclude template from vitest ([2cd9389](https://github.com/wyrobowa/ds-creator/commit/2cd93897564a5813c10142e38549cf9836ab02d9))
+- remove empty Environment section from help text ([2c23030](https://github.com/wyrobowa/ds-creator/commit/2c2303031e0136bb62d8716455e4d32bdc06a695))
+- strip release-it from scaffolded project package.json ([dcf955e](https://github.com/wyrobowa/ds-creator/commit/dcf955ecf9ec1fa3c4295ec7460e1196407507c7))
+- **template:** always render Tooltip element for stable aria-describedby ([761d22e](https://github.com/wyrobowa/ds-creator/commit/761d22ef8358fa48f97e89d47d00de2f7b2600cf))
+- **template:** fix CSS side-effect import error in storybook preview ([98d1f94](https://github.com/wyrobowa/ds-creator/commit/98d1f94b37babefb530e0609ff17129e57a27330))
+- **template:** fix TypeScript errors for test and storybook files ([aeac5e9](https://github.com/wyrobowa/ds-creator/commit/aeac5e92d2b29bd85fe44856276994a01e62438c))
+- **template:** move storybook tsconfig into .storybook/ directory ([9fcbd9b](https://github.com/wyrobowa/ds-creator/commit/9fcbd9bbc1a1a0328559a5c71927613a951b7231))
+- **template:** remove noUncheckedSideEffectImports, simplify tsconfigs ([356a0e7](https://github.com/wyrobowa/ds-creator/commit/356a0e79011068ce11e5790cb156360033a583db))
+- **template:** use named KeyboardEvent import in Dropdown ([c540d01](https://github.com/wyrobowa/ds-creator/commit/c540d0137a9faefbff39cbc40a6881483f98fbb2))
+
 ## [0.1.0](https://github.com/wyrobowa/ds-creator/compare/v0.0.14...v0.1.0) (2026-03-26)
 
 ### Refactoring
