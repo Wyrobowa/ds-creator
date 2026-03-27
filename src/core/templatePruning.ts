@@ -27,13 +27,26 @@ export function stripReleaseMetadata(pkg: Record<string, unknown>): void {
 
   const devDependencies = pkg.devDependencies;
   if (devDependencies && typeof devDependencies === 'object' && !Array.isArray(devDependencies)) {
-    const { ['standard-version']: _removed, ...rest } = devDependencies as Record<string, unknown>;
+    const {
+      ['standard-version']: _sv,
+      ['release-it']: _ri,
+      ['@release-it/conventional-changelog']: _ricc,
+      ...rest
+    } = devDependencies as Record<string, unknown>;
     pkg.devDependencies = rest;
   }
 
   const files = pkg.files;
   if (Array.isArray(files)) {
-    pkg.files = files.filter((entry) => entry !== '.versionrc.json');
+    pkg.files = files.filter(
+      (entry) => entry !== '.versionrc.json' && entry !== '.release-it.json'
+    );
+  }
+
+  const overrides = pkg.overrides;
+  if (overrides && typeof overrides === 'object' && !Array.isArray(overrides)) {
+    const { ['release-it']: _removed, ...rest } = overrides as Record<string, unknown>;
+    pkg.overrides = rest;
   }
 }
 
