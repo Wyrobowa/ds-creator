@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { useId, useState, useRef, useEffect } from 'react';
+import { useId, useState, useRef, useEffect, type KeyboardEvent } from 'react';
 
 import styles from './Dropdown.module.css';
 import type { DropdownProps, DropdownOption } from './Dropdown.types.ts';
@@ -64,7 +64,7 @@ export const Dropdown = ({
     triggerRef.current?.focus();
   };
 
-  const handleKeyDown = (event: React.KeyboardEvent) => {
+  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (disabled) {
       return;
     }
