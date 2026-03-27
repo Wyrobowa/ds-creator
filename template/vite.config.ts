@@ -8,7 +8,7 @@ export default defineConfig({
     dts({
       insertTypesEntry: true,
       include: ['src'],
-      tsconfigPath: './tsconfig.app.json',
+      tsconfigPath: './tsconfig.json',
     }),
   ],
   build: {
