@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [Unreleased]
+
+### Features
+
+- Replace tharaday-based template with minimal generic design system starter — single Button reference component, generic token system (neutral + brand/semantic palettes, spacing, typography), light/dark themes ([57bdbb5](https://github.com/wyrobowa/ds-creator/commit/57bdbb5))
+
+### Bug Fixes
+
+- Fix TypeScript errors in template: consolidate to single `tsconfig.json` covering src, .storybook, vite.config.ts, vitest.config.ts ([a98fd00](https://github.com/wyrobowa/ds-creator/commit/a98fd00))
+- Strip release-it metadata from scaffolded project `package.json` ([dcf955e](https://github.com/wyrobowa/ds-creator/commit/dcf955e))
+- Override handlebars to resolve moderate vulnerability; exclude template from vitest ([2cd9389](https://github.com/wyrobowa/ds-creator/commit/2cd9389))
+- Remove empty Environment section from help text ([2c23030](https://github.com/wyrobowa/ds-creator/commit/2c23030))
+
+### Refactoring
+
+- Drive theme pruning from `dsCreator.themes` config instead of hardcoded names ([5adbe2f](https://github.com/wyrobowa/ds-creator/commit/5adbe2f))
+- Extract `templatePruning` module, convert bundle script to TypeScript ([dd0b09f](https://github.com/wyrobowa/ds-creator/commit/dd0b09f))
+
+### Chores
+
+- Remove auto-release on Dependabot merge workflow ([9481a34](https://github.com/wyrobowa/ds-creator/commit/9481a34))
+- Add vitest coverage with v8 provider ([a4b36fb](https://github.com/wyrobowa/ds-creator/commit/a4b36fb))
+- Add unit tests for `applyTokensUnit` (rem→px, rem→em conversions) ([75a0696](https://github.com/wyrobowa/ds-creator/commit/75a0696))
+- Fix eslint config: add coverage/ ignore, remove stale scripts/ block ([f04d2f8](https://github.com/wyrobowa/ds-creator/commit/f04d2f8))
+
 ## [0.1.0](https://github.com/wyrobowa/ds-creator/compare/v0.0.14...v0.1.0) (2026-03-26)
 
 ### [0.0.14](https://github.com/wyrobowa/ds-creator/compare/v0.0.13...v0.0.14) (2026-03-26)
