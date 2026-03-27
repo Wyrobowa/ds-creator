@@ -43,7 +43,6 @@
     "vite.config.ts",
     "eslint.config.js",
     ".prettierrc.json",
-    ".release-it.json",
     ".gitignore"
   ],
   "scripts": {
@@ -65,7 +64,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@release-it/conventional-changelog": "^10.0.6",
     "@storybook/addon-a11y": "^10.3.3",
     "@storybook/react-vite": "^10.3.3",
     "@testing-library/dom": "^10.4.0",
@@ -86,7 +84,6 @@
     "husky": "^9.1.7",
     "jsdom": "^29.0.1",
     "prettier": "^3.8.1",
-    "release-it": "^19.2.4",
     "storybook": "^10.3.3",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.57.2",
@@ -110,9 +107,6 @@
     "minimatch": "^10.2.4",
     "@joshwooding/vite-plugin-react-docgen-typescript": {
       "vite": "$vite"
-    },
-    "release-it": {
-      "undici": "^6.24.1"
     }
   }
 }
