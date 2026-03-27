@@ -73,7 +73,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['src/**/*.{test,spec}.ts', 'src/tests/**/*.ts'],
+    files: ['src/**/*.{test,spec}.ts', 'src/__tests__/**/*.ts'],
     languageOptions: {
       globals: {
         ...globals.node,
@@ -86,6 +86,9 @@ export default defineConfig([
         afterEach: 'readonly',
         vi: 'readonly',
       },
+    },
+    rules: {
+      'import/order': 'off',
     },
   },
 ]);
