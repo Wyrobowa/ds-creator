@@ -83,6 +83,7 @@
     },
     "typescript-eslint": {
       "typescript": "$typescript"
-    }
+    },
+    "handlebars": "^4.7.9"
   }
 }
