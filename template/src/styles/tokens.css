@@ -17,8 +17,7 @@
   /* --- PRIMARY / BRAND PALETTE --- */
   /* Replace --brand with your brand color */
 
-  --brand: #637ab3;
-
+  --brand: #3b82f6;
   --brand-50: color-mix(in srgb, var(--brand) 10%, #ffffff);
   --brand-100: color-mix(in srgb, var(--brand) 20%, #ffffff);
   --brand-200: color-mix(in srgb, var(--brand) 35%, #ffffff);
@@ -33,7 +32,7 @@
 
   /* --- SEMANTIC PALETTES --- */
 
-  --success: #64af76;
+  --success: #22c55e;
   --success-50: color-mix(in srgb, var(--success) 10%, #ffffff);
   --success-100: color-mix(in srgb, var(--success) 20%, #ffffff);
   --success-200: color-mix(in srgb, var(--success) 35%, #ffffff);
@@ -46,7 +45,7 @@
   --success-900: color-mix(in srgb, var(--success) 40%, #000000);
   --success-950: color-mix(in srgb, var(--success) 25%, #000000);
 
-  --warning: #bf914f;
+  --warning: #f59e0b;
   --warning-50: color-mix(in srgb, var(--warning) 10%, #ffffff);
   --warning-100: color-mix(in srgb, var(--warning) 20%, #ffffff);
   --warning-200: color-mix(in srgb, var(--warning) 35%, #ffffff);
@@ -59,7 +58,7 @@
   --warning-900: color-mix(in srgb, var(--warning) 40%, #000000);
   --warning-950: color-mix(in srgb, var(--warning) 25%, #000000);
 
-  --danger: #d55a5a;
+  --danger: #ef4444;
   --danger-50: color-mix(in srgb, var(--danger) 10%, #ffffff);
   --danger-100: color-mix(in srgb, var(--danger) 20%, #ffffff);
   --danger-200: color-mix(in srgb, var(--danger) 35%, #ffffff);

@@ -1,6 +1,9 @@
+import { createElement } from 'react';
 import type { Preview } from '@storybook/react-vite';
 
 // Design system styles (tokens + themes)
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-expect-error
 import '../src/styles/index.css';
 
 const preview: Preview = {
@@ -32,9 +35,7 @@ const preview: Preview = {
 
   decorators: [
     (Story, context) => {
-      const theme = context.globals.theme as
-        | 'light'
-        | 'dark'
+      const theme = context.globals.theme as 'light' | 'dark';
       const root = document.documentElement;
 
       if (theme === 'light') {
@@ -43,7 +44,7 @@ const preview: Preview = {
         root.dataset.theme = theme;
       }
 
-      return Story();
+      return createElement(Story);
     },
   ],
 };
