@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.2.1](https://github.com/wyrobowa/ds-creator/compare/v0.2.0...v0.2.1) (2026-03-29)
+
+### Bug Fixes
+
+- **template:** fix Storybook decorator, update semantic colors ([3386a90](https://github.com/wyrobowa/ds-creator/commit/3386a90395f66b1afac928dc1a6de552ac5ddd3a))
+
 ## [0.2.0](https://github.com/wyrobowa/ds-creator/compare/v0.1.0...v0.2.0) (2026-03-27)
 
 ### Features
