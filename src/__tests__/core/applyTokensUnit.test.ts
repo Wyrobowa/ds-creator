@@ -1,47 +1,93 @@
-import { describe, expect, it } from 'vitest';
-
-import { applyTokensUnit } from '../../core/applyTokensUnit.js';
 import * as fs from 'node:fs/promises';
 import * as os from 'node:os';
 import * as path from 'node:path';
 
-async function setupTmpTokens(contents: string) {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'ds-creator-'));
-  const tokensPath = path.join(dir, 'src', 'styles');
-  await fs.mkdir(tokensPath, { recursive: true });
-  await fs.writeFile(path.join(tokensPath, 'tokens.css'), contents, 'utf8');
+import { afterEach, describe, expect, it } from 'vitest';
+
+import { applyTokensUnit } from '../../core/applyTokensUnit.js';
+
+const TOKENS_REL = path.join('src', 'styles', 'tokens.css');
+
+async function setup(css: string): Promise<string> {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'ds-tokens-'));
+  const tokensPath = path.join(dir, TOKENS_REL);
+  await fs.mkdir(path.dirname(tokensPath), { recursive: true });
+  await fs.writeFile(tokensPath, css, 'utf8');
   return dir;
 }
 
+async function read(dir: string): Promise<string> {
+  return fs.readFile(path.join(dir, TOKENS_REL), 'utf8');
+}
+
+let tmpDir: string;
+
+afterEach(async () => {
+  if (tmpDir) {
+    await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+});
+
 describe('applyTokensUnit', () => {
-  it('converts rem to px for tokens.css', async () => {
-    const dir = await setupTmpTokens(
-      `:root{\n  --a: 1rem; /* 16px */\n  --b: 0.5rem; /* 8px */\n  --c: 9999px;\n}`
-    );
-
-    await applyTokensUnit({ targetDir: dir, unit: 'px' });
-    const out = await fs.readFile(path.join(dir, 'src', 'styles', 'tokens.css'), 'utf8');
-
-    expect(out).toContain('--a: 16px');
-    expect(out).toContain('--b: 8px');
-    expect(out).toContain('--c: 9999px');
+  describe('rem (no-op)', () => {
+    it('leaves tokens.css unchanged', async () => {
+      const css = '--spacing: 1rem;\n--size: 0.25rem;';
+      tmpDir = await setup(css);
+      await applyTokensUnit({ targetDir: tmpDir, unit: 'rem' });
+      expect(await read(tmpDir)).toBe(css);
+    });
   });
 
-  it('converts rem to em for tokens.css', async () => {
-    const dir = await setupTmpTokens(`:root{\n  --a: 1rem;\n}`);
+  describe('rem → px', () => {
+    it('converts whole rem values', async () => {
+      tmpDir = await setup('--base: 1rem;');
+      await applyTokensUnit({ targetDir: tmpDir, unit: 'px' });
+      expect(await read(tmpDir)).toBe('--base: 16px;');
+    });
 
-    await applyTokensUnit({ targetDir: dir, unit: 'em' });
-    const out = await fs.readFile(path.join(dir, 'src', 'styles', 'tokens.css'), 'utf8');
+    it('converts fractional rem values', async () => {
+      tmpDir = await setup('--sm: 0.25rem; --md: 0.5rem; --lg: 1.5rem;');
+      await applyTokensUnit({ targetDir: tmpDir, unit: 'px' });
+      expect(await read(tmpDir)).toBe('--sm: 4px; --md: 8px; --lg: 24px;');
+    });
 
-    expect(out).toContain('--a: 1em');
+    it('converts negative rem values', async () => {
+      tmpDir = await setup('--neg: -1rem;');
+      await applyTokensUnit({ targetDir: tmpDir, unit: 'px' });
+      expect(await read(tmpDir)).toBe('--neg: -16px;');
+    });
+
+    it('converts zero rem', async () => {
+      tmpDir = await setup('--zero: 0rem;');
+      await applyTokensUnit({ targetDir: tmpDir, unit: 'px' });
+      expect(await read(tmpDir)).toBe('--zero: 0px;');
+    });
+
+    it('does not touch values without rem', async () => {
+      tmpDir = await setup('--color: #fff; --gap: 4px;');
+      await applyTokensUnit({ targetDir: tmpDir, unit: 'px' });
+      expect(await read(tmpDir)).toBe('--color: #fff; --gap: 4px;');
+    });
   });
 
-  it('does nothing for rem', async () => {
-    const input = `:root{\n  --a: 1rem;\n}`;
-    const dir = await setupTmpTokens(input);
+  describe('rem → em', () => {
+    it('replaces rem with em preserving the number', async () => {
+      tmpDir = await setup('--base: 1rem; --sm: 0.25rem;');
+      await applyTokensUnit({ targetDir: tmpDir, unit: 'em' });
+      expect(await read(tmpDir)).toBe('--base: 1em; --sm: 0.25em;');
+    });
 
-    await applyTokensUnit({ targetDir: dir, unit: 'rem' });
-    const out = await fs.readFile(path.join(dir, 'src', 'styles', 'tokens.css'), 'utf8');
-    expect(out).toBe(input);
+    it('converts negative rem values', async () => {
+      tmpDir = await setup('--neg: -0.5rem;');
+      await applyTokensUnit({ targetDir: tmpDir, unit: 'em' });
+      expect(await read(tmpDir)).toBe('--neg: -0.5em;');
+    });
+  });
+
+  describe('missing tokens.css', () => {
+    it('does nothing when tokens.css does not exist', async () => {
+      tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'ds-tokens-empty-'));
+      await expect(applyTokensUnit({ targetDir: tmpDir, unit: 'px' })).resolves.toBeUndefined();
+    });
   });
 });
