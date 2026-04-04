@@ -21,6 +21,7 @@ function convertRemToPxInCss(css: string): string {
     if (!Number.isFinite(rem)) {
       return _m;
     }
+    // Assumes the browser-default root font size of 16px (1rem = 16px).
     const px = rem * 16;
     return `${formatPx(px)}px`;
   });
@@ -34,6 +35,7 @@ function convertRemToEmInCss(css: string): string {
  * Applies the chosen unit to `src/styles/tokens.css` in the generated project.
  *
  * The template tokens are `rem`-based; for `px`/`em` we rewrite only `rem` units.
+ * The `rem → px` conversion assumes the browser-default root font size of 16px.
  */
 export async function applyTokensUnit({ targetDir, unit }: Params) {
   if (unit === 'rem') {
