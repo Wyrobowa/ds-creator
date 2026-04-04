@@ -65,5 +65,8 @@ describe('promptProjectName', () => {
 
     expect(validate('  ')).toBe('Name is required');
     expect(validate('valid')).toBe(true);
+    expect(validate('.')).toBe('Name cannot be "." or ".."');
+    expect(validate('..')).toBe('Name cannot be "." or ".."');
+    expect(validate('/absolute/path')).toBe('Name cannot be an absolute path');
   });
 });
