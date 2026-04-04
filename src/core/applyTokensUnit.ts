@@ -1,4 +1,5 @@
 import type { TokenUnit } from '../cli/promptTokenUnit.js';
+import { logVerbose } from '../logger.js';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 
@@ -39,6 +40,7 @@ function convertRemToEmInCss(css: string): string {
  */
 export async function applyTokensUnit({ targetDir, unit }: Params) {
   if (unit === 'rem') {
+    logVerbose('token unit is rem — no conversion needed');
     return;
   }
 
@@ -53,5 +55,7 @@ export async function applyTokensUnit({ targetDir, unit }: Params) {
   const raw = await fs.readFile(tokensPath, 'utf8');
 
   const next = unit === 'px' ? convertRemToPxInCss(raw) : convertRemToEmInCss(raw);
+  const changedLines = raw.split('\n').filter((l, i) => l !== next.split('\n')[i]).length;
+  logVerbose(`converted tokens.css: rem → ${unit} (${changedLines} line(s) changed)`);
   await fs.writeFile(tokensPath, next, 'utf8');
 }

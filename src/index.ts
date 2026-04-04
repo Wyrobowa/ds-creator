@@ -11,6 +11,7 @@ import { loadConfig } from './core/loadConfig.js';
 import { resolveTemplateInfo } from './core/resolveTemplateInfo.js';
 import { scaffoldProject } from './core/scaffoldProject.js';
 import { CliError, EXIT_CODES } from './errors.js';
+import { setVerbose } from './logger.js';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as process from 'node:process';
@@ -64,6 +65,7 @@ async function main() {
 
   const config = loadConfig(cwd);
   const force = args.includes('--force') || config.force === true;
+  setVerbose(args.includes('--verbose'));
   let projectName = resolveProjectName(args);
 
   if (!projectName) {

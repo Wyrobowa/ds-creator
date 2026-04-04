@@ -9,6 +9,7 @@ import {
 } from './templatePruning.js';
 import type { TokenUnit } from '../cli/promptTokenUnit.js';
 import { CliError, EXIT_CODES } from '../errors.js';
+import { logVerbose } from '../logger.js';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 
@@ -109,6 +110,11 @@ export async function scaffoldProject({
   const allowedThemes = Array.isArray(templateConfig.themes)
     ? (templateConfig.themes as string[]).filter((t) => typeof t === 'string' && t.trim() !== '')
     : undefined;
+
+  logVerbose(`include list: ${includeList.length > 0 ? includeList.join(', ') : '(all files)'}`);
+  logVerbose(
+    `allowed themes: ${allowedThemes !== undefined ? allowedThemes.join(', ') : 'light, dark (default)'}`
+  );
 
   // Copy everything from template/
   console.log(`\n⏳ Scaffolding project from template...`);

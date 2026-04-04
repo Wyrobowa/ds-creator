@@ -1,3 +1,4 @@
+import { logVerbose } from '../logger.js';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 
@@ -122,6 +123,12 @@ export async function pruneThemesAndTokens(
         await fs.promises.writeFile(tokensPath, next, 'utf8');
       }
     }
+  }
+
+  if (prunedThemes.length > 0) {
+    logVerbose(`pruned themes: ${prunedThemes.join(', ')}`);
+  } else {
+    logVerbose('no themes pruned');
   }
 
   return prunedThemes;
