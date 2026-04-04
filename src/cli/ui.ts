@@ -46,7 +46,8 @@ export async function runCommand(
   try {
     await execa(command, args, { cwd, stdio: 'inherit' });
   } catch (error) {
-    console.error(`\n❌ Failed to ${description.toLowerCase()}.`);
+    const cmd = [command, ...args].join(' ');
+    console.error(`\n❌ Failed to ${description.toLowerCase()}: \`${cmd}\``);
     throw error;
   }
 }
