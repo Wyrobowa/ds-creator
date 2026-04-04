@@ -7,6 +7,7 @@ import * as process from 'node:process';
 export async function promptViewStorybook(): Promise<boolean> {
   const canPrompt = process.stdin.isTTY && process.stdout.isTTY;
   if (!canPrompt) {
+    console.warn('[headless] No TTY detected — skipping Storybook prompt');
     return false;
   }
 

@@ -20,6 +20,7 @@ const CHOICES = [
 export async function promptTokenUnit(defaultUnit: TokenUnit = 'rem'): Promise<TokenUnit> {
   const canPrompt = process.stdin.isTTY && process.stdout.isTTY;
   if (!canPrompt) {
+    console.warn(`[headless] No TTY detected — using token unit: ${defaultUnit}`);
     return defaultUnit;
   }
 
