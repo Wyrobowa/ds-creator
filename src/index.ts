@@ -10,6 +10,7 @@ import { MESSAGES } from './consts.js';
 import { loadConfig } from './core/loadConfig.js';
 import { resolveTemplateInfo } from './core/resolveTemplateInfo.js';
 import { scaffoldProject } from './core/scaffoldProject.js';
+import { CliError, EXIT_CODES } from './errors.js';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as process from 'node:process';
@@ -29,14 +30,14 @@ async function resolveTargetDir(
     // Headless safety: require --force
     if (fs.existsSync(targetDir) && !process.stdin.isTTY && !force) {
       console.error(MESSAGES.DIR_EXISTS_ERROR(resolvedName));
-      process.exit(1);
+      process.exit(EXIT_CODES.INPUT);
     }
 
     const status = await ensureEmptyTargetDir({ targetDir, displayName: resolvedName, force });
 
     if (status === 'cancelled') {
       console.log(MESSAGES.CANCELLED);
-      process.exit(1);
+      process.exit(EXIT_CODES.INPUT);
     }
 
     if (status === 'ok') {
@@ -47,7 +48,7 @@ async function resolveTargetDir(
     const nextName = await promptProjectName(MESSAGES.RENAME_PROMPT);
     if (!nextName) {
       console.log(MESSAGES.CANCELLED);
-      process.exit(1);
+      process.exit(EXIT_CODES.INPUT);
     }
     resolvedName = nextName;
   }
@@ -69,7 +70,7 @@ async function main() {
     projectName = await promptProjectName();
     if (!projectName) {
       console.log(MESSAGES.CANCELLED);
-      process.exit(1);
+      process.exit(EXIT_CODES.INPUT);
     }
   }
 
@@ -101,5 +102,5 @@ async function main() {
 
 main().catch((err) => {
   console.error(MESSAGES.ERROR_PREFIX, err?.message ?? err);
-  process.exit(1);
+  process.exit(err instanceof CliError ? err.exitCode : EXIT_CODES.ERROR);
 });

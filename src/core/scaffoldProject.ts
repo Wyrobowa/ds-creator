@@ -8,6 +8,7 @@ import {
   pruneStorybookThemes,
 } from './templatePruning.js';
 import type { TokenUnit } from '../cli/promptTokenUnit.js';
+import { CliError, EXIT_CODES } from '../errors.js';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 
@@ -100,7 +101,7 @@ export async function scaffoldProject({
   tokenUnit,
 }: Params) {
   if (!fs.existsSync(templateDir)) {
-    throw new Error(`Template folder not found: ${templateDir}`);
+    throw new CliError(`Template folder not found: ${templateDir}`, EXIT_CODES.TEMPLATE);
   }
 
   const templateConfig = readTemplateConfig(templatePackageJsonPath);
@@ -134,7 +135,7 @@ export async function scaffoldProject({
   // Patch package.json name
   const pkgPath = path.join(targetDir, 'package.json');
   if (!fs.existsSync(pkgPath)) {
-    throw new Error(`Template is missing package.json: ${pkgPath}`);
+    throw new CliError(`Template is missing package.json: ${pkgPath}`, EXIT_CODES.TEMPLATE);
   }
 
   const pkgRaw = await fs.promises.readFile(pkgPath, 'utf8');
@@ -142,7 +143,7 @@ export async function scaffoldProject({
   const normalizedPkgName = normalizePackageName(projectName);
 
   if (!normalizedPkgName || normalizedPkgName === '') {
-    throw new Error('Project name results in an empty package name.');
+    throw new CliError('Project name results in an empty package name.', EXIT_CODES.INPUT);
   }
 
   console.log(`\n📦 Your new DS package name: ${normalizedPkgName}`);
