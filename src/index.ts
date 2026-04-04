@@ -7,6 +7,7 @@ import { promptTokenUnit } from './cli/promptTokenUnit.js';
 import { resolveProjectName } from './cli/resolveProjectName.js';
 import { promptViewStorybook, printNextSteps, runCommand } from './cli/ui.js';
 import { MESSAGES } from './consts.js';
+import { loadConfig } from './core/loadConfig.js';
 import { resolveTemplateInfo } from './core/resolveTemplateInfo.js';
 import { scaffoldProject } from './core/scaffoldProject.js';
 import * as fs from 'node:fs';
@@ -60,7 +61,8 @@ async function main() {
     return;
   }
 
-  const force = args.includes('--force');
+  const config = loadConfig(cwd);
+  const force = args.includes('--force') || config.force === true;
   let projectName = resolveProjectName(args);
 
   if (!projectName) {
@@ -71,7 +73,7 @@ async function main() {
     }
   }
 
-  const tokenUnit = await promptTokenUnit();
+  const tokenUnit = await promptTokenUnit(config.unit);
 
   console.log(`\n🔍 Resolving template...`);
   const templateInfo = resolveTemplateInfo();
