@@ -146,6 +146,10 @@ export async function pruneStorybookThemes(
     const raw = await fs.promises.readFile(previewPath, 'utf8');
     const next = raw
       .split('\n')
+      // Remove any line (imports, object entries, or associated comments) that
+      // references a pruned theme name. This is intentional: theme-specific
+      // comment lines (e.g. "// Retro theme") are also cleaned up along with
+      // the code lines they annotate.
       .filter((line) => !themePattern.test(line))
       .join('\n')
       .replace(/\n{3,}/g, '\n\n');
