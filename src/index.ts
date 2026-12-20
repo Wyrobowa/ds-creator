@@ -15,10 +15,11 @@ import { setVerbose } from './logger.js';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as process from 'node:process';
+import { fileURLToPath } from 'node:url';
 
 const cwd = fs.realpathSync(process.cwd());
 
-async function resolveTargetDir(
+export async function resolveTargetDir(
   baseDir: string,
   initialName: string,
   force: boolean
@@ -55,7 +56,7 @@ async function resolveTargetDir(
   }
 }
 
-async function main() {
+export async function main() {
   const args = process.argv.slice(2);
 
   if (args.includes('--help') || args.includes('-h')) {
@@ -102,7 +103,18 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(MESSAGES.ERROR_PREFIX, err?.message ?? err);
-  process.exit(err instanceof CliError ? err.exitCode : EXIT_CODES.ERROR);
-});
+// Only auto-run when executed directly (not when imported by tests or other modules).
+const isMain = (() => {
+  try {
+    return fileURLToPath(import.meta.url) === fs.realpathSync(process.argv[1] ?? '');
+  } catch {
+    return false;
+  }
+})();
+
+if (isMain) {
+  main().catch((err) => {
+    console.error(MESSAGES.ERROR_PREFIX, err?.message ?? err);
+    process.exit(err instanceof CliError ? err.exitCode : EXIT_CODES.ERROR);
+  });
+}
