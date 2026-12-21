@@ -60,6 +60,10 @@ When `include` is provided, only those paths are copied into the generated proje
 
 ## 📚 Documentation
 
-- CLI usage: `docs/CLI.md`
-- Contributing & local dev: `docs/CONTRIBUTING.md`
-- Releases & automation: `docs/RELEASES.md`
+- CLI usage: [docs/cli.md](docs/cli.md)
+- Contributing & local dev: [docs/contributing.md](docs/contributing.md)
+- Releases & automation: [docs/releases.md](docs/releases.md)
+
+## 📄 License
+
+[MIT](LICENSE)
