@@ -16,8 +16,8 @@ The project uses a single **Main Workflow** that handles verification for the CL
     - It creates a new Git tag and pushes it automatically.
 3.  **Automatic Release**:
     - The `release` workflow triggers on `v*` tags.
-    - It creates a GitHub Release with generated release notes.
-    - It automatically publishes the package to the public npm registry.
+    - It publishes the package to the public npm registry.
+    - Only after a successful publish does it create a GitHub Release with generated release notes, so a failed publish never leaves a release behind.
 
 ### Release scripts
 
