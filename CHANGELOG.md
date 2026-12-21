@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.2.3](https://github.com/wyrobowa/ds-creator/compare/v0.2.2...v0.2.3) (2026-12-21)
+
+### Features
+
+- add --verbose flag for detailed scaffolding output ([b92bc98](https://github.com/wyrobowa/ds-creator/commit/b92bc985e1a3a6a4f4b43e7a5abcc035dcf54e0a))
+- add .ds-creator.json config file support for unit and force defaults ([c9c0f3b](https://github.com/wyrobowa/ds-creator/commit/c9c0f3b8c78416ff652da20c82e44886319accd3))
+- differentiate exit codes for input, template, and system errors ([952d872](https://github.com/wyrobowa/ds-creator/commit/952d872afd2bddc5b1040a0a08d40c8a659fb593))
+- warn when headless mode silently applies defaults ([6b3d6c4](https://github.com/wyrobowa/ds-creator/commit/6b3d6c4a0986154c3b0cbc1d989ad804a715ea77))
+
+### Bug Fixes
+
+- **prompt:** validate project name rejects ., .., and absolute paths at prompt time ([145a8a5](https://github.com/wyrobowa/ds-creator/commit/145a8a5265916e4af5eb65639bad103657f10be0))
+- **ui:** include failed command in runCommand error message ([53f3722](https://github.com/wyrobowa/ds-creator/commit/53f372265bcbe81322d303731150de14a7b34c4a))
+
 ### [0.2.2](https://github.com/wyrobowa/ds-creator/compare/v0.2.1...v0.2.2) (2026-04-03)
 
 ### [0.2.1](https://github.com/wyrobowa/ds-creator/compare/v0.2.0...v0.2.1) (2026-03-29)
