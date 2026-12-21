@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.2.4](https://github.com/Wyrobowa/ds-creator/compare/v0.2.3...v0.2.4) (2026-12-21)
+
+### Bug Fixes
+
+- match repository URL case so npm provenance validates ([eedb74f](https://github.com/Wyrobowa/ds-creator/commit/eedb74f7682a65980ab24b70434c0883bc4c0d91))
+
 ### [0.2.3](https://github.com/wyrobowa/ds-creator/compare/v0.2.2...v0.2.3) (2026-12-21)
 
 ### Features
