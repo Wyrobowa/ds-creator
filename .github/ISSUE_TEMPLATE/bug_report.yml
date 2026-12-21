@@ -1,0 +1,29 @@
+name: Bug report
+description: Something in ds-creator does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you ran, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: The exact command you ran and its output.
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: ds-creator version
+      placeholder: e.g. 0.2.2
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Node.js version and OS
+      placeholder: e.g. Node 24.1, macOS 15
