@@ -17,10 +17,13 @@ const preview: Preview = {
     },
   },
 
+  initialGlobals: {
+    theme: 'light',
+  },
+
   globalTypes: {
     theme: {
       name: 'Theme',
-      defaultValue: 'light',
       toolbar: {
         icon: 'mirror',
         items: [
