@@ -4,8 +4,10 @@ updates:
     directory: '/'
     schedule:
       interval: 'weekly'
-    allow:
-      - dependency-type: 'all'
+    # Direct dependencies only (the default). With dependency-type 'all', every
+    # indirect package in the lockfile got its own ungrouped PR. Indirect
+    # packages still move when their parents update, and security fixes for
+    # them still arrive as security updates.
     open-pull-requests-limit: 10
     # typescript-eslint does not support TypeScript 7 yet, and a TS 7 bump makes
     # eslint fail at config load, which reds the whole verify job.
