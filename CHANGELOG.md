@@ -8,8 +8,6 @@ All notable changes to this project will be documented in this file. See [standa
 
 - ds-creator now requires Node.js 24 or newer.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-
 ### Features
 
 - require Node 24 and upgrade execa to 10 ([d23c672](https://github.com/Wyrobowa/ds-creator/commit/d23c672d6f56611dac2278116ac5d287b4a527fd))

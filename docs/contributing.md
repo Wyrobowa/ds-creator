@@ -11,13 +11,10 @@
 npm install
 ```
 
-Note: `tharaday` is only required if you want to bundle the default template from npmjs.
-
 ## Scripts
 
-- `npm run dev`: Run the CLI tool locally using `tsx`. **Note: You must run `npm run bundle-template` at least once before running this.**
-- `npm run bundle-template`: Bundles the default template into the local `template/` directory.
-- `npm run build`: Bundles the template and compiles the TypeScript source code to `dist/`.
+- `npm run dev`: Run the CLI tool locally using `tsx`.
+- `npm run build`: Compile the TypeScript source code to `dist/`.
 - `npm run start`: Run the compiled CLI tool from `dist/`.
 - `npm run lint`: Run ESLint across the project.
 - `npm run format:fix`: Format the codebase with Prettier.
@@ -25,19 +22,21 @@ Note: `tharaday` is only required if you want to bundle the default template fro
 
 ## Template Development
 
-By default, the project uses the template bundled in the `template/` directory.
+The starter that every generated project is copied from lives in `template/`. Edit it directly.
+It is a standalone project with its own `package.json`, ESLint and Prettier config; this repo's
+lint and format checks skip it.
 
-### Refreshing the Template
+The `dsCreator.include` list in `template/package.json` decides which paths are copied into a
+generated project. A new top-level file in `template/` must be added there, or it is left out.
 
-To ensure your local `template/` directory is up to date:
+CI scaffolds a project from the starter and runs its install, lint, format check, tests, build
+and Storybook build (the `starter` job in `.github/workflows/main.yml`). To do the same locally:
 
-1. Ensure a template source is available by installing `tharaday` manually: `npm install tharaday --no-save`.
-2. Run `npm run bundle-template`.
-3. Run `npm run dev -- your-project-name`.
-
-### Manual Override
-
-Template overrides are not supported right now. Use the bundled default template.
+```bash
+npm run build
+cd "$(mktemp -d)" && node /path/to/ds-creator/dist/index.js my-ds < /dev/null
+cd my-ds && npm install && npm run lint && npm run format && npm test && npm run build
+```
 
 ## Quality Checks
 

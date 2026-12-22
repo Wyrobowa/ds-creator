@@ -29,7 +29,7 @@ export function printNextSteps(projectPath: string) {
     `cd ${projectPath}`,
     'npm install',
     `npm run storybook  # then open ${STORYBOOK_URL}`,
-    'open docs/GETTING_STARTED.md',
+    'open README.md',
   ];
 
   console.log(MESSAGES.SUCCESS);
