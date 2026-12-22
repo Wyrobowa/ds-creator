@@ -3,8 +3,16 @@ updates:
   - package-ecosystem: 'npm'
     directory: '/'
     schedule:
-      interval: 'daily'
+      interval: 'weekly'
+    allow:
+      - dependency-type: 'all'
     open-pull-requests-limit: 10
+    # typescript-eslint does not support TypeScript 7 yet, and a TS 7 bump makes
+    # eslint fail at config load, which reds the whole verify job.
+    # https://github.com/typescript-eslint/typescript-eslint/issues/10940
+    ignore:
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
     groups:
       security:
         applies-to: 'security-updates'
@@ -13,10 +21,27 @@ updates:
       dependencies:
         patterns:
           - '*'
+        # Majors deliberately fall outside the group so each arrives as its own
+        # reviewable PR — a grouped bump that happened to include three majors is
+        # how flowdo's main went red (WYR-42, WYR-43).
         update-types:
           - 'minor'
           - 'patch'
+
+  # Without this, action versions are never bumped automatically — which is how
+  # the account drifted onto Node 20 actions unnoticed until days before the
+  # runner removal.
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:
-      interval: 'daily'
+      interval: 'weekly'
+    groups:
+      actions:
+        patterns:
+          - '*'
+        # Majors deliberately fall outside the group so each arrives as its own
+        # reviewable PR — a grouped bump that happened to include three majors is
+        # how flowdo's main went red (WYR-42, WYR-43).
+        update-types:
+          - 'minor'
+          - 'patch'
