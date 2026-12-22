@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### [0.3.2](https://github.com/Wyrobowa/ds-creator/compare/v0.3.1...v0.3.2) (2026-12-22)
 
+### Dependencies
+
+- starter template: Storybook 11, Vitest 5, jsdom 31, jest-dom 8, vite-plugin-dts 5 and React 19.3, plus minor and patch updates; `@types/node` pinned to v24 to match `engines.node` ([11b454e](https://github.com/Wyrobowa/ds-creator/commit/11b454e))
+
 ### [0.3.1](https://github.com/Wyrobowa/ds-creator/compare/v0.3.0...v0.3.1) (2026-12-22)
 
 ## [0.3.0](https://github.com/Wyrobowa/ds-creator/compare/v0.2.4...v0.3.0) (2026-12-22)
