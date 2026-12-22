@@ -27,6 +27,7 @@ ds-creator my-design-system
 
 - `[project-name]`: Output directory name.
 - `--force`: Overwrite an existing directory.
+- `--verbose`: Print detailed scaffolding information.
 - `-h, --help`: Show help info.
 
 ## Output Location
@@ -37,20 +38,7 @@ The CLI creates the new design system in your current working directory.
 
 The `ds-creator` package is published to the public npm registry. You do not need any special authentication or registry configuration to run the tool via `npx`.
 
-## Template Sources
+## Template Source
 
-By default, the CLI uses the bundled `tharaday` template. This means it works offline and without needing to authenticate with private registries for basic usage.
-
-## Template Allowlist
-
-Template packages can define an allowlist in their `package.json`:
-
-```json
-{
-  "dsCreator": {
-    "include": ["package.json", "src", ".storybook"]
-  }
-}
-```
-
-When `include` is present, only those paths are copied into the generated project.
+The CLI always uses the starter bundled in the package (the `template/` directory of this repo),
+so it works offline and needs no registry access. Custom templates are not supported.

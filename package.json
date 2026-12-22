@@ -98,5 +98,6 @@
       "typescript": "$typescript"
     },
     "handlebars": "^4.7.9"
-  }
+  },
+  "description": "Scaffold a ready-to-use React design system: components, tokens, Storybook and tests."
 }

@@ -1,13 +1,13 @@
 # Design System Creator (ds-creator)
 
 `ds-creator` is a CLI tool for creating a modern, production-ready Design System in seconds.
-It scaffolds a new project from a template package (default: `tharaday`) or a local template
-directory, so you can focus on building components instead of setting up tooling.
+It scaffolds a new React component library from a starter bundled with the CLI, so you can
+focus on building components instead of setting up tooling.
 
 ## 🌟 Features
 
-- **Template-driven**: Uses a published package or local folder as the scaffold source.
-- **Design tokens**: Can apply unit conversions (rem/em/px) to generated tokens.
+- **Works offline**: The starter ships inside the package; nothing else is downloaded.
+- **Design tokens**: Choose rem, em or px for the generated tokens.
 - **Fast start**: Creates a ready-to-work project structure in seconds.
 
 ## 🚀 Quick Start
@@ -35,28 +35,21 @@ ds-creator my-design-system
 
 - `[project-name]`: Output directory name.
 - `--force`: Overwrite an existing directory.
+- `--verbose`: Print detailed scaffolding information.
 - `-h, --help`: Show help info.
+
+Requires Node.js 24 or newer.
 
 ## 📦 What's Included?
 
-The generated design system matches whatever your template provides (components, tooling,
-tokens, etc.). By default it uses the `tharaday` template.
+The generated project is a small, working design system you can grow:
 
-## 🔧 Template Sources
-
-By default, `ds-creator` comes with a bundled version of the `tharaday` template, allowing it to work out-of-the-box without extra downloads.
-
-Template packages can define an allowlist in `package.json`:
-
-```json
-{
-  "dsCreator": {
-    "include": ["package.json", "src", ".storybook"]
-  }
-}
-```
-
-When `include` is provided, only those paths are copied into the generated project.
+- React + TypeScript components, starting with a `Button`
+- CSS design tokens with light and dark themes
+- Storybook for documenting components
+- Vitest + Testing Library for unit tests
+- ESLint and Prettier
+- A Vite library build that outputs `dist/ds.js` and `dist/ds.css`
 
 ## 📚 Documentation
 
