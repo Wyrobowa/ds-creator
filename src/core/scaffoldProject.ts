@@ -187,8 +187,9 @@ export async function scaffoldProject({
   if (brand) {
     const applied = await applyBrandColor(targetDir, brand);
     if (applied) {
+      const { light, dark } = applied;
       console.log(
-        `🎨 Brand colour ${applied.brand}, with ${applied.text} text on it (${applied.contrast.toFixed(1)}:1 contrast)`
+        `🎨 Brand colour ${applied.brand}: ${light.text} text in the light theme (${light.contrast.toFixed(1)}:1), ${dark.text} text in the dark theme (${dark.contrast.toFixed(1)}:1)`
       );
     }
   }

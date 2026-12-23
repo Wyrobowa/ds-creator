@@ -2,7 +2,7 @@ import { logVerbose } from '../logger.js';
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 
-export const DEFAULT_BRAND = '#3b82f6';
+export const DEFAULT_BRAND = '#2360e6';
 
 const LIGHT_TEXT = { token: 'var(--neutral-0)', hex: '#ffffff', name: 'white' } as const;
 const DARK_TEXT = { token: 'var(--neutral-950)', hex: '#09090b', name: 'dark' } as const;
@@ -18,6 +18,16 @@ export function normalizeHex(input: string): string | null {
   const full = hex.length === 3 ? [...hex].map((c) => c + c).join('') : hex;
 
   return `#${full}`;
+}
+
+/** Same result as CSS `color-mix(in srgb, <hex> <weight>, <other>)`. */
+export function mixHex(hex: string, weight: number, other: string): string {
+  const channel = (value: string, i: number) => parseInt(value.slice(i, i + 2), 16);
+
+  return `#${[1, 3, 5]
+    .map((i) => Math.round(channel(hex, i) * weight + channel(other, i) * (1 - weight)))
+    .map((v) => v.toString(16).padStart(2, '0'))
+    .join('')}`;
 }
 
 function luminance(hex: string): number {
@@ -51,11 +61,31 @@ async function replaceInFile(filePath: string, pattern: RegExp, replacement: str
   return true;
 }
 
-export type BrandResult = { brand: string; text: 'white' | 'dark'; contrast: number };
+type TextChoice = { text: 'white' | 'dark'; contrast: number };
+
+export type BrandResult = { brand: string; light: TextChoice; dark: TextChoice };
 
 /**
- * Sets `--brand` in `src/styles/tokens.css` (every other brand shade is mixed from it) and
- * picks whichever text colour, white or dark, reads better on it for both themes.
+ * Where each theme puts `--ds-brand`: light.css uses `--brand-500` (the colour itself) and
+ * dark.css uses `--brand-400` (75% brand, 25% white), as tokens.css mixes it.
+ */
+const THEME_BRAND_SURFACE = {
+  light: (brand: string) => brand,
+  dark: (brand: string) => mixHex(brand, 0.75, '#ffffff'),
+} as const;
+
+function readableText(surface: string) {
+  const onLight = contrastRatio(surface, LIGHT_TEXT.hex);
+  const onDark = contrastRatio(surface, DARK_TEXT.hex);
+
+  return onLight >= onDark
+    ? { ...LIGHT_TEXT, contrast: onLight }
+    : { ...DARK_TEXT, contrast: onDark };
+}
+
+/**
+ * Sets `--brand` in `src/styles/tokens.css` (every other brand shade is mixed from it) and, per
+ * theme, picks whichever text colour, white or dark, reads better on that theme's brand surface.
  * Leaves the template untouched for the default brand colour.
  */
 export async function applyBrandColor(
@@ -78,17 +108,22 @@ export async function applyBrandColor(
     return null;
   }
 
-  const onLight = contrastRatio(brand, LIGHT_TEXT.hex);
-  const onDark = contrastRatio(brand, DARK_TEXT.hex);
-  const text = onLight >= onDark ? LIGHT_TEXT : DARK_TEXT;
+  const result: BrandResult = {
+    brand,
+    light: { text: 'white', contrast: 0 },
+    dark: { text: 'white', contrast: 0 },
+  };
 
-  for (const theme of ['light', 'dark']) {
+  for (const theme of ['light', 'dark'] as const) {
+    const choice = readableText(THEME_BRAND_SURFACE[theme](brand));
+    result[theme] = { text: choice.name, contrast: choice.contrast };
+
     await replaceInFile(
       path.join(stylesDir, 'themes', `${theme}.css`),
       /--ds-text-on-brand:\s*[^;]+;/,
-      `--ds-text-on-brand: ${text.token};`
+      `--ds-text-on-brand: ${choice.token};`
     );
   }
 
-  return { brand, text: text.name, contrast: Math.max(onLight, onDark) };
+  return result;
 }

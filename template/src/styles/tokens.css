@@ -17,7 +17,7 @@
   /* --- PRIMARY / BRAND PALETTE --- */
   /* Replace --brand with your brand color */
 
-  --brand: #3b82f6;
+  --brand: #2360e6;
   --brand-50: color-mix(in srgb, var(--brand) 10%, #ffffff);
   --brand-100: color-mix(in srgb, var(--brand) 20%, #ffffff);
   --brand-200: color-mix(in srgb, var(--brand) 35%, #ffffff);
