@@ -45,4 +45,9 @@ describe('template integrity', () => {
 
     expect(missing).toEqual([]);
   });
+
+  it('ships the ignore file as _gitignore, because npm drops .gitignore from packages', () => {
+    expect(fs.existsSync(path.join(templateDir, '_gitignore'))).toBe(true);
+    expect(fs.existsSync(path.join(templateDir, '.gitignore'))).toBe(false);
+  });
 });

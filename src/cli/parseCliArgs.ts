@@ -11,6 +11,7 @@ export type CliArgs = {
   help: boolean;
   yes: boolean;
   install: boolean;
+  git: boolean;
   unit?: TokenUnit;
 };
 
@@ -27,6 +28,7 @@ export function parseCliArgs(argv: string[]): CliArgs {
         help: { type: 'boolean', short: 'h', default: false },
         yes: { type: 'boolean', short: 'y', default: false },
         install: { type: 'boolean', default: true },
+        git: { type: 'boolean', default: true },
         unit: { type: 'string' },
       },
     });
@@ -61,6 +63,7 @@ export function parseCliArgs(argv: string[]): CliArgs {
     help: values.help,
     yes: values.yes,
     install: values.install,
+    git: values.git,
     unit: unit as TokenUnit | undefined,
   };
 }

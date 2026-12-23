@@ -149,15 +149,26 @@ describe('ds-creator CLI', () => {
     }
   });
 
-  it('--yes creates the default project without asking, using --unit', async () => {
+  it('--yes creates the default project with git, without asking, using --unit', async () => {
     const tmp = mkTempDir();
 
     const result = await execa('node', [distEntry, '--yes', '--unit', 'px', '--no-install'], {
       cwd: tmp,
       reject: false,
+      env: {
+        GIT_AUTHOR_NAME: 'Test',
+        GIT_AUTHOR_EMAIL: 'test@example.com',
+        GIT_COMMITTER_NAME: 'Test',
+        GIT_COMMITTER_EMAIL: 'test@example.com',
+      },
     });
 
     expect(result.exitCode).toBe(0);
+    const projectDir = path.join(tmp, 'my-design-system');
+    expect(fs.existsSync(path.join(projectDir, '.gitignore'))).toBe(true);
+    expect(fs.existsSync(path.join(projectDir, '_gitignore'))).toBe(false);
+    const { stdout: log } = await execa('git', ['log', '--format=%s'], { cwd: projectDir });
+    expect(log).toBe('Initial commit from ds-creator');
     const tokens = fs.readFileSync(
       path.join(tmp, 'my-design-system', 'src', 'styles', 'tokens.css'),
       'utf8'
