@@ -25,25 +25,27 @@
   --ds-brand-active: var(--brand-200);
   --ds-brand-subtle: var(--brand-950);
 
-  /* Semantic intents */
-  --ds-success: var(--success-500);
-  --ds-success-hover: var(--success-400);
-  --ds-success-active: var(--success-300);
+  /* Semantic intents: 400 and lighter, so dark text and intent-coloured text both read */
+  --ds-text-on-intent: var(--neutral-950);
+
+  --ds-success: var(--success-400);
+  --ds-success-hover: var(--success-300);
+  --ds-success-active: var(--success-200);
   --ds-success-subtle: var(--success-950);
 
-  --ds-warning: var(--warning-500);
-  --ds-warning-hover: var(--warning-400);
-  --ds-warning-active: var(--warning-300);
+  --ds-warning: var(--warning-400);
+  --ds-warning-hover: var(--warning-300);
+  --ds-warning-active: var(--warning-200);
   --ds-warning-subtle: var(--warning-950);
 
-  --ds-danger: var(--danger-500);
-  --ds-danger-hover: var(--danger-400);
-  --ds-danger-active: var(--danger-300);
+  --ds-danger: var(--danger-400);
+  --ds-danger-hover: var(--danger-300);
+  --ds-danger-active: var(--danger-200);
   --ds-danger-subtle: var(--danger-950);
 
-  --ds-neutral: var(--neutral-500);
-  --ds-neutral-hover: var(--neutral-400);
-  --ds-neutral-active: var(--neutral-300);
+  --ds-neutral: var(--neutral-400);
+  --ds-neutral-hover: var(--neutral-300);
+  --ds-neutral-active: var(--neutral-200);
   --ds-neutral-subtle: var(--neutral-900);
 
   /* Disabled */

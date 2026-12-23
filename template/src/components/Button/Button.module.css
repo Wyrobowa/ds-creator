@@ -75,6 +75,7 @@
 
 .solid.neutral {
   background-color: var(--ds-neutral);
+  color: var(--ds-text-on-intent);
 }
 .solid.neutral:hover:not(:disabled) {
   background-color: var(--ds-neutral-hover);
@@ -85,6 +86,7 @@
 
 .solid.success {
   background-color: var(--ds-success);
+  color: var(--ds-text-on-intent);
 }
 .solid.success:hover:not(:disabled) {
   background-color: var(--ds-success-hover);
@@ -95,6 +97,7 @@
 
 .solid.warning {
   background-color: var(--ds-warning);
+  color: var(--ds-text-on-intent);
 }
 .solid.warning:hover:not(:disabled) {
   background-color: var(--ds-warning-hover);
@@ -105,6 +108,7 @@
 
 .solid.danger {
   background-color: var(--ds-danger);
+  color: var(--ds-text-on-intent);
 }
 .solid.danger:hover:not(:disabled) {
   background-color: var(--ds-danger-hover);
@@ -137,12 +141,12 @@
 }
 .outline.neutral:hover:not(:disabled) {
   background-color: var(--ds-neutral-hover);
-  color: var(--ds-text-on-brand);
+  color: var(--ds-text-on-intent);
   border-color: var(--ds-neutral-hover);
 }
 .outline.neutral:active:not(:disabled) {
   background-color: var(--ds-neutral-active);
-  color: var(--ds-text-on-brand);
+  color: var(--ds-text-on-intent);
   border-color: var(--ds-neutral-active);
 }
 
@@ -153,7 +157,7 @@
 .outline.success:hover:not(:disabled) {
   background-color: var(--ds-success-hover);
   border-color: var(--ds-success-hover);
-  color: var(--ds-text-on-brand);
+  color: var(--ds-text-on-intent);
 }
 .outline.success:active:not(:disabled) {
   background-color: var(--ds-success-active);
@@ -167,7 +171,7 @@
 .outline.warning:hover:not(:disabled) {
   background-color: var(--ds-warning-hover);
   border-color: var(--ds-warning-hover);
-  color: var(--ds-text-on-brand);
+  color: var(--ds-text-on-intent);
 }
 .outline.warning:active:not(:disabled) {
   background-color: var(--ds-warning-active);
@@ -181,7 +185,7 @@
 .outline.danger:hover:not(:disabled) {
   background-color: var(--ds-danger-hover);
   border-color: var(--ds-danger-hover);
-  color: var(--ds-text-on-brand);
+  color: var(--ds-text-on-intent);
 }
 .outline.danger:active:not(:disabled) {
   background-color: var(--ds-danger-active);
