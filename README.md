@@ -55,6 +55,7 @@ The generated project is a small, working design system you can grow:
 - Vitest + Testing Library for unit tests
 - ESLint and Prettier
 - A Vite library build that outputs `dist/ds.js` and `dist/ds.css`
+- `AGENTS.md` (and a `CLAUDE.md` pointing to it) so AI coding agents follow the same conventions
 
 For an example of where this setup can lead, see [Tharaday](https://github.com/Wyrobowa/tharaday),
 a design system with 43 components built on the same stack ([live Storybook](https://wyrobowa.github.io/tharaday/)).
