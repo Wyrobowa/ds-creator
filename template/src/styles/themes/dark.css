@@ -19,10 +19,10 @@
   --ds-ring: var(--brand-400);
   --ds-ring-offset: var(--ds-surface-0);
 
-  /* Brand */
-  --ds-brand: var(--brand-500);
-  --ds-brand-hover: var(--brand-400);
-  --ds-brand-active: var(--brand-300);
+  /* Brand: a lighter shade than in the light theme, so it reads on dark surfaces */
+  --ds-brand: var(--brand-400);
+  --ds-brand-hover: var(--brand-300);
+  --ds-brand-active: var(--brand-200);
   --ds-brand-subtle: var(--brand-950);
 
   /* Semantic intents */

@@ -4,6 +4,7 @@ import {
   applyBrandColor,
   contrastRatio,
   DEFAULT_BRAND,
+  mixHex,
   normalizeHex,
 } from '../../core/applyBrandColor.js';
 import * as fs from 'node:fs';
@@ -29,6 +30,36 @@ describe('contrastRatio', () => {
   it('matches the WCAG extremes', () => {
     expect(contrastRatio('#000000', '#ffffff')).toBeCloseTo(21, 1);
     expect(contrastRatio('#777777', '#777777')).toBeCloseTo(1, 5);
+  });
+});
+
+describe('mixHex', () => {
+  it('mixes like color-mix in srgb', () => {
+    expect(mixHex('#000000', 0.5, '#ffffff')).toBe('#808080');
+    expect(mixHex('#2360e6', 0.75, '#ffffff')).toBe('#5a88ec');
+  });
+});
+
+describe('default brand colour', () => {
+  // The pairs the starter's light.css and dark.css put together
+  const brand400 = mixHex(DEFAULT_BRAND, 0.75, '#ffffff');
+
+  it.each([
+    ['white text on the light theme brand', DEFAULT_BRAND, '#ffffff'],
+    [
+      'brand text on the light theme brand-50',
+      DEFAULT_BRAND,
+      mixHex(DEFAULT_BRAND, 0.1, '#ffffff'),
+    ],
+    ['dark text on the dark theme brand-400', brand400, '#09090b'],
+    ['brand-400 text on the dark surface', brand400, '#09090b'],
+    [
+      'brand-400 text on the dark theme brand-950',
+      brand400,
+      mixHex(DEFAULT_BRAND, 0.25, '#000000'),
+    ],
+  ])('meets WCAG AA (4.5:1) for %s', (_name, a, b) => {
+    expect(contrastRatio(a, b)).toBeGreaterThanOrEqual(4.5);
   });
 });
 
@@ -67,9 +98,9 @@ describe('applyBrandColor', () => {
   });
 
   it('uses white text on a dark brand colour in both themes', async () => {
-    const result = await applyBrandColor(tmp, '#7c3aed');
+    const result = await applyBrandColor(tmp, '#1e3a8a');
 
-    expect(result).toMatchObject({ text: 'white' });
+    expect(result).toMatchObject({ light: { text: 'white' }, dark: { text: 'white' } });
     expect(theme('light')).toContain('--ds-text-on-brand: var(--neutral-0);');
     expect(theme('dark')).toContain('--ds-text-on-brand: var(--neutral-0);');
   });
@@ -77,9 +108,17 @@ describe('applyBrandColor', () => {
   it('uses dark text on a light brand colour in both themes', async () => {
     const result = await applyBrandColor(tmp, '#facc15');
 
-    expect(result?.text).toBe('dark');
-    expect(result?.contrast).toBeGreaterThan(4.5);
+    expect(result).toMatchObject({ light: { text: 'dark' }, dark: { text: 'dark' } });
+    expect(result?.light.contrast).toBeGreaterThan(4.5);
     expect(theme('light')).toContain('--ds-text-on-brand: var(--neutral-950);');
+    expect(theme('dark')).toContain('--ds-text-on-brand: var(--neutral-950);');
+  });
+
+  it('chooses per theme, because the dark theme uses the lighter --brand-400', async () => {
+    const result = await applyBrandColor(tmp, '#7c3aed');
+
+    expect(result).toMatchObject({ light: { text: 'white' }, dark: { text: 'dark' } });
+    expect(theme('light')).toContain('--ds-text-on-brand: var(--neutral-0);');
     expect(theme('dark')).toContain('--ds-text-on-brand: var(--neutral-950);');
   });
 

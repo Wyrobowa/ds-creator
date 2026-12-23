@@ -33,7 +33,7 @@ describe('promptBrandColor', () => {
 
     expect(await promptBrandColor()).toBe('#e11d48');
     expect(prompts).toHaveBeenCalledWith(
-      expect.objectContaining({ message: MESSAGES.BRAND_PROMPT, initial: '#3b82f6' }),
+      expect.objectContaining({ message: MESSAGES.BRAND_PROMPT, initial: '#2360e6' }),
       expect.anything()
     );
   });
