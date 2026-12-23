@@ -25,20 +25,22 @@
   --ds-brand-active: var(--brand-700);
   --ds-brand-subtle: var(--brand-50);
 
-  /* Semantic intents */
+  /* Semantic intents: 600 and darker, so white text and intent-coloured text both read */
+  --ds-text-on-intent: var(--neutral-0);
+
   --ds-success: var(--success-600);
   --ds-success-hover: var(--success-700);
   --ds-success-active: var(--success-800);
   --ds-success-subtle: var(--success-50);
 
-  --ds-warning: var(--warning-500);
-  --ds-warning-hover: var(--warning-600);
-  --ds-warning-active: var(--warning-700);
+  --ds-warning: var(--warning-600);
+  --ds-warning-hover: var(--warning-700);
+  --ds-warning-active: var(--warning-800);
   --ds-warning-subtle: var(--warning-50);
 
-  --ds-danger: var(--danger-500);
-  --ds-danger-hover: var(--danger-600);
-  --ds-danger-active: var(--danger-700);
+  --ds-danger: var(--danger-600);
+  --ds-danger-hover: var(--danger-700);
+  --ds-danger-active: var(--danger-800);
   --ds-danger-subtle: var(--danger-50);
 
   --ds-neutral: var(--neutral-600);

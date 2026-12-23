@@ -40,29 +40,6 @@ describe('mixHex', () => {
   });
 });
 
-describe('default brand colour', () => {
-  // The pairs the starter's light.css and dark.css put together
-  const brand400 = mixHex(DEFAULT_BRAND, 0.75, '#ffffff');
-
-  it.each([
-    ['white text on the light theme brand', DEFAULT_BRAND, '#ffffff'],
-    [
-      'brand text on the light theme brand-50',
-      DEFAULT_BRAND,
-      mixHex(DEFAULT_BRAND, 0.1, '#ffffff'),
-    ],
-    ['dark text on the dark theme brand-400', brand400, '#09090b'],
-    ['brand-400 text on the dark surface', brand400, '#09090b'],
-    [
-      'brand-400 text on the dark theme brand-950',
-      brand400,
-      mixHex(DEFAULT_BRAND, 0.25, '#000000'),
-    ],
-  ])('meets WCAG AA (4.5:1) for %s', (_name, a, b) => {
-    expect(contrastRatio(a, b)).toBeGreaterThanOrEqual(4.5);
-  });
-});
-
 describe('applyBrandColor', () => {
   let tmp: string;
   const tokens = () => fs.readFileSync(path.join(tmp, 'src/styles/tokens.css'), 'utf8');

@@ -46,11 +46,14 @@ Rules:
   every `--brand-50` … `--brand-950` shade is mixed from it.
 - `src/styles/themes/light.css` (`:root`) and `dark.css` (`[data-theme='dark']`) map them to
   semantic tokens: `--ds-surface-*`, `--ds-text-*`, `--ds-border-*`, `--ds-brand*`, `--ds-ring`,
-  and the intents (`--ds-success`, `--ds-warning`, `--ds-danger`, …).
+  and the intents (`--ds-success`, `--ds-warning`, `--ds-danger`, …). Text on a brand surface uses
+  `--ds-text-on-brand`; text on an intent surface uses `--ds-text-on-intent`.
 - Components use `--ds-*` tokens only, never palette tokens or hard-coded values, so both
   themes and the chosen unit (rem, em or px) keep working. If a component needs a value that doesn't exist yet, add a
   semantic token to both theme files.
 - Every interactive element needs a visible focus style using `--ds-ring`.
+- Text and its background must reach 4.5:1 contrast (WCAG AA) in both themes;
+  `src/styles/themes/` already pairs the tokens that way.
 
 ## Tests
 
