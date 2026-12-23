@@ -11,6 +11,7 @@ describe('parseCliArgs', () => {
       verbose: false,
       help: false,
       yes: false,
+      install: true,
       unit: undefined,
     });
   });
@@ -24,6 +25,10 @@ describe('parseCliArgs', () => {
   it('does not mistake a flag value for the project name', () => {
     expect(parseCliArgs(['--unit', 'em', 'my-ds']).projectName).toBe('my-ds');
     expect(parseCliArgs(['--unit=em']).projectName).toBeNull();
+  });
+
+  it('turns installing off with --no-install', () => {
+    expect(parseCliArgs(['--no-install']).install).toBe(false);
   });
 
   it('accepts -h and --yes', () => {

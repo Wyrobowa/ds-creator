@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { ensureEmptyTargetDir } from './cli/ensureEmptyTargetDir.js';
+import { detectPackageManager } from './cli/packageManager.js';
 import { parseCliArgs } from './cli/parseCliArgs.js';
 import { printHelp } from './cli/printHelp.js';
 import { promptProjectName } from './cli/promptProjectName.js';
@@ -99,13 +100,24 @@ export async function main() {
     tokenUnit,
   });
 
-  const viewStorybookNow = cli.yes ? false : await promptViewStorybook();
+  const pm = detectPackageManager();
+  let installed = false;
+
+  if (cli.install) {
+    try {
+      await runCommand(pm, ['install'], targetDir, MESSAGES.INSTALLING);
+      installed = true;
+    } catch {
+      console.warn(MESSAGES.INSTALL_FAILED(`${pm} install`));
+    }
+  }
+
+  const viewStorybookNow = installed && !cli.yes ? await promptViewStorybook() : false;
 
   if (viewStorybookNow) {
-    await runCommand('npm', ['install'], targetDir, MESSAGES.INSTALLING);
-    await runCommand('npm', ['run', 'storybook'], targetDir, MESSAGES.STARTING_STORYBOOK);
+    await runCommand(pm, ['run', 'storybook'], targetDir, MESSAGES.STARTING_STORYBOOK);
   } else {
-    printNextSteps(resolvedName);
+    printNextSteps(resolvedName, pm, installed);
   }
 }
 

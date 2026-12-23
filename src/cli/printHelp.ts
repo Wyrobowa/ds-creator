@@ -8,9 +8,13 @@ export function printHelp() {
     Options:
       -y, --yes              Skip all questions and use the defaults
       --unit <rem|em|px>     CSS unit for design tokens (default: rem)
+      --no-install           Don't install dependencies after creating the project
       --force                Overwrite existing directory without prompting
       --verbose              Print detailed scaffolding information
       -h, --help             Show this help message
+
+    Dependencies are installed with the package manager that started ds-creator
+    (npx, pnpm dlx, yarn dlx or bunx).
 
     Examples:
       npx ds-creator

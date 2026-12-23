@@ -10,6 +10,7 @@ export type CliArgs = {
   verbose: boolean;
   help: boolean;
   yes: boolean;
+  install: boolean;
   unit?: TokenUnit;
 };
 
@@ -19,11 +20,13 @@ export function parseCliArgs(argv: string[]): CliArgs {
     parsed = parseArgs({
       args: argv,
       allowPositionals: true,
+      allowNegative: true,
       options: {
         force: { type: 'boolean', default: false },
         verbose: { type: 'boolean', default: false },
         help: { type: 'boolean', short: 'h', default: false },
         yes: { type: 'boolean', short: 'y', default: false },
+        install: { type: 'boolean', default: true },
         unit: { type: 'string' },
       },
     });
@@ -57,6 +60,7 @@ export function parseCliArgs(argv: string[]): CliArgs {
     verbose: values.verbose,
     help: values.help,
     yes: values.yes,
+    install: values.install,
     unit: unit as TokenUnit | undefined,
   };
 }

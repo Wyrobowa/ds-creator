@@ -58,14 +58,13 @@ jobs:
       - name: Build CLI
         run: npm run build
 
-      - name: Scaffold a project
+      - name: Scaffold a project and install its dependencies
         working-directory: ${{ runner.temp }}
-        run: node "$GITHUB_WORKSPACE/dist/index.js" starter-check < /dev/null
+        run: node "$GITHUB_WORKSPACE/dist/index.js" starter-check --yes < /dev/null
 
-      - name: Install, lint, format, test and build the project
+      - name: Lint, format, test and build the project
         working-directory: ${{ runner.temp }}/starter-check
         run: |
-          npm install --no-audit --no-fund
           npm run lint
           npm run format
           npm test

@@ -1,6 +1,7 @@
 import { execa } from 'execa';
 import prompts from 'prompts';
 
+import type { PackageManager } from './packageManager.js';
 import { STORYBOOK_URL, MESSAGES } from '../consts.js';
 import * as process from 'node:process';
 
@@ -24,11 +25,11 @@ export async function promptViewStorybook(): Promise<boolean> {
   return !!view;
 }
 
-export function printNextSteps(projectPath: string) {
+export function printNextSteps(projectPath: string, pm: PackageManager = 'npm', installed = false) {
   const nextSteps = [
     `cd ${projectPath}`,
-    'npm install',
-    `npm run storybook  # then open ${STORYBOOK_URL}`,
+    ...(installed ? [] : [`${pm} install`]),
+    `${pm} run storybook  # then open ${STORYBOOK_URL}`,
     'open README.md',
   ];
 
