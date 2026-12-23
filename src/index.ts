@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 
 import { ensureEmptyTargetDir } from './cli/ensureEmptyTargetDir.js';
+import { parseCliArgs } from './cli/parseCliArgs.js';
 import { printHelp } from './cli/printHelp.js';
 import { promptProjectName } from './cli/promptProjectName.js';
 import { promptTokenUnit } from './cli/promptTokenUnit.js';
-import { resolveProjectName } from './cli/resolveProjectName.js';
 import { promptViewStorybook, printNextSteps, runCommand } from './cli/ui.js';
-import { MESSAGES } from './consts.js';
+import { DEFAULT_PROJECT_NAME, MESSAGES } from './consts.js';
 import { loadConfig } from './core/loadConfig.js';
 import { resolveTemplateInfo } from './core/resolveTemplateInfo.js';
 import { scaffoldProject } from './core/scaffoldProject.js';
@@ -22,15 +22,16 @@ const cwd = fs.realpathSync(process.cwd());
 export async function resolveTargetDir(
   baseDir: string,
   initialName: string,
-  force: boolean
+  force: boolean,
+  interactive = true
 ): Promise<{ targetDir: string; resolvedName: string }> {
   let resolvedName = initialName;
 
   while (true) {
     const targetDir = path.resolve(baseDir, resolvedName);
 
-    // Headless safety: require --force
-    if (fs.existsSync(targetDir) && !process.stdin.isTTY && !force) {
+    // Headless or --yes: never prompt, require --force
+    if (fs.existsSync(targetDir) && (!process.stdin.isTTY || !interactive) && !force) {
       console.error(MESSAGES.DIR_EXISTS_ERROR(resolvedName));
       process.exit(EXIT_CODES.INPUT);
     }
@@ -57,17 +58,21 @@ export async function resolveTargetDir(
 }
 
 export async function main() {
-  const args = process.argv.slice(2);
+  const cli = parseCliArgs(process.argv.slice(2));
 
-  if (args.includes('--help') || args.includes('-h')) {
+  if (cli.help) {
     printHelp();
     return;
   }
 
   const config = loadConfig(cwd);
-  const force = args.includes('--force') || config.force === true;
-  setVerbose(args.includes('--verbose'));
-  let projectName = resolveProjectName(args);
+  const force = cli.force || config.force === true;
+  setVerbose(cli.verbose);
+  let projectName = cli.projectName;
+
+  if (!projectName && cli.yes) {
+    projectName = DEFAULT_PROJECT_NAME;
+  }
 
   if (!projectName) {
     projectName = await promptProjectName();
@@ -77,13 +82,14 @@ export async function main() {
     }
   }
 
-  const tokenUnit = await promptTokenUnit(config.unit);
+  const presetUnit = cli.unit ?? (cli.yes ? (config.unit ?? 'rem') : undefined);
+  const tokenUnit = presetUnit ?? (await promptTokenUnit(config.unit));
 
   console.log(`\n🔍 Resolving template...`);
   const templateInfo = resolveTemplateInfo();
   console.log(`   Using template from: ${templateInfo.templateDir}`);
 
-  const { targetDir, resolvedName } = await resolveTargetDir(cwd, projectName, force);
+  const { targetDir, resolvedName } = await resolveTargetDir(cwd, projectName, force, !cli.yes);
 
   await scaffoldProject({
     templateDir: templateInfo.templateDir,
@@ -93,7 +99,7 @@ export async function main() {
     tokenUnit,
   });
 
-  const viewStorybookNow = await promptViewStorybook();
+  const viewStorybookNow = cli.yes ? false : await promptViewStorybook();
 
   if (viewStorybookNow) {
     await runCommand('npm', ['install'], targetDir, MESSAGES.INSTALLING);

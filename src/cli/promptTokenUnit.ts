@@ -6,9 +6,9 @@ import * as process from 'node:process';
 export type TokenUnit = 'rem' | 'em' | 'px';
 
 const CHOICES = [
-  { title: 'px (pixel-locked)', value: 'px' },
-  { title: 'em (component-local scaling)', value: 'em' },
   { title: 'rem (recommended, accessible scaling)', value: 'rem' },
+  { title: 'em (component-local scaling)', value: 'em' },
+  { title: 'px (pixel-locked)', value: 'px' },
 ] as const;
 
 /**
