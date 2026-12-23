@@ -37,6 +37,7 @@ ds-creator my-design-system
 - `-y, --yes`: Skip all questions and use the defaults.
 - `--unit <rem|em|px>`: CSS unit for the design tokens (default: `rem`).
 - `--no-install`: Don't install dependencies. By default they're installed with the package manager that ran ds-creator (`npx`, `pnpm dlx`, `yarn dlx` or `bunx`).
+- `--no-git`: Don't create a git repository. By default the project gets one with a first commit, unless it's inside an existing repository.
 - `--force`: Overwrite an existing directory.
 - `--verbose`: Print detailed scaffolding information.
 - `-h, --help`: Show help info.

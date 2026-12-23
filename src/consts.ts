@@ -5,6 +5,9 @@ export const MESSAGES = {
   CANCELLED: '\nCancelled.',
   SUCCESS: '\n✅ Done! \n Your design system is ready.',
   INSTALLING: 'Installing dependencies',
+  GIT_COMMITTED: '🗂️  Created a git repository with a first commit.',
+  GIT_NOT_COMMITTED:
+    '⚠️  Created a git repository, but the first commit failed (is git user.name/user.email set?). Commit when ready.',
   INSTALL_FAILED: (cmd: string) =>
     `⚠️  Installing dependencies failed. Run \`${cmd}\` in the project folder to try again.`,
   STARTING_STORYBOOK: 'Starting Storybook',

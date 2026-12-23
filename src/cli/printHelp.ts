@@ -9,6 +9,7 @@ export function printHelp() {
       -y, --yes              Skip all questions and use the defaults
       --unit <rem|em|px>     CSS unit for design tokens (default: rem)
       --no-install           Don't install dependencies after creating the project
+      --no-git               Don't create a git repository and first commit
       --force                Overwrite existing directory without prompting
       --verbose              Print detailed scaffolding information
       -h, --help             Show this help message

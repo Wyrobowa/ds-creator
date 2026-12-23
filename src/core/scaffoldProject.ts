@@ -120,6 +120,12 @@ export async function scaffoldProject({
     },
   });
 
+  // npm never publishes .gitignore files, so the template ships it as _gitignore
+  const shippedGitignore = path.join(targetDir, '_gitignore');
+  if (fs.existsSync(shippedGitignore)) {
+    await fs.promises.rename(shippedGitignore, path.join(targetDir, '.gitignore'));
+  }
+
   // Patch package.json name
   const pkgPath = path.join(targetDir, 'package.json');
   if (!fs.existsSync(pkgPath)) {

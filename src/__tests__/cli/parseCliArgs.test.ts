@@ -12,6 +12,7 @@ describe('parseCliArgs', () => {
       help: false,
       yes: false,
       install: true,
+      git: true,
       unit: undefined,
     });
   });
@@ -27,8 +28,9 @@ describe('parseCliArgs', () => {
     expect(parseCliArgs(['--unit=em']).projectName).toBeNull();
   });
 
-  it('turns installing off with --no-install', () => {
+  it('turns installing and git off with --no-install and --no-git', () => {
     expect(parseCliArgs(['--no-install']).install).toBe(false);
+    expect(parseCliArgs(['--no-git']).git).toBe(false);
   });
 
   it('accepts -h and --yes', () => {

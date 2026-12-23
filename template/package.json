@@ -22,7 +22,7 @@
       "vitest.config.ts",
       "eslint.config.js",
       ".prettierrc.json",
-      ".gitignore"
+      "_gitignore"
     ]
   },
   "scripts": {

@@ -8,6 +8,7 @@ import { promptProjectName } from './cli/promptProjectName.js';
 import { promptTokenUnit } from './cli/promptTokenUnit.js';
 import { promptViewStorybook, printNextSteps, runCommand } from './cli/ui.js';
 import { DEFAULT_PROJECT_NAME, MESSAGES } from './consts.js';
+import { initGitRepo } from './core/initGitRepo.js';
 import { loadConfig } from './core/loadConfig.js';
 import { resolveTemplateInfo } from './core/resolveTemplateInfo.js';
 import { scaffoldProject } from './core/scaffoldProject.js';
@@ -109,6 +110,15 @@ export async function main() {
       installed = true;
     } catch {
       console.warn(MESSAGES.INSTALL_FAILED(`${pm} install`));
+    }
+  }
+
+  if (cli.git) {
+    const git = await initGitRepo(targetDir);
+    if (git === 'committed') {
+      console.log(`\n${MESSAGES.GIT_COMMITTED}`);
+    } else if (git === 'initialized') {
+      console.warn(`\n${MESSAGES.GIT_NOT_COMMITTED}`);
     }
   }
 
