@@ -1,5 +1,6 @@
 import * as fse from 'fs-extra';
 
+import { applyBrandColor } from './applyBrandColor.js';
 import { applyTokensUnit } from './applyTokensUnit.js';
 import { normalizePackageName } from './normalizePackageName.js';
 import {
@@ -19,6 +20,8 @@ type Params = {
   targetDir: string;
   projectName: string;
   tokenUnit: TokenUnit;
+  /** `#rrggbb`; the template's default is kept when omitted. */
+  brand?: string;
 };
 
 const EXCLUDED_COPY_NAMES = new Set([
@@ -82,6 +85,7 @@ export async function scaffoldProject({
   targetDir,
   projectName,
   tokenUnit,
+  brand,
 }: Params) {
   if (!fs.existsSync(templateDir)) {
     throw new CliError(`Template folder not found: ${templateDir}`, EXIT_CODES.TEMPLATE);
@@ -179,4 +183,13 @@ export async function scaffoldProject({
 
   // Apply chosen unit to design tokens in the generated project
   await applyTokensUnit({ targetDir, unit: tokenUnit });
+
+  if (brand) {
+    const applied = await applyBrandColor(targetDir, brand);
+    if (applied) {
+      console.log(
+        `🎨 Brand colour ${applied.brand}, with ${applied.text} text on it (${applied.contrast.toFixed(1)}:1 contrast)`
+      );
+    }
+  }
 }

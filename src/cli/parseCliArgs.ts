@@ -1,4 +1,5 @@
 import type { TokenUnit } from './promptTokenUnit.js';
+import { normalizeHex } from '../core/applyBrandColor.js';
 import { CliError, EXIT_CODES } from '../errors.js';
 import { parseArgs } from 'node:util';
 
@@ -13,6 +14,7 @@ export type CliArgs = {
   install: boolean;
   git: boolean;
   unit?: TokenUnit;
+  brand?: string;
 };
 
 export function parseCliArgs(argv: string[]): CliArgs {
@@ -30,6 +32,7 @@ export function parseCliArgs(argv: string[]): CliArgs {
         install: { type: 'boolean', default: true },
         git: { type: 'boolean', default: true },
         unit: { type: 'string' },
+        brand: { type: 'string' },
       },
     });
   } catch (error) {
@@ -56,6 +59,17 @@ export function parseCliArgs(argv: string[]): CliArgs {
     );
   }
 
+  let brand: string | undefined;
+  if (values.brand !== undefined) {
+    brand = normalizeHex(values.brand) ?? undefined;
+    if (!brand) {
+      throw new CliError(
+        `Invalid --brand "${values.brand}". Use a hex colour such as #e11d48`,
+        EXIT_CODES.INPUT
+      );
+    }
+  }
+
   return {
     projectName: positionals[0] ?? null,
     force: values.force,
@@ -65,5 +79,6 @@ export function parseCliArgs(argv: string[]): CliArgs {
     install: values.install,
     git: values.git,
     unit: unit as TokenUnit | undefined,
+    brand,
   };
 }

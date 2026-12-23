@@ -8,6 +8,7 @@ export function printHelp() {
     Options:
       -y, --yes              Skip all questions and use the defaults
       --unit <rem|em|px>     CSS unit for design tokens (default: rem)
+      --brand <hex>          Brand colour, e.g. #e11d48 (default: #3b82f6)
       --no-install           Don't install dependencies after creating the project
       --no-git               Don't create a git repository and first commit
       --force                Overwrite existing directory without prompting
@@ -20,7 +21,7 @@ export function printHelp() {
     Examples:
       npx ds-creator
       npx ds-creator my-ds
-      npx ds-creator my-ds --yes --unit px
+      npx ds-creator my-ds --yes --unit px --brand "#e11d48"
       npx ds-creator ${DEFAULT_PROJECT_NAME} --force
 
     Token units:
