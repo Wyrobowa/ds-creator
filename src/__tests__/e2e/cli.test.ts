@@ -171,6 +171,10 @@ describe('ds-creator CLI', () => {
     const projectDir = path.join(tmp, 'my-design-system');
     expect(fs.existsSync(path.join(projectDir, '.gitignore'))).toBe(true);
     expect(fs.existsSync(path.join(projectDir, '_gitignore'))).toBe(false);
+    expect(fs.readFileSync(path.join(projectDir, 'CLAUDE.md'), 'utf8')).toBe('@AGENTS.md\n');
+    expect(fs.readFileSync(path.join(projectDir, 'AGENTS.md'), 'utf8')).toMatch(
+      /src\/components\/Button/
+    );
     const { stdout: log } = await execa('git', ['log', '--format=%s'], { cwd: projectDir });
     expect(log).toBe('Initial commit from ds-creator');
     const tokens = fs.readFileSync(
