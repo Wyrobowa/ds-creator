@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.4.1](https://github.com/Wyrobowa/ds-creator/compare/v0.4.0...v0.4.1) (2026-12-23)
+
+### Bug Fixes
+
+- make the default brand colour meet WCAG AA ([a46523c](https://github.com/Wyrobowa/ds-creator/commit/a46523cbfce2966b199475e47f9c85cfd1fd1a9b)), closes [#3b82f6](https://github.com/Wyrobowa/ds-creator/issues/3b82f6) [#2360e6](https://github.com/Wyrobowa/ds-creator/issues/2360e6)
+- make the starter's intent colours meet WCAG AA ([58ba34f](https://github.com/Wyrobowa/ds-creator/commit/58ba34f6905fe81caef902b688c2e35ab4f22c1b)), closes [#178a43](https://github.com/Wyrobowa/ds-creator/issues/178a43) [#c2660](https://github.com/Wyrobowa/ds-creator/issues/c2660) [#dc2626](https://github.com/Wyrobowa/ds-creator/issues/dc2626)
+
 ## [0.4.0](https://github.com/Wyrobowa/ds-creator/compare/v0.3.3...v0.4.0) (2026-12-23)
 
 ### Features
