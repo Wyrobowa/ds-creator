@@ -13,6 +13,8 @@ export const MESSAGES = {
   STARTING_STORYBOOK: 'Starting Storybook',
   STORYBOOK_PROMPT:
     'Would you like to see the Storybook documentation of your new design system now?',
+  BRAND_PROMPT: 'Brand colour (hex)? Every brand shade is mixed from it.',
+  BRAND_INVALID: 'Use a hex colour such as #e11d48',
   UNIT_PROMPT: 'Which CSS unit should the generated design tokens use?',
   RENAME_PROMPT:
     'That directory already exists. What would you like to name your design system instead?',

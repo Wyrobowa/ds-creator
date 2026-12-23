@@ -28,11 +28,21 @@ ds-creator my-design-system
 - `[project-name]`: Output directory name (default with `--yes`: `my-design-system`).
 - `-y, --yes`: Skip all questions and use the defaults.
 - `--unit <rem|em|px>`: CSS unit for the design tokens (default: `rem`).
+- `--brand <hex>`: Brand colour, for example `--brand "#e11d48"` (default: `#3b82f6`). Every brand shade is mixed from it, and text on brand surfaces switches to white or dark, whichever reads better.
 - `--no-install`: Don't install dependencies. By default they're installed with the package manager that ran ds-creator (`npx`, `pnpm dlx`, `yarn dlx` or `bunx`).
 - `--no-git`: Don't create a git repository. By default the project gets one with a first commit, unless it's inside an existing repository.
 - `--force`: Overwrite an existing directory.
 - `--verbose`: Print detailed scaffolding information.
 - `-h, --help`: Show help info.
+
+## Saved defaults
+
+Put a `.ds-creator.json` in the folder you run the CLI from to skip questions you always answer
+the same way. Flags still win over it.
+
+```json
+{ "unit": "px", "brand": "#e11d48", "force": false }
+```
 
 ## Output Location
 

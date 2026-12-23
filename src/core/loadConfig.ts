@@ -1,3 +1,4 @@
+import { normalizeHex } from './applyBrandColor.js';
 import type { TokenUnit } from '../cli/promptTokenUnit.js';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
@@ -7,6 +8,7 @@ const VALID_UNITS = new Set<string>(['rem', 'em', 'px']);
 export type Config = {
   unit?: TokenUnit;
   force?: boolean;
+  brand?: string;
 };
 
 /**
@@ -26,6 +28,13 @@ export function loadConfig(cwd: string): Config {
 
     if (typeof parsed.force === 'boolean') {
       config.force = parsed.force;
+    }
+
+    if (typeof parsed.brand === 'string') {
+      const brand = normalizeHex(parsed.brand);
+      if (brand) {
+        config.brand = brand;
+      }
     }
 
     return config;

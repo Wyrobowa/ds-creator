@@ -149,19 +149,23 @@ describe('ds-creator CLI', () => {
     }
   });
 
-  it('--yes creates the default project with git, without asking, using --unit', async () => {
+  it('--yes creates the default project with git, without asking, using --unit and --brand', async () => {
     const tmp = mkTempDir();
 
-    const result = await execa('node', [distEntry, '--yes', '--unit', 'px', '--no-install'], {
-      cwd: tmp,
-      reject: false,
-      env: {
-        GIT_AUTHOR_NAME: 'Test',
-        GIT_AUTHOR_EMAIL: 'test@example.com',
-        GIT_COMMITTER_NAME: 'Test',
-        GIT_COMMITTER_EMAIL: 'test@example.com',
-      },
-    });
+    const result = await execa(
+      'node',
+      [distEntry, '--yes', '--unit', 'px', '--brand', 'facc15', '--no-install'],
+      {
+        cwd: tmp,
+        reject: false,
+        env: {
+          GIT_AUTHOR_NAME: 'Test',
+          GIT_AUTHOR_EMAIL: 'test@example.com',
+          GIT_COMMITTER_NAME: 'Test',
+          GIT_COMMITTER_EMAIL: 'test@example.com',
+        },
+      }
+    );
 
     expect(result.exitCode).toBe(0);
     const projectDir = path.join(tmp, 'my-design-system');
@@ -175,6 +179,9 @@ describe('ds-creator CLI', () => {
     );
     expect(tokens).toMatch(/\d+px/);
     expect(tokens).not.toMatch(/\d+rem\b/);
+    expect(tokens).toContain('--brand: #facc15;');
+    const light = fs.readFileSync(path.join(projectDir, 'src/styles/themes/light.css'), 'utf8');
+    expect(light).toContain('--ds-text-on-brand: var(--neutral-950);');
   });
 
   it('--yes refuses to overwrite an existing directory without --force', async () => {

@@ -44,6 +44,15 @@ describe('loadConfig', () => {
     expect(loadConfig(tmpDir)).toEqual({});
   });
 
+  it('reads a valid brand colour and ignores an invalid one', () => {
+    const configPath = path.join(tmpDir, '.ds-creator.json');
+    fs.writeFileSync(configPath, JSON.stringify({ brand: 'E11D48' }));
+    expect(loadConfig(tmpDir).brand).toBe('#e11d48');
+
+    fs.writeFileSync(configPath, JSON.stringify({ brand: 'red' }));
+    expect(loadConfig(tmpDir).brand).toBeUndefined();
+  });
+
   it('reads both unit and force together', () => {
     fs.writeFileSync(
       path.join(tmpDir, '.ds-creator.json'),

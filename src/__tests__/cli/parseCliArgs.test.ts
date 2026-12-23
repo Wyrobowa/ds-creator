@@ -14,6 +14,7 @@ describe('parseCliArgs', () => {
       install: true,
       git: true,
       unit: undefined,
+      brand: undefined,
     });
   });
 
@@ -33,6 +34,10 @@ describe('parseCliArgs', () => {
     expect(parseCliArgs(['--no-git']).git).toBe(false);
   });
 
+  it('normalizes --brand to a 6-digit hex', () => {
+    expect(parseCliArgs(['--brand', 'F0A']).brand).toBe('#ff00aa');
+  });
+
   it('accepts -h and --yes', () => {
     expect(parseCliArgs(['-h']).help).toBe(true);
     expect(parseCliArgs(['--yes']).yes).toBe(true);
@@ -41,6 +46,7 @@ describe('parseCliArgs', () => {
   it.each([
     [['--unit', 'pt'], /Invalid --unit "pt"/],
     [['--colour'], /Unknown option/],
+    [['--brand', 'red'], /Invalid --brand "red"/],
     [['one', 'two'], /Expected one project name/],
   ])('rejects %j as invalid input', (argv, message) => {
     let caught: unknown;

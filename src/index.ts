@@ -4,6 +4,7 @@ import { ensureEmptyTargetDir } from './cli/ensureEmptyTargetDir.js';
 import { detectPackageManager } from './cli/packageManager.js';
 import { parseCliArgs } from './cli/parseCliArgs.js';
 import { printHelp } from './cli/printHelp.js';
+import { promptBrandColor } from './cli/promptBrandColor.js';
 import { promptProjectName } from './cli/promptProjectName.js';
 import { promptTokenUnit } from './cli/promptTokenUnit.js';
 import { promptViewStorybook, printNextSteps, runCommand } from './cli/ui.js';
@@ -86,6 +87,7 @@ export async function main() {
 
   const presetUnit = cli.unit ?? (cli.yes ? (config.unit ?? 'rem') : undefined);
   const tokenUnit = presetUnit ?? (await promptTokenUnit(config.unit));
+  const brand = cli.brand ?? (cli.yes ? config.brand : await promptBrandColor(config.brand));
 
   console.log(`\n🔍 Resolving template...`);
   const templateInfo = resolveTemplateInfo();
@@ -99,6 +101,7 @@ export async function main() {
     targetDir,
     projectName: resolvedName,
     tokenUnit,
+    brand,
   });
 
   const pm = detectPackageManager();
