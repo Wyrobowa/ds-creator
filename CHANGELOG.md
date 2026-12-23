@@ -8,12 +8,18 @@ All notable changes to this project will be documented in this file. See [standa
 
 - add --yes and --unit flags ([441c134](https://github.com/Wyrobowa/ds-creator/commit/441c13439ee651c96be56ee0789f4d1f8bb1e9c7))
 - add AGENTS.md and CLAUDE.md to the starter ([bdf6d34](https://github.com/Wyrobowa/ds-creator/commit/bdf6d3420010985cf175b893acdcf0a60ef713a2))
-- ask for the brand colour ([e2172c2](https://github.com/Wyrobowa/ds-creator/commit/e2172c202bbd8bab0c140c1da0da2abe54b78c0f)), closes [#3b82f6](https://github.com/Wyrobowa/ds-creator/issues/3b82f6)
+- ask for the brand colour ([e2172c2](https://github.com/Wyrobowa/ds-creator/commit/e2172c202bbd8bab0c140c1da0da2abe54b78c0f))
 - create a git repository with a first commit ([925f0f4](https://github.com/Wyrobowa/ds-creator/commit/925f0f4b8b6f2f356170f196d4223e01277ab1c6))
 - install dependencies automatically with the detected package manager ([7128d68](https://github.com/Wyrobowa/ds-creator/commit/7128d6871d7fd15d8743a0b8716c1cd9bc26e52d))
 
+### Changed behaviour
+
+- dependencies are now installed right after the project is created; pass `--no-install` to skip it
+- the new project gets a git repository with a first commit; pass `--no-git` to skip it
+
 ### Bug Fixes
 
+- generated projects now include `.gitignore`: npm never publishes `.gitignore` files, so the starter ships it as `_gitignore` and it's renamed on copy ([925f0f4](https://github.com/Wyrobowa/ds-creator/commit/925f0f4b8b6f2f356170f196d4223e01277ab1c6))
 - keep the new project's git calls out of the caller's repository ([56a82f4](https://github.com/Wyrobowa/ds-creator/commit/56a82f44c89a204e2e25471115d9b39c3422c18c))
 
 ### [0.3.3](https://github.com/Wyrobowa/ds-creator/compare/v0.3.2...v0.3.3) (2026-12-23)
