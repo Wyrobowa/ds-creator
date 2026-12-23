@@ -4,9 +4,35 @@ export type GitInitResult = 'committed' | 'initialized' | 'skipped';
 
 const COMMIT_MESSAGE = 'Initial commit from ds-creator';
 
-async function succeeds(args: string[], cwd: string, env?: NodeJS.ProcessEnv) {
+/**
+ * Variables that point git at another repository. Git sets them for hooks (a partial commit
+ * uses a temporary GIT_INDEX_FILE), so ds-creator run from a hook or a git-driven tool would
+ * otherwise write into the caller's repository.
+ */
+const REPO_LOCATION_VARS = [
+  'GIT_DIR',
+  'GIT_WORK_TREE',
+  'GIT_INDEX_FILE',
+  'GIT_OBJECT_DIRECTORY',
+  'GIT_ALTERNATE_OBJECT_DIRECTORIES',
+  'GIT_COMMON_DIR',
+  'GIT_PREFIX',
+  'GIT_NAMESPACE',
+  'GIT_CEILING_DIRECTORIES',
+];
+
+function isolatedEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  const clean = { ...env };
+  for (const name of REPO_LOCATION_VARS) {
+    delete clean[name];
+  }
+
+  return clean;
+}
+
+async function succeeds(args: string[], cwd: string, env: NodeJS.ProcessEnv) {
   try {
-    await execa('git', args, { cwd, env });
+    await execa('git', args, { cwd, env, extendEnv: false });
 
     return true;
   } catch {
@@ -23,8 +49,10 @@ async function succeeds(args: string[], cwd: string, env?: NodeJS.ProcessEnv) {
  */
 export async function initGitRepo(
   targetDir: string,
-  env?: NodeJS.ProcessEnv
+  baseEnv: NodeJS.ProcessEnv = process.env
 ): Promise<GitInitResult> {
+  const env = isolatedEnv(baseEnv);
+
   if (!(await succeeds(['--version'], targetDir, env))) {
     return 'skipped';
   }
