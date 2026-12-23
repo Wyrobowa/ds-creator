@@ -10,5 +10,6 @@
       "filename": "package.json",
       "type": "json"
     }
-  ]
+  ],
+  "issuePrefixes": ["GH-"]
 }
