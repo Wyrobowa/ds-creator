@@ -54,7 +54,7 @@ describe('ds-creator CLI', () => {
     );
 
     try {
-      const result = await execa('node', [distEntry, projectName], {
+      const result = await execa('node', [distEntry, projectName, '--no-install'], {
         cwd: tmp,
         reject: false,
       });
@@ -97,7 +97,7 @@ describe('ds-creator CLI', () => {
     fs.writeFileSync(junkDist, 'junk', 'utf8');
 
     try {
-      const result = await execa('node', [distEntry, projectName], {
+      const result = await execa('node', [distEntry, projectName, '--no-install'], {
         cwd: tmp,
         reject: false,
       });
@@ -132,7 +132,7 @@ describe('ds-creator CLI', () => {
     );
 
     try {
-      const result = await execa('node', [distEntry, projectName], {
+      const result = await execa('node', [distEntry, projectName, '--no-install'], {
         cwd: tmp,
         reject: false,
       });
@@ -152,7 +152,7 @@ describe('ds-creator CLI', () => {
   it('--yes creates the default project without asking, using --unit', async () => {
     const tmp = mkTempDir();
 
-    const result = await execa('node', [distEntry, '--yes', '--unit', 'px'], {
+    const result = await execa('node', [distEntry, '--yes', '--unit', 'px', '--no-install'], {
       cwd: tmp,
       reject: false,
     });
@@ -170,7 +170,7 @@ describe('ds-creator CLI', () => {
     const tmp = mkTempDir();
     fs.mkdirSync(path.join(tmp, 'taken'));
 
-    const result = await execa('node', [distEntry, 'taken', '--yes'], {
+    const result = await execa('node', [distEntry, 'taken', '--yes', '--no-install'], {
       cwd: tmp,
       reject: false,
     });
@@ -182,12 +182,33 @@ describe('ds-creator CLI', () => {
   it('exits with code 2 on an invalid option', async () => {
     const tmp = mkTempDir();
 
-    const result = await execa('node', [distEntry, '--unit', 'pt'], {
+    const result = await execa('node', [distEntry, '--unit', 'pt', '--no-install'], {
       cwd: tmp,
       reject: false,
     });
 
     expect(result.exitCode).toBe(2);
     expect(result.stderr).toMatch(/Invalid --unit/);
+  });
+
+  it('keeps the project and prints install steps when installing fails', async () => {
+    const tmp = mkTempDir();
+
+    // bun is the detected package manager, but PATH only holds node, so the install fails
+    const result = await execa(process.execPath, [distEntry, 'needs-install', '--yes'], {
+      cwd: tmp,
+      reject: false,
+      extendEnv: false,
+      env: {
+        PATH: path.dirname(process.execPath),
+        npm_config_user_agent: 'bun/1.3.2 npm/? node/v24.0.0',
+      },
+    });
+
+    expect(result.exitCode).toBe(0);
+    expect(result.stderr).toMatch(/Installing dependencies failed\. Run `bun install`/);
+    expect(result.stdout).toMatch(/bun install/);
+    expect(result.stdout).toMatch(/bun run storybook/);
+    expect(fs.existsSync(path.join(tmp, 'needs-install', 'package.json'))).toBe(true);
   });
 });

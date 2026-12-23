@@ -56,6 +56,14 @@ describe('ui helpers', () => {
       expect(console.log).toHaveBeenCalledWith(expect.stringContaining('cd my-test-ds'));
       expect(console.log).toHaveBeenCalledWith(expect.stringContaining('npm install'));
     });
+
+    it('uses the given package manager and skips install when already installed', () => {
+      printNextSteps('my-test-ds', 'pnpm', true);
+      const output = vi.mocked(console.log).mock.calls.flat().join('\n');
+
+      expect(output).toContain('pnpm run storybook');
+      expect(output).not.toContain('install');
+    });
   });
 
   describe('runCommand', () => {
