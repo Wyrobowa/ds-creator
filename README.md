@@ -33,7 +33,9 @@ ds-creator my-design-system
 
 ### Options
 
-- `[project-name]`: Output directory name.
+- `[project-name]`: Output directory name (default with `--yes`: `my-design-system`).
+- `-y, --yes`: Skip all questions and use the defaults.
+- `--unit <rem|em|px>`: CSS unit for the design tokens (default: `rem`).
 - `--force`: Overwrite an existing directory.
 - `--verbose`: Print detailed scaffolding information.
 - `-h, --help`: Show help info.

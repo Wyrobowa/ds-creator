@@ -6,6 +6,8 @@ export function printHelp() {
       npx ds-creator [project-name] [options]
 
     Options:
+      -y, --yes              Skip all questions and use the defaults
+      --unit <rem|em|px>     CSS unit for design tokens (default: rem)
       --force                Overwrite existing directory without prompting
       --verbose              Print detailed scaffolding information
       -h, --help             Show this help message
@@ -13,10 +15,11 @@ export function printHelp() {
     Examples:
       npx ds-creator
       npx ds-creator my-ds
+      npx ds-creator my-ds --yes --unit px
       npx ds-creator ${DEFAULT_PROJECT_NAME} --force
 
     Token units:
-      During setup you will be prompted to choose the CSS unit for design tokens:
+      Unless you pass --unit or --yes, you will be asked which CSS unit the tokens use:
         rem  (default — accessible, scales with user font-size preference)
         em   (component-local scaling)
         px   (pixel-locked, ignores user font-size preference)

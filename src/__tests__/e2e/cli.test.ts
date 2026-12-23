@@ -148,4 +148,46 @@ describe('ds-creator CLI', () => {
       }
     }
   });
+
+  it('--yes creates the default project without asking, using --unit', async () => {
+    const tmp = mkTempDir();
+
+    const result = await execa('node', [distEntry, '--yes', '--unit', 'px'], {
+      cwd: tmp,
+      reject: false,
+    });
+
+    expect(result.exitCode).toBe(0);
+    const tokens = fs.readFileSync(
+      path.join(tmp, 'my-design-system', 'src', 'styles', 'tokens.css'),
+      'utf8'
+    );
+    expect(tokens).toMatch(/\d+px/);
+    expect(tokens).not.toMatch(/\d+rem\b/);
+  });
+
+  it('--yes refuses to overwrite an existing directory without --force', async () => {
+    const tmp = mkTempDir();
+    fs.mkdirSync(path.join(tmp, 'taken'));
+
+    const result = await execa('node', [distEntry, 'taken', '--yes'], {
+      cwd: tmp,
+      reject: false,
+    });
+
+    expect(result.exitCode).toBe(2);
+    expect(result.stderr).toMatch(/already exists/);
+  });
+
+  it('exits with code 2 on an invalid option', async () => {
+    const tmp = mkTempDir();
+
+    const result = await execa('node', [distEntry, '--unit', 'pt'], {
+      cwd: tmp,
+      reject: false,
+    });
+
+    expect(result.exitCode).toBe(2);
+    expect(result.stderr).toMatch(/Invalid --unit/);
+  });
 });
