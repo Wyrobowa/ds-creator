@@ -30,8 +30,6 @@ const EXCLUDED_COPY_NAMES = new Set([
   '.idea',
 ]);
 
-const THARADAY_REGEX = /tharaday/i;
-
 type TemplateConfig = {
   include?: string[];
   themes?: string[];
@@ -76,22 +74,6 @@ function readTemplateConfig(templatePackageJsonPath: string): TemplateConfig {
   } catch {
     return {};
   }
-}
-
-function valueContainsTharaday(value: unknown): boolean {
-  if (typeof value === 'string') {
-    return THARADAY_REGEX.test(value);
-  }
-
-  if (Array.isArray(value)) {
-    return value.some((entry) => valueContainsTharaday(entry));
-  }
-
-  if (value && typeof value === 'object') {
-    return Object.values(value).some((entry) => valueContainsTharaday(entry));
-  }
-
-  return false;
 }
 
 export async function scaffoldProject({
@@ -168,18 +150,6 @@ export async function scaffoldProject({
   pkg.name = normalizedPkgName;
   pkg.version = initialVersion;
   delete pkg.author;
-
-  if (valueContainsTharaday(pkg.repository)) {
-    delete pkg.repository;
-  }
-
-  if (valueContainsTharaday(pkg.bugs)) {
-    delete pkg.bugs;
-  }
-
-  if (valueContainsTharaday(pkg.homepage)) {
-    delete pkg.homepage;
-  }
 
   stripReleaseMetadata(pkg);
 

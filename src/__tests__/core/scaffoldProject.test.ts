@@ -71,38 +71,6 @@ describe('scaffoldProject', () => {
     expect(readme).toMatch(/Some content/);
   });
 
-  it('strips Tharaday references from package.json metadata', async () => {
-    const templateDir = path.join(tmp, 'template');
-    const targetDir = path.join(tmp, 'out');
-
-    fs.mkdirSync(templateDir, { recursive: true });
-    writeJson(path.join(templateDir, 'package.json'), {
-      name: '__PACKAGE__',
-      version: '0.1.0',
-      repository: {
-        type: 'git',
-        url: 'git+https://github.com/wyrobowa/tharaday.git',
-      },
-      bugs: {
-        url: 'https://github.com/wyrobowa/tharaday/issues',
-      },
-      homepage: 'https://github.com/wyrobowa/tharaday#readme',
-    });
-
-    await scaffoldProject({
-      templateDir,
-      templatePackageJsonPath: path.join(templateDir, 'package.json'),
-      targetDir,
-      projectName: 'New DS',
-      tokenUnit: 'rem',
-    });
-
-    const pkg = readJson(path.join(targetDir, 'package.json'));
-    expect(pkg.repository).toBeUndefined();
-    expect(pkg.bugs).toBeUndefined();
-    expect(pkg.homepage).toBeUndefined();
-  });
-
   it('strips release scripts and standard-version from package.json', async () => {
     const templateDir = path.join(tmp, 'template');
     const targetDir = path.join(tmp, 'out');
