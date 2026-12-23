@@ -7,7 +7,6 @@ All notable changes to this project will be documented in this file. See [standa
 ### Bug Fixes
 
 - every colour pair Button uses now reaches 4.5:1 contrast in both themes; the default brand is `#2360e6`, success `#178a43`, warning `#c2660a`, danger `#dc2626`, and the dark theme uses lighter shades (`400`) for brand and intent colours
-
 - make the default brand colour meet WCAG AA ([a46523c](https://github.com/Wyrobowa/ds-creator/commit/a46523cbfce2966b199475e47f9c85cfd1fd1a9b))
 - make the starter's intent colours meet WCAG AA: success, warning and danger buttons now use `--ds-text-on-intent` instead of the brand's text colour ([58ba34f](https://github.com/Wyrobowa/ds-creator/commit/58ba34f6905fe81caef902b688c2e35ab4f22c1b))
 
