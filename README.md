@@ -51,6 +51,9 @@ The generated project is a small, working design system you can grow:
 - ESLint and Prettier
 - A Vite library build that outputs `dist/ds.js` and `dist/ds.css`
 
+For an example of where this setup can lead, see [Tharaday](https://github.com/Wyrobowa/tharaday),
+a design system with 43 components built on the same stack ([live Storybook](https://wyrobowa.github.io/tharaday/)).
+
 ## 📚 Documentation
 
 - CLI usage: [docs/cli.md](docs/cli.md)
