@@ -236,7 +236,7 @@
 /* Global States */
 
 .root:focus-visible {
-  outline: none;
+  outline: 2px solid transparent; /* shown in forced-colors mode, where shadows are not */
   box-shadow:
     0 0 0 2px var(--ds-ring-offset),
     0 0 0 4px var(--ds-ring);
@@ -269,5 +269,22 @@
   }
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* Fades instead of spinning, so it still reads as busy. */
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+  }
+
+  .spinner {
+    animation: pulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
   }
 }
