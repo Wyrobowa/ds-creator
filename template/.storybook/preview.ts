@@ -45,6 +45,10 @@ const preview: Preview = {
         root.dataset.theme = theme;
       }
 
+      // The page around a story belongs to the theme too.
+      document.body.style.backgroundColor = 'var(--ds-surface-0)';
+      document.body.style.color = 'var(--ds-text-1)';
+
       return createElement(Story);
     },
   ],
