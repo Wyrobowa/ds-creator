@@ -175,6 +175,15 @@ describe('ds-creator CLI', () => {
     expect(fs.readFileSync(path.join(projectDir, 'AGENTS.md'), 'utf8')).toMatch(
       /src\/components\/Button/
     );
+    const workflow = fs.readFileSync(
+      path.join(projectDir, '.github', 'workflows', 'checks.yml'),
+      'utf8'
+    );
+    const { scripts } = readJson(path.join(projectDir, 'package.json'));
+    for (const script of ['lint', 'format', 'test', 'build', 'build-storybook']) {
+      expect(scripts).toHaveProperty(script);
+      expect(workflow).toMatch(new RegExp(`run: npm (run )?${script}( |$)`, 'm'));
+    }
     const { stdout: log } = await execa('git', ['log', '--format=%s'], {
       cwd: projectDir,
       env: Object.fromEntries(Object.entries(process.env).filter(([n]) => !/^GIT_/.test(n))),

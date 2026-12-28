@@ -54,6 +54,7 @@ The generated project is a small, working design system you can grow:
 - Storybook for documenting components
 - Vitest + Testing Library for unit tests
 - ESLint and Prettier
+- A GitHub Actions workflow that runs all of these on every pull request
 - A Vite library build that outputs `dist/ds.js` and `dist/ds.css`
 - `AGENTS.md` (and a `CLAUDE.md` pointing to it) so AI coding agents follow the same conventions
 
