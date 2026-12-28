@@ -28,6 +28,13 @@ Storybook runs at http://localhost:6006.
 - `src/components/` - React components and stories
 - `src/styles/` - Global styles, tokens, and themes
 - `.storybook/` - Storybook configuration
+- `.github/workflows/checks.yml` - Checks that run on GitHub
+
+## Checks on GitHub
+
+Every pull request and every push to `main` or `master` runs lint, format, tests, the build and the
+Storybook build. The checks use npm. If you use another package manager, change the commands in
+`.github/workflows/checks.yml` so they install the versions from your own lock file.
 
 ## Conventions
 
